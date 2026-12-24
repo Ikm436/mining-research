@@ -1,0 +1,44 @@
+# RIO: issues
+
+Page numbers are PDF pages. "AR" is the annual report for that year.
+
+## Not found in the filings here
+
+- **2021 copper reserves as metal.** They would be in the full 2021 annual report, which is missing. AR2022 p291 gives only ore tonnes and grade for 2021 (8,673 Mt at 0.61%).
+- **Rio Tinto's share of 2021 iron ore and bauxite reserves**, for the same reason. The 100% figures are filled in from AR2022 p287 and p289.
+- The other 2021 figures come from the 2021 results release, the 2021 fourth quarter review and comparatives in the 2022 and 2023 annual reports.
+- riotinto.com blocks automated downloads, so the PDFs were downloaded by hand. The links in `source_url` were not re-tested.
+
+## Never published, so left blank
+
+- **Head grades** for iron ore and bauxite.
+- **Prices** for alumina and bauxite.
+- **Unit costs** for Iron Ore Company of Canada and for aluminium, alumina and bauxite.
+- **Copper C1 cost by mine**, and the size of the by-product credit.
+- **Revenue share as a percentage**, except copper in 2024 (9%, AR2025 p85). Revenue in US dollars is in `notes`.
+- **Aluminium, alumina and bauxite revenue separately for 2021 and 2022.** Only the combined figure is given.
+
+## Where Rio Tinto does not fit the schema
+
+- **Interest paid is net of interest received.** The gross figure is not in the cash flow statement, so this looks low next to companies that report gross.
+- **Capex includes intangible assets**, which are not split out.
+- **Iron ore cost and price are in mine rows.** The Pilbara and Canada are published separately, so the group rows are blank. BHP's price is in its group row; compare it with Rio Tinto's Pilbara row.
+- **Iron ore and bauxite reserves are tonnes of product**, not contained metal. Copper reserves are recoverable metal, not contained.
+- **Aluminium is smelted, not mined.** It is included because it is the second-largest source of revenue.
+
+## Judgement calls to check
+
+- **Borates and titanium dioxide are left out on purpose.** The project owner confirmed they are out of scope. Each was also under 5% of revenue every year (at most about 1.5% and 4.3%, using segmental revenue in AR2023 p288, AR2024 p268 and AR2025 p269).
+- **Bauxite is kept as "KEEP: major producer"**, although its outside sales were under 5% of revenue. That is my judgement, based on 62.4 million tonnes in 2025.
+- **Alumina is kept** because its 2022 share can't be shown to be under 5%: segmental revenue was 5.8% of group revenue, but includes sales to its own smelters.
+- **Lithium is left out.** It was 1.6% of revenue in 2025, its first year. Expect to add it as it grows.
+- **Gold is left out.** It was at most 3.3% of revenue (2025). BHP's gold is kept because BHP calls itself a major producer.
+- **Salt, diamonds, silver and molybdenum are left out** as small.
+- **Copper production uses mined copper, Rio Tinto share**, because it is the only basis available for all five years.
+- **`partial_year`** is set for 2025 group flows (Arcadium Lithium), 2024 aluminium (larger stakes in Boyne and Tiwai Point), 2023 bauxite (larger stake in Porto Trombetas) and 2025 Simandou output.
+
+## Figures that changed between filings
+
+- **Net profit 2021:** 22,575 first, now 22,597. **2022:** 13,076 first, now 13,048. Both for a change to the tax accounting rules (AR2023 p170).
+- **Pilbara unit cost 2022:** 21.3 without COVID-19 costs. AR2023 p35 compares 2023 with a figure that seems to include them.
+- **Product groups were reorganised in 2025.** Iron Ore Company of Canada moved into Iron Ore, so segment totals differ between reports. Group figures are not affected.

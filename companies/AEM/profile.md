@@ -2,7 +2,7 @@
 
 Year-end 31 December. Reports in US dollars. Covers FY2021 to FY2025.
 
-Page numbers are PDF pages. "AR" is the annual report for that year; "AIF" the 2025 annual information form (`https://s205.q4cdn.com/243646470/files/doc_financials/2026/AIF-2025.pdf`); "40-F" the annual filing for that year. Other links are in `data.csv`.
+Page numbers are PDF pages. "AR" is the annual report for that year; "AIF" the 2025 annual information form (`https://s205.q4cdn.com/243646470/files/doc_financials/2026/AIF-2025.pdf`); "FY2023 AIF" the one for 2023 (link in `data.csv`). The 2021 annual report is `https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/2021-Agnico-Eagle-Annual-Report.pdf`. Other links are in `data.csv`.
 
 ## What it mines and where
 
@@ -24,9 +24,9 @@ Ten producing gold mines (AR2025 p7, p84 to p88), all shown at 100%:
 **Not producing:** Hope Bay and Upper Beaver are projects with reserves in Canada. San Nicolás (50%, with Teck) is a copper-zinc deposit in Mexico.
 
 **Changes that affect comparisons:**
-- Hope Bay was bought on 2 February 2021; its production was later suspended (FY2021 40-F p218, p242).
-- Merged with Kirkland Lake Gold on 8 February 2022, adding Detour Lake, Macassa and Fosterville (FY2022 40-F p60, p64, p70).
-- Bought the other half of Canadian Malartic on 31 March 2023 (FY2023 40-F p44, p169).
+- Hope Bay was bought on 2 February 2021; its production was later suspended (AR2021 p32, p41).
+- Merged with Kirkland Lake Gold on 8 February 2022, adding Detour Lake, Macassa and Fosterville (FY2023 AIF p11, p13).
+- Bought the other half of Canadian Malartic on 31 March 2023 (FY2023 AIF p17, p26).
 
 ## What it sells
 

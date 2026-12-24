@@ -1,0 +1,165 @@
+"""Run: python3 scripts/test_compare.py"""
+import contextlib
+import csv
+import io
+import tempfile
+from pathlib import Path
+
+import compare
+from test_validate import good_rows
+from validate import COLUMNS
+
+
+def row(metric, value="1", unit="million", commodity="group", notes="", currency="USD", **more):
+    return dict.fromkeys(COLUMNS, "") | {
+        "ticker": "X", "asset": "group", "fiscal_year": "2025", "period_end": "2025-12-31",
+        "metric": metric, "value": value, "unit": unit, "commodity": commodity, "notes": notes,
+        "currency": currency} | more
+
+
+def std(commodity, metric, unit, value="1", currency="", notes=""):
+    r = compare.compare([row(metric, value, unit, commodity, notes, currency)])[0]
+    return r["std_value"], r["std_unit"], r["basis"], r["std_note"]
+
+
+def expect(got, *wanted):
+    assert got == wanted, f"expected {wanted}, got {got}"
+
+
+# quantities. Southern Copper publishes both 2,112.5 million lb and 958.2 kt for 2021
+expect(std("copper", "production", "million lb contained", "2112.5"), "958.2139", "kt", "contained", "")
+expect(std("copper", "production", "t payable", "1500"), "1.5", "kt", "payable", "")
+expect(std("copper", "reserves", "billion lb recoverable", "1"), "453.5924", "kt", "recoverable", "")
+expect(std("copper", "reserves", "Mt contained", "3"), "3000", "kt", "contained", "")
+expect(std("gold", "production", "oz recovered", "2500"), "2.5", "koz", "recovered", "")
+expect(std("gold", "reserves", "Moz contained", "2.5"), "2500", "koz", "contained", "")
+expect(std("silver", "production", "koz payable", "2500"), "2.5", "Moz", "payable", "")
+expect(std("silver", "reserves", "thousand oz contained", "2500"), "2.5", "Moz", "contained", "")
+expect(std("iron ore", "production", "wmt concentrate", "2500000"), "2.5", "Mt", "concentrate, wet", "")
+expect(std("iron ore", "production", "kt", "2500", notes="Wet tonnes."), "2.5", "Mt", "wet", "")
+expect(std("iron ore", "production", "kt", "2500"), "2.5", "Mt", "wet or dry not stated", "")
+expect(std("iron ore", "reserves", "Mt ore (dry)", "7"), "7", "Mt", "ore, dry", "")
+expect(std("silver", "grade", "oz per tonne", "1"), "31.1035", "g/t", "", "")
+
+# money: currencies are never converted
+expect(std("group", "revenue", "thousand", "2500", "AUD"), "2.5", "AUD million", "", "")
+expect(std("group", "capex", "billion", "2.5", "ZAR"), "2500", "ZAR million", "", "")
+expect(std("copper", "realised_price", "per t", "2204.6226", "AUD"), "1", "AUD per lb", "not stated", "")
+expect(std("copper", "unit_cost", "US cents per lb", "250", "USD"), "2.5", "USD per lb", "not stated", "")
+expect(std("copper", "unit_cost", "per lb payable copper", "2", "USD"), "2", "USD per lb", "payable", "")
+expect(std("iron ore", "unit_cost", "per wmt sold", "20", "USD"), "20", "USD per t", "sold, wet", "")
+expect(std("iron ore", "realised_price", "per dmt", "90", "USD"), "90", "USD per t", "dry", "")
+
+# not safe to convert: blank, with a reason
+for commodity, metric, unit, reason in [
+        ("copper", "reserves", "Mt ore (dry)", "tonnes of ore, not copper"),
+        ("alumina", "reserves", "Mt bauxite", "tonnes of bauxite, not alumina"),
+        ("copper", "unit_cost", "per t ore processed", "cost per tonne of ore"),
+        ("copper", "unit_cost", "per gold equivalent oz sold", "per gold equivalent ounce"),
+        ("copper", "production", "kt copper equivalent", "unknown wording"),
+        ("copper", "production", "short tons", "unknown quantity unit"),
+        ("manganese", "realised_price", "per t", "can't be turned into"),
+        ("tin", "production", "kt", "no standard unit is set for tin"),
+        ("group", "revenue", "lakh", "unknown money unit")]:
+    value, unit_out, _, note = std(commodity, metric, unit)
+    assert value == unit_out == "" and reason in note, (commodity, unit, value, note)
+expect(std("copper", "grade", "%", ""), "", "", "", "no value reported")
+
+# cost basis
+for notes, wanted in {
+        "AISC per pound, NET of small by-product credits. C1 cash cost: 1.72.": "AISC, net of by-product credits",
+        "C1 cash cost, FOB. No by-products, so no credit. AISC 73.1 CAD.": "C1, no by-products",
+        "'Unit cost' (not C1 or AISC). No by-product credits.": "company unit cost, no by-product credits",
+        "Operating unit cost, so it is neither C1 nor AISC. NOT net of by-products.":
+            "operating unit cost, gross of by-product credits",
+        "'Cash cost', NET of by-product credits. AISC 2.52.": "cash cost, net of by-product credits",
+        "AISC, CO-PRODUCT basis, not net of gold revenue.": "AISC, co-product",
+        "C1 unit cost. No by-product credit mentioned.": "C1, net or gross unclear",
+        "Sold pounds, all mines.": "unclear"}.items():
+    assert compare.cost_basis(notes) == wanted, (notes, compare.cost_basis(notes))
+
+
+# ratios
+def ratios(issues="", **changes):
+    """Ratio rows for one year; each change is the fields to alter on that metric, or None to drop it."""
+    rows = {"revenue": row("revenue", "2000"), "ebitda": row("ebitda", "1000"),
+            "net_debt": row("net_debt", "500", notes="INCLUDES leases."),
+            "interest_paid": row("interest_paid", "50"), "capex": row("capex", "300"),
+            "operating_cash_flow": row("operating_cash_flow", "600")}
+    for metric, change in changes.items():
+        rows[metric] = rows[metric] | change if change else None
+    out = compare.compare([r for r in rows.values() if r], issues)
+    return {r["metric"]: r for r in out if r["metric"] in compare.RATIOS}
+
+
+MARGIN, DEBT, COVER, CAPEX = compare.RATIOS
+clean = ratios()
+assert {m: r["std_value"] for m, r in clean.items()} == {MARGIN: "50", DEBT: "0.5", COVER: "20", CAPEX: "0.5"}
+assert not any(r["ratio_warning"] for r in clean.values())
+assert ratios(ebitda={"value": "1000000", "unit": "thousand"})[MARGIN]["std_value"] == "50"
+assert ratios(net_debt={"value": ""})[DEBT]["std_note"] == "missing net debt"
+assert ratios(net_debt=None)[DEBT]["std_value"] == ""
+assert ratios(interest_paid={"value": "0"})[COVER]["std_note"] == "interest paid is zero"
+assert ratios(capex={"currency": "AUD"})[CAPEX]["std_note"] == "inputs are in different currencies"
+
+
+def warns(ratio, wanted, issues="", **changes):
+    r = ratios(issues, **{m: c if isinstance(c, dict) else {"notes": c} for m, c in changes.items()})[ratio]
+    assert r["std_value"], "a warning must not stop the ratio being calculated"
+    assert (wanted in r["ratio_warning"]) if wanted else not r["ratio_warning"], r["ratio_warning"]
+
+
+SHARE = "Underlying EBITDA. Includes the company's share of Escondida and other equity accounted units."
+warns(MARGIN, "EBITDA includes a share of equity accounted businesses, revenue doesn't", ebitda=SHARE)
+warns(MARGIN, None, ebitda="OLD: excludes the share of EBITDA from associates.")
+warns(MARGIN, "partners' share", ebitda="Attributable, WITHOUT the partners' share.")
+warns(MARGIN, "EBITDA includes sold", ebitda="Covers businesses sold.", revenue="Restated to exclude a mine.")
+warns(COVER, "net of interest received", interest_paid="NET interest paid (interest paid less interest received).")
+warns(COVER, None, interest_paid="Interest paid. Gross of interest received of 12.")
+warns(COVER, "capitalised interest", interest_paid="Interest paid, NET of capitalized interest.")
+warns(COVER, "different mines", ebitda="Continuing operations: A and B.",
+      interest_paid="Continuing operations: A, B and C.")
+PETROLEUM = "Total including discontinued Petroleum operations (2889); continuing operations only: 550."
+warns(CAPEX, "operating cash flow includes sold or discontinued", operating_cash_flow=PETROLEUM,
+      capex="Continuing operations only.")
+warns(CAPEX, "the capex notes don't say", operating_cash_flow=PETROLEUM)
+warns(CAPEX, None, operating_cash_flow="Total, including discontinued operations. Continuing operations only: 600.")
+warns(CAPEX, "is negative", operating_cash_flow={"value": "-10"})
+warns(DEBT, "net debt excludes leases", net_debt="EXCLUDES leases. First reported as 5 including leases.")
+warns(DEBT, None, net_debt="Borrowings and lease liabilities less cash, so leases are included.")
+warns(DEBT, "don't say if net debt includes leases", net_debt="Debt less cash.")
+warns(DEBT, "net debt excludes leases", "- **Net cash leaves out leases.**", net_debt="Debt less cash.")
+warns(DEBT, "part of the year", ebitda={"flag": "partial_year"})
+warns(DEBT, "published in billions only", net_debt={"value": "0.5", "unit": "billion", "notes": "INCLUDES leases."})
+
+
+# whole run: picks up a new company, leaves out an unfinished one, never touches the company files
+def add_company(folder, ticker, rows):
+    (folder / ticker).mkdir()
+    with open(folder / ticker / "data.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, COLUMNS)
+        writer.writeheader()
+        writer.writerows(r | {"ticker": ticker} for r in rows)
+
+
+def run():
+    with contextlib.redirect_stdout(io.StringIO()) as printed:
+        code = compare.main()
+    with open(compare.OUT, newline="") as f:
+        return code, printed.getvalue(), {r["ticker"] for r in csv.DictReader(f)}
+
+
+with tempfile.TemporaryDirectory() as d:
+    folder = Path(d) / "companies"
+    folder.mkdir()
+    compare.COMPANIES, compare.OUT = folder, Path(d) / "comparable.csv"
+    add_company(folder, "AAA", good_rows())
+    assert run()[::2] == (0, {"AAA"})
+    add_company(folder, "BBB", good_rows())
+    add_company(folder, "CCC", good_rows()[1:])
+    before = {p: p.read_bytes() for p in folder.rglob("*.*")}
+    code, printed, tickers = run()
+    assert (code, tickers) == (1, {"AAA", "BBB"}) and "CCC: left out" in printed
+    assert "AAA  group revenue, 't'" in printed  # every unit it can't convert is listed
+    assert before == {p: p.read_bytes() for p in folder.rglob("*.*")}
+print("all compare tests passed")

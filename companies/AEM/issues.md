@@ -1,6 +1,8 @@
 # Agnico Eagle: things that don't fit cleanly
 
-1. **Some sources are copies.** The FY2021 to FY2023 annual filings (Form 40-F) and the FY2022 results release come from minedocs.com, and the FY2021 results release from a cloudfront.net address. I did not find working company-hosted PDFs. They look like the company's own documents but were not compared with the originals.
+1. **Two sources are SEC web pages without page numbers** (14 rows). For these, `page` in `data.csv` is the page of the PDF saved by hand in `pdfs/`. Saving the web page again could give different page numbers.
+   - `SEC2022_AIF.pdf` (174 pages): FY2022 information form, used for the nine FY2022 mine grades
+   - `SEC2023_MDA.pdf` (125 pages): FY2023 management discussion, used for FY2021 adjusted EBITDA, the blank FY2022 group grade and the blank FY2021 to FY2023 revenue shares
 2. **FY2022 production is printed two ways.** AR2024 p17 says 3,155,007 oz; every other table says 3,135,007, which is used.
 3. **FY2021 rows don't all cover the same mines.** Production includes Hope Bay (56,229 oz); AISC excludes it. Reserves are before the Kirkland Lake merger.
 4. **Canadian Malartic grades for FY2021 and FY2022 are for the whole mine,** although the company owned half.

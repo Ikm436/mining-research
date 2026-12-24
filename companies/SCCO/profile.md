@@ -2,7 +2,7 @@
 
 Year-end 31 December. Reports in US dollars under US GAAP. Covers FY2021 to FY2025.
 
-Page numbers are PDF pages of the copies linked in `data.csv`. "10-K" is the annual filing for that year, "AR" is the designed annual report.
+Page numbers are PDF pages of the files linked in `data.csv`. "10-K" is the annual filing for that year, "AR" is the designed annual report.
 
 ## What it mines and where
 

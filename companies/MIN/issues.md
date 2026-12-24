@@ -12,3 +12,4 @@
 - **Lithium chemicals** made from Wodgina ore (FY2023 and FY2024) are left out of production and price.
 - **Revenue share is blank.** Dollar figures are published, percentages are not.
 - **Capex for FY2025 was regrouped** in the FY2026 report to include equipment later financed. FY2024 was not, so the two years differ in scope.
+- **Sources use Weblink**, the document host that MinRes' own announcements page links to. The links redirect to the filing.

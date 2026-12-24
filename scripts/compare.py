@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""Put every finished company's data.csv on common units and write comparable.csv.
+
+Usage: python3 scripts/compare.py
+
+Only reads the company folders. Currencies are never converted, and neither are ore and metal,
+wet and dry tonnes, or payable, recovered and contained metal: those go in the basis column.
+"""
+import csv
+import re
+import sys
+from collections import Counter
+
+from validate import COLUMNS, COMPANIES, FINANCIAL, validate
+
+OUT = COMPANIES.parent / "comparable.csv"
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]
+
+LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in a pound and in a troy ounce
+SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}
+TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,
+          "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
+METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",
+         "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",
+        "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}  # sold as ore, coal or concentrate
+PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",
+       "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # all others per t
+GRADE = {"gold": "g/t", "silver": "g/t", "uranium": "kg/t"}  # all others %
+QUANTITY = re.compile(r"(?:(thousand|million|billion) )?(wmt|dmt|kt|Mt|t|lb|koz|Moz|oz)\b(.*)")
+MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")
+FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",
+         "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
+
+
+class Unsafe(Exception):
+    """The unit can't be converted safely; the message says why."""
+
+
+def text(number):
+    return f"{round(number, 4):.15g}"
+
+
+def standardise(row):
+    """Return (number, std_unit, basis) for a row that has a value."""
+    commodity, metric, unit = row["commodity"], row["metric"], row["unit"]
+    value = float(row["value"])
+    if metric in FINANCIAL:
+        if unit not in SCALE or not unit:
+            raise Unsafe(f"unknown money unit '{unit}'")
+        basis = leases(row["notes"]) if metric == "net_debt" else ""
+        return value * SCALE[unit] / 1e6, f"{row['currency']} million", basis
+    if metric == "revenue_share":
+        if unit != "%":
+            raise Unsafe(f"unknown share unit '{unit}'")
+        return value, "%", ""
+    if commodity not in METAL and commodity not in BULK:
+        raise Unsafe(f"no standard unit is set for {commodity}")
+    if metric == "grade":
+        target = GRADE.get(commodity, "%")
+        if unit == "oz per tonne" and target == "g/t":
+            return value * OZ * 1e6, target, ""
+        if unit != target:
+            raise Unsafe(f"grade in '{unit}', not {target}")
+        return value, target, ""
+    if metric in ("production", "reserves"):
+        match = QUANTITY.fullmatch(unit)
+        if not match:
+            raise Unsafe(f"unknown quantity unit '{unit}'")
+        scale, size, tail = match.groups()
+        forms = known_forms(tail, commodity, unit)
+        rock = [f for f in forms if f in ("ore", "bauxite", "concentrate")]
+        if commodity in METAL and rock:
+            raise Unsafe(f"tonnes of {rock[0]}, not {commodity}")
+        target = (METAL | BULK)[commodity]
+        if commodity in BULK and metric == "reserves":
+            target = "Mt"
+        return (value * SCALE[scale or ""] * TONNES[size] / TONNES[target], target,
+                basis_of(forms, size, tail, row))
+    # unit_cost and realised_price
+    if "ore processed" in unit:
+        raise Unsafe(f"cost per tonne of ore, not per unit of {commodity}")
+    if "gold equivalent" in unit:
+        raise Unsafe(f"per gold equivalent ounce, not per unit of {commodity}")
+    match = MONEY_PER.fullmatch(unit)
+    if not match:
+        raise Unsafe(f"unknown price or cost unit '{unit}'")
+    cents, wet, per, tail = match.groups()
+    forms = known_forms(tail, commodity, unit)
+    target = PER.get(commodity, "t")
+    if (per == "dmtu") != (target == "dmtu"):
+        raise Unsafe(f"'{unit}' can't be turned into a price per {target}")
+    factor = 1 if per == target else TONNES[target] / TONNES[per]
+    return (value * factor / (100 if cents else 1), f"{row['currency']} per {target}",
+            basis_of(forms, "wmt" if wet else per, tail, row))
+
+
+def known_forms(tail, commodity, unit):
+    """Split what follows the unit into known words. Anything else could change its meaning."""
+    words = re.findall(r"\w+", re.sub(r"\((wet|dry)\)", "", tail).replace(commodity, "", 1))
+    unknown = [w for w in words if w not in FORMS]
+    if unknown:
+        raise Unsafe(f"unknown wording in unit '{unit}': {' '.join(unknown)}")
+    return words
+
+
+def basis_of(forms, size, tail, row):
+    notes, parts = row["notes"], list(forms)
+    if row["commodity"] in BULK:
+        if size == "wmt" or "(wet)" in tail:
+            parts.append("wet")
+        elif size in ("dmt", "dmtu") or "(dry)" in tail:
+            parts.append("dry")
+        elif re.search(r"dry tonnes", notes) and "moisture" in notes:
+            parts.append("mixed wet and dry")
+        elif re.search(r"(?i)\bwet tonnes?\b", notes):
+            parts.append("partly wet, rest not stated" if "(wet tonnes) +" in notes else "wet")
+        else:
+            parts.append("wet or dry not stated")
+    return ", ".join(parts) or "not stated"
+
+
+def first(patterns, notes):
+    """Name of the pattern that appears earliest in the notes, or None."""
+    found = [(m.start(), name) for name, p in patterns.items() if (m := re.search(p, notes, re.I))]
+    return min(found)[1] if found else None
+
+
+def cost_basis(notes):
+    """Cost measure, then how by-products are treated, from the words used in the notes."""
+    own = re.sub(r"(?i)\(not C1 or AISC\)|not C1 or AISC|neither C1 nor AISC", "", notes)
+    measure = first({"AISC": r"\bAISC\b", "C1": r"\bC1\b", "all-in cost": r"\ball-in cost",
+                     "FOB cost": r"\bFOB cost", "operating unit cost": r"\boperating unit cost",
+                     "operating cash cost": r"\boperating cash cost",
+                     "net cash cost": r"\bnet cash cost", "unit cash cost": r"\bunit cash cost",
+                     "cash cost": r"(?<!net )(?<!unit )(?<!operating )\bcash cost",
+                     "company unit cost": r"'unit cost'"}, own)
+    by_product = first({
+        "co-product": r"\bco-product basis",
+        "gross of by-product credits": r"\bnot net of by-product|no credit is taken off",
+        "net of by-product credits": r"(?<!not )\bnet of (small )?by-product",
+        "no by-products": r"\bno by-products\b",
+        "no by-product credits": r"\bno by-product credits?\b(?! (is |are )?mentioned)"}, notes)
+    if not measure and not by_product:
+        return "unclear"
+    return f"{measure or 'measure unclear'}, {by_product or 'net or gross unclear'}"
+
+
+# --- ratios ---------------------------------------------------------------------------------
+
+RATIOS = {  # name: (top, bottom, unit)
+    "ebitda_margin": ("ebitda", "revenue", "%"),
+    "net_debt_to_ebitda": ("net_debt", "ebitda", "x"),
+    "ebitda_to_interest_paid": ("ebitda", "interest_paid", "x"),
+    "capex_to_operating_cash_flow": ("capex", "operating_cash_flow", "x"),
+}
+LABEL = {"ebitda": "EBITDA", "revenue": "revenue", "net_debt": "net debt", "capex": "capex",
+         "interest_paid": "interest paid", "operating_cash_flow": "operating cash flow"}
+
+
+def leases(notes, issues=""):
+    """Whether net debt includes leases: from the notes, else from issues.md lines on net debt."""
+    lines = "\n".join(line for line in issues.splitlines() if re.search(r"(?i)net (debt|cash)", line))
+    words = {"leases excluded": r"\b(exclud\w+|leav\w+ out|without) leases?\b|\bleases are not included",
+             "leases included": r"\binclud\w+ leases?\b|\bleases are included"}
+    return first(words, notes) or first(words, lines) or "leases not stated"
+
+
+def scope(notes):
+    return first({"all": r"including discontinued|includes -?[\d.]+ from discontinued|"
+                         r"all operations, including|businesses sold|sold later",
+                  "continuing": r"\bcontinuing operations|\bto exclude\b"}, notes)
+
+
+def warnings(name, top, bottom, issues):
+    """Reasons the two inputs of a ratio don't match, or don't match other companies.
+
+    shortcut: matches the wording used in the notes; add a rule when a new company words it differently.
+    """
+    rows, out = {top["metric"]: top, bottom["metric"]: bottom}, []
+    note = {metric: r["notes"] for metric, r in rows.items()}
+    other = next((m for m in rows if m != "ebitda"), "")
+
+    if "ebitda" in note:
+        ebitda = note["ebitda"]
+        if any(re.match(r"(?i)(now )?includes .*(associates|joint venture|equity accounted|share of)", s)
+               for s in re.split(r"(?<=[.;])\s+", ebitda)):
+            out.append(f"EBITDA includes a share of equity accounted businesses, {LABEL[other]} doesn't")
+        if re.search(r"(?i)without the partners' share", ebitda):
+            out.append(f"EBITDA leaves out partners' share of the mines, {LABEL[other]} includes it")
+        if re.search(r"(?i)old definition|older basis", ebitda):
+            out.append("EBITDA is, or may be, on an older definition than later years")
+
+    a, b = (scope(r["notes"]) for r in (top, bottom))
+    whole, part = (top, bottom) if a == "all" else (bottom, top)
+    if {a, b} == {"all", "continuing"}:
+        out.append(f"{LABEL[whole['metric']]} includes sold or discontinued businesses, "
+                   f"{LABEL[part['metric']]} doesn't")
+    elif "all" in (a, b) and None in (a, b) and "discontinued" in whole["notes"]:
+        only = re.search(r"continuing operations only: (-?[\d.]+\d)", whole["notes"], re.I)
+        if not only or float(only[1]) != float(whole["value"]):
+            out.append(f"{LABEL[whole['metric']]} includes discontinued operations"
+                       + (f" (continuing only: {only[1]})" if only else "")
+                       + f"; the {LABEL[part['metric']]} notes don't say")
+    mines = [m[1] for r in (top, bottom) if (m := re.search(r"Continuing operations: ([^.]*)", r["notes"]))]
+    if len(mines) == 2 and mines[0] != mines[1]:
+        out.append(f"different mines: {LABEL[top['metric']]} covers '{mines[0]}', "
+                   f"{LABEL[bottom['metric']]} '{mines[1]}'")
+
+    if name == "net_debt_to_ebitda":
+        debt = leases(note["net_debt"], issues)
+        if debt == "leases excluded":
+            out.append("net debt excludes leases; most companies here include them")
+        elif debt != "leases included":
+            out.append("the notes don't say if net debt includes leases")
+        if scope(note["ebitda"]) == "continuing":
+            if "held for sale" in note["net_debt"]:
+                out.append("net debt includes businesses held for sale, EBITDA doesn't")
+            elif scope(note["net_debt"]) is None:
+                out.append("EBITDA is continuing operations only; the net debt notes don't say")
+        if rows["ebitda"]["flag"] == "partial_year" or re.search(
+                r"(?i)months only|\bfrom \d+ \w+ \d{4}|until (its|their) sale", note["ebitda"]):
+            out.append("EBITDA covers a mine owned for part of the year, net debt is at year-end")
+        if rows["net_debt"]["unit"] == "billion":
+            out.append("net debt is rounded: published in billions only")
+    if name == "ebitda_to_interest_paid":
+        interest = note["interest_paid"]
+        if re.search(r"(?i)\bnet interest paid|less interest received|net of interest received", interest):
+            out.append("interest is net of interest received, so the ratio looks high")
+        if re.search(r"(?i)net of (capitali[sz]ed|amounts capitali[sz]ed)", interest):
+            out.append("interest leaves out capitalised interest, so the ratio looks high")
+        elif re.search(r"(?i)capitali[sz]ed", interest):
+            out.append("interest may leave out some capitalised borrowing costs")
+        if re.search(r"(?i)loans and borrowings only", interest):
+            out.append("interest covers loans only, not other debt payments")
+    if name == "capex_to_operating_cash_flow":
+        for pattern, message in {
+                r"includes (capitalised )?exploration": "capex includes exploration",
+                r"intangible assets": "capex includes intangible assets",
+                r"of capitalised interest": "capex includes capitalised interest",
+                r"at 100%, part-funded by partners": "capex includes spending funded by partners",
+                r"excludes [\d.]+ shown separately as payments for equipment":
+                    "capex excludes equipment financed later",
+                r"includes [\d.]+ of equipment later financed": "capex includes equipment financed later",
+                r"excludes (advance payments|payments of deposits)":
+                    "capex excludes advance payments or deposits"}.items():
+            if re.search(pattern, note["capex"], re.I):
+                out.append(message)
+        if float(bottom["value"]) < 0:
+            out.append("operating cash flow is negative, so the ratio has no useful meaning")
+    return "; ".join(out)
+
+
+def ratio_rows(rows, issues):
+    """One row per ratio and year. std_value is blank if an input is missing."""
+    group = {(r["fiscal_year"], r["metric"]): r for r in rows if r["metric"] in FINANCIAL}
+    out = []
+    for year in sorted({y for y, _ in group}):
+        for name, (a, b, unit) in RATIOS.items():
+            top, bottom = group.get((year, a)), group.get((year, b))
+            some = top or bottom or group[next(k for k in group if k[0] == year)]
+            row = dict.fromkeys(COLUMNS + ADDED, "") | {
+                k: some[k] for k in ("ticker", "commodity", "asset", "fiscal_year", "period_end")}
+            row |= {"metric": name, "std_unit": unit}
+            out.append(row)
+            missing = [LABEL[m] for m, r in ((a, top), (b, bottom)) if not r or not r["std_value"]]
+            if missing:
+                row["std_note"] = f"missing {' and '.join(missing)}"
+            elif top["currency"] != bottom["currency"]:
+                row["std_note"] = "inputs are in different currencies"
+            elif not float(bottom["value"]):
+                row["std_note"] = f"{LABEL[b]} is zero"
+            else:
+                x, y = standardise(top)[0], standardise(bottom)[0]
+                row["std_value"] = text(x / y * (100 if unit == "%" else 1))
+                row["notes"] = f"Calculated: {LABEL[a]} {text(x)} / {LABEL[b]} {text(y)}, {top['std_unit']}."
+                row["ratio_warning"] = warnings(name, top, bottom, issues)
+            if name == "net_debt_to_ebitda" and top:
+                row["basis"] = top["basis"]
+    return out
+
+
+def compare(rows, issues=""):
+    """Add the new columns to one company's rows, then add its ratio rows."""
+    out = []
+    for source in rows:
+        row = dict(source) | dict.fromkeys(ADDED, "")
+        out.append(row)
+        if not row["value"]:
+            row["std_note"] = "no value reported"
+            continue
+        if row["metric"] == "unit_cost":
+            row["cost_basis"] = cost_basis(row["notes"])
+        try:
+            number, row["std_unit"], row["basis"] = standardise(row)
+            row["std_value"] = text(number)
+        except Unsafe as reason:
+            row["std_note"] = str(reason)
+        if row["metric"] == "net_debt":
+            row["basis"] = leases(row["notes"], issues)
+    return out + ratio_rows(out, issues)
+
+
+def main():
+    result, skipped, companies = [], [], sorted(COMPANIES.glob("*/data.csv"))
+    for path in companies:
+        ticker, issues = path.parent.name, path.with_name("issues.md")
+        if errors := validate(path, ticker):
+            skipped.append(f"{ticker}: left out, not finished ({len(errors)} validation problems)")
+            continue
+        with open(path, newline="", encoding="utf-8") as f:
+            result += compare(csv.DictReader(f), issues.read_text(encoding="utf-8") if issues.is_file() else "")
+    with open(OUT, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, COLUMNS + ADDED, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(result)
+
+    print(f"{OUT.name}: {len(result)} rows, {len(companies) - len(skipped)} companies")
+    print(*skipped, sep="\n", end="\n" if skipped else "")
+    failed = Counter((r["ticker"], r["commodity"], r["metric"], r["unit"], r["std_note"])
+                     for r in result if r["value"] and not r["std_value"])
+    print(f"\nUnits not converted: {sum(failed.values())} values")
+    for (ticker, commodity, metric, unit, reason), n in sorted(failed.items()):
+        print(f"  {ticker}  {commodity} {metric}, '{unit}' ({n}): {reason}")
+    ratios = [r for r in result if r["metric"] in RATIOS]
+    print(f"\nRatios: {sum(bool(r['std_value']) for r in ratios)} calculated, "
+          f"{sum(not r['std_value'] for r in ratios)} blank, "
+          f"{sum(bool(r['ratio_warning']) for r in ratios)} with a warning")
+    quiet = sorted({r["ticker"] for r in ratios} - {r["ticker"] for r in ratios if r["ratio_warning"]})
+    if quiet:
+        print(f"No warnings at all, so check issues.md by eye: {', '.join(quiet)}")
+    return 1 if skipped else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
