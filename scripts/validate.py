@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Check companies/<ticker>/data.csv against SCHEMA.md.
+
+Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
+"""
+import csv
+import re
+import sys
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"
+COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
+           "unit", "currency", "source_url", "page", "flag", "notes"]
+FINANCIAL = {"revenue", "ebitda", "operating_cash_flow", "capex", "net_debt",
+             "interest_paid", "net_profit"}
+OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
+             "revenue_share"}
+MONEY = FINANCIAL | {"unit_cost", "realised_price"}
+FLAGS = {"", "stale", "partial_year", "restated"}
+NUMBER = re.compile(r"-?\d+(\.\d+)?")
+YEARS = 5
+MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out
+NO_MINE_FIGURES = "no mine figures published"
+
+
+def validate(path, ticker):
+    """Return a list of error strings; empty means the file is valid."""
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != COLUMNS:
+            return [f"columns are {reader.fieldnames}, expected {COLUMNS}"]
+        rows = list(reader)
+    if not rows:
+        return ["no data rows"]
+
+    errors, seen, commodities, group = [], Counter(), {"group"}, {}
+    for n, row in enumerate(rows, 2):
+        def err(msg):
+            errors.append(f"row {n}: {msg}")
+
+        if None in row or None in row.values():
+            err("wrong number of columns")
+            continue
+        commodity, metric, year = row["commodity"], row["metric"], row["fiscal_year"]
+        asset = row["asset"]
+        if row["ticker"] != ticker:
+            err(f"ticker {row['ticker']!r} does not match folder {ticker!r}")
+        if commodity != commodity.strip().lower() or not commodity:
+            err(f"commodity {commodity!r} must be lower case and not blank")
+        if not asset or asset != asset.strip() or (asset != "group" and asset.lower() == "group"):
+            err(f"asset {asset!r} must be 'group' or a mine name")
+        if metric in FINANCIAL and asset != "group":
+            err(f"metric {metric!r} is only allowed for asset 'group'")
+        if row["flag"] not in FLAGS:
+            err(f"unknown flag {row['flag']!r}")
+        if metric not in FINANCIAL | OPERATING:
+            err(f"unknown metric {metric!r}")
+        elif (metric in FINANCIAL) != (commodity == "group"):
+            err(f"metric {metric!r} not allowed for commodity {commodity!r}")
+        try:
+            if str(date.fromisoformat(row["period_end"]).year) != year:
+                err(f"fiscal_year {year!r} does not match period_end {row['period_end']}")
+        except ValueError:
+            err(f"period_end {row['period_end']!r} is not YYYY-MM-DD")
+
+        if row["value"]:
+            if not NUMBER.fullmatch(row["value"]):
+                err(f"value {row['value']!r} is not a plain number")
+            if not row["source_url"].startswith(("https://", "http://")) or not row["page"]:
+                err("value has no source_url or page")
+            if not row["unit"]:
+                err("value has no unit")
+            if (metric in MONEY) != bool(row["currency"]):
+                err("currency is required for money amounts and must be blank otherwise")
+        elif not row["notes"]:
+            err("blank value needs an explanation in notes")
+        seen[commodity, asset, metric, year] += 1
+        commodities.add(commodity)
+        if asset == "group":
+            group[commodity, metric, year] = row
+
+    errors += [f"duplicate: {' / '.join(k)} appears {c} times" for k, c in seen.items() if c > 1]
+
+    years = [int(r["fiscal_year"]) for r in rows if (r["fiscal_year"] or "").isdigit()]
+    if years:
+        expected = {str(max(years) - i) for i in range(YEARS)}
+        extra = {str(y) for y in years} - expected
+        if extra:
+            errors.append(f"years outside the last {YEARS}: {sorted(extra)}")
+        main, share_errors = main_commodities(commodities - {"group"}, group, expected)
+        errors += share_errors
+        for c in sorted(commodities):
+            required = FINANCIAL if c == "group" else OPERATING if c in main else OPERATING - {"unit_cost"}
+            for m in sorted(required):
+                missing = sorted(y for y in expected if (c, m, y) not in group)
+                if missing:
+                    errors.append(f"missing years: {c} / group / {m}: {', '.join(missing)}")
+        mine_values = {(r["commodity"], r["metric"], r["fiscal_year"])
+                       for r in rows if r["asset"] != "group" and r["value"]}
+        for (c, m, y), row in sorted(group.items()):
+            if (c in main and m in ("grade", "unit_cost") and not row["value"]
+                    and (c, m, y) not in mine_values
+                    and NO_MINE_FIGURES not in (row["notes"] or "").lower()):
+                errors.append(f"{c} / {m} / {y}: group value is blank, so add mine rows "
+                              f"or say '{NO_MINE_FIGURES}' in notes")
+    return errors
+
+
+def main_commodities(commodities, group, years):
+    """Main = has unit_cost rows, or is the biggest seller. Also find ones too small to list."""
+    shares = {c: [float(group[c, "revenue_share", y]["value"]) for y in years
+                  if (c, "revenue_share", y) in group
+                  and NUMBER.fullmatch(group[c, "revenue_share", y]["value"])]
+              for c in commodities}
+    main = {c for c, m, _ in group if m == "unit_cost"}
+    if any(shares.values()):
+        main.add(max(sorted(shares), key=lambda c: sum(shares[c])))
+    errors = [f"{c}: under {MIN_SHARE}% of revenue in all {YEARS} years, leave it out"
+              for c, s in sorted(shares.items()) if len(s) == YEARS and max(s) < MIN_SHARE]
+    return main, errors
+
+
+def main(tickers):
+    tickers = tickers or sorted(p.name for p in COMPANIES.glob("*") if p.is_dir())
+    failed = not tickers
+    if failed:
+        print("no companies found")
+    for ticker in tickers:
+        path = COMPANIES / ticker / "data.csv"
+        errors = validate(path, ticker) if path.is_file() else [f"{path} not found"]
+        if not (COMPANIES / ticker / "profile.md").is_file():
+            errors.append("profile.md not found")
+        for e in errors:
+            print(f"{ticker}: {e}")
+        print(f"{ticker}: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
+        failed = failed or bool(errors)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

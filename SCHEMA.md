@@ -1,0 +1,67 @@
+# data.csv schema
+
+One row per number, in `companies/<ticker>/data.csv`.
+
+## Columns
+
+| Column | Meaning |
+|---|---|
+| ticker | Same as the folder name, e.g. `SFR` |
+| commodity | `group` for financial metrics; otherwise the metal, lower case, e.g. `copper` |
+| asset | `group` for company totals; otherwise the mine name, e.g. `MATSA`. If a mine reports a figure only by ore type, add the type: `MATSA (polymetallic ore)` |
+| fiscal_year | Year in which the financial year ends, e.g. `2026` |
+| period_end | Last day of that financial year, `YYYY-MM-DD` |
+| metric | One of the names below |
+| value | Plain number: no commas, symbols or brackets. Blank if not published; `0` only if the company reports nil |
+| unit | As reported, e.g. `thousand`, `t contained`, `per lb payable copper` |
+| currency | ISO code as reported, for money amounts. Blank for physical quantities |
+| source_url | Direct link to the filing |
+| page | Page of the PDF file, counting the first page as 1 (not the printed page number). Ranges as `22-23` |
+| flag | Blank, or one of the flags below |
+| notes | Definition differences, restatements, scope, and why a value is blank |
+
+## Which rows are needed
+
+- **Group rows** for 5 consecutive years, blank where not published: all 7 financial metrics, and the operating metrics for each commodity listed.
+- **Main commodities** need `unit_cost`; by-products don't. A commodity is main if it has a unit cost of its own, or is the biggest by revenue. The validator treats any commodity with group `unit_cost` rows as main, so add them for every main commodity.
+- **Small commodities** are left out if under 5% of revenue in all 5 years. If a year's share isn't published, leave the commodity out only if the filing still shows it was under 5%.
+- **Mine rows** are optional. But if a main commodity's group `grade` or `unit_cost` is blank, add mine rows for that year, or write "no mine figures published" in the group row's notes.
+
+## Flags
+
+A row takes one flag. If two apply, use the first in this list and explain the other in `notes`.
+
+| Flag | Meaning |
+|---|---|
+| restated | The company later changed the figure or its basis; the value is the latest version |
+| stale | Includes an estimate known to be out of date at year-end, e.g. reserves since mined out |
+| partial_year | Covers, or includes, a mine owned for only part of the year |
+
+## What counts as a published number
+
+- Allowed: adding lines published in the same filing (e.g. two cash flow lines, or reserves by deposit). Show the parts in `notes`, or as mine rows.
+- Not allowed: averaging or weighting across mines, reading values off a chart by eye, backing a number out of other numbers, converting units or currency.
+- If a figure is published only mine by mine and can't simply be added (grades, unit costs, prices), leave the group row blank and put the mine figures in mine rows, not in `notes`.
+
+## Financial metrics (commodity and asset = `group`)
+
+| Metric | Definition |
+|---|---|
+| revenue | Statutory sales revenue from the income statement |
+| ebitda | The company's headline EBITDA. Usually non-IFRS: say in `notes` if it is underlying/adjusted, and give the statutory-basis figure if published |
+| operating_cash_flow | Net cash from operating activities, from the cash flow statement |
+| capex | Cash paid for property, plant and equipment plus mine properties/development, from the cash flow statement. Positive. Excludes acquisitions and exploration. Give the company's own headline capex in `notes` |
+| net_debt | The company's reported net debt at year-end. Positive = net debt, negative = net cash. Say whether leases are included |
+| interest_paid | Interest and finance costs paid, from the cash flow statement. Positive |
+| net_profit | Statutory profit after tax, including non-controlling interests. Losses negative. Give the owners' share in `notes` |
+
+## Operating metrics (by commodity)
+
+| Metric | Definition |
+|---|---|
+| production | Metal produced in the year. State contained or payable in `unit`; prefer contained |
+| grade | Average grade of ore processed (head grade), not ore mined or reserve grade |
+| unit_cost | The company's headline unit cost for that metal, on its own definition. Give the measure (C1, AISC...), whether it is net of by-product credits, and the credit in `notes`. Not needed for by-products |
+| realised_price | Average price achieved on metal sold. Say in `notes` whether hedging is included |
+| reserves | Metal contained in total Ore Reserves (proved + probable) in that year's annual statement, as stated: no roll-forward to year-end. Give the statement dates and ownership basis (100% or attributable) in `notes` |
+| revenue_share | The commodity's share of revenue, in %, as published. State the basis in `notes` |
