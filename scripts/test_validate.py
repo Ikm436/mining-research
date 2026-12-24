@@ -85,6 +85,9 @@ check(lambda r: drop(r, "silver", "grade"), "missing years: silver / group / gra
 check(lambda r: edit(r, "silver", "revenue_share", value="4.9"), "silver: under 5%")
 check(lambda r: (edit(r, "silver", "revenue_share", value="4.9"),
                  edit(r, "silver", "revenue_share", 2022, value="5")), None)
+check(lambda r: edit(r, "silver", "revenue_share", value="4.9", notes="KEEP: major producer"), None)
+check(lambda r: (edit(r, "silver", "revenue_share", value="4.9"),
+                 edit(r, "silver", "grade", notes="KEEP: major producer")), "silver: under 5%")
 
 # flag
 for flag in ("stale", "partial_year", "restated"):

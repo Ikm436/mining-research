@@ -21,7 +21,8 @@ MONEY = FINANCIAL | {"unit_cost", "realised_price"}
 FLAGS = {"", "stale", "partial_year", "restated"}
 NUMBER = re.compile(r"-?\d+(\.\d+)?")
 YEARS = 5
-MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out
+MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP
+KEEP = "KEEP: major producer"
 NO_MINE_FIGURES = "no mine figures published"
 
 
@@ -117,8 +118,9 @@ def main_commodities(commodities, group, years):
     main = {c for c, m, _ in group if m == "unit_cost"}
     if any(shares.values()):
         main.add(max(sorted(shares), key=lambda c: sum(shares[c])))
-    errors = [f"{c}: under {MIN_SHARE}% of revenue in all {YEARS} years, leave it out"
-              for c, s in sorted(shares.items()) if len(s) == YEARS and max(s) < MIN_SHARE]
+    errors = [f"{c}: under {MIN_SHARE}% of revenue in all {YEARS} years, leave it out or note '{KEEP}'"
+              for c, s in sorted(shares.items()) if len(s) == YEARS and max(s) < MIN_SHARE
+              and not any(KEEP in group[c, "revenue_share", y]["notes"] for y in years)]
     return main, errors
 
 
