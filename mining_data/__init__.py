@@ -22,10 +22,19 @@ def load(**filters):
             row[column] = number(row[column]) if row[column] else None  # text to number, or None if empty
     found = rows  # second name for the same list; filtering below makes a new list, so rows stays full
     for column, wanted in filters.items():  # splits ticker="BHP" into column and wanted, one filter at a time
-        if column not in rows[0]:
-            raise ValueError(f"no column {column!r}; columns are {', '.join(rows[0])}")
-        wanted = set(wanted) if isinstance(wanted, (list, tuple, set)) else {wanted}
-        if unknown := wanted - {row[column] for row in rows}:
-            raise ValueError(f"no {column} {', '.join(map(repr, unknown))} in the data")
-        found = [row for row in found if row[column] in wanted]
+        if column not in rows[0]:  # not a real column name; every row has the same ones, so check the first
+            raise ValueError(f"no column {column!r}; columns are {', '.join(rows[0])}")  # stop and list the real column names
+        if isinstance(wanted, (list, tuple, set)):  # several values: turn them into a set
+            wanted = set(wanted)
+        else:  # one value: put it in a set by itself
+            wanted = {wanted}
+        real_values = {row[column] for row in rows}  # every value in this column, e.g. all 18 tickers
+        unknown = wanted - real_values  # what you asked for minus what's real; anything left is a mistake
+        if unknown:  # true only if something is left over
+            raise ValueError(f"no {column} {', '.join(map(repr, unknown))} in the data")  # stop and list the values that don't exist
+        matches = []  # start with an empty list
+        for row in found:  # take one dictionary (one CSV line) at a time
+            if row[column] in wanted:  # is its value in this column, e.g. its ticker, one you asked for?
+                matches.append(row)  # yes: keep the whole dictionary
+        found = matches  # found is now only the matching rows Can do found = [row for row in found if row[column] in wanted]
     return found
