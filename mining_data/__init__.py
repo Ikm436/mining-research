@@ -14,14 +14,14 @@ def load(**filters):
     A column or value that isn't in the data raises ValueError, so a typo can't look like missing data.
     """
     # Open the data file that sits next to this one
-    with open(Path(__file__).with_name("comparable.csv"), newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))  # each line becomes a dict: {column: text}
+    with open(Path(__file__).with_name("comparable.csv"), newline="", encoding="utf-8") as f:  # f is the open file
+        rows = list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
     # Turn number columns into real numbers; empty cells become None
     for row in rows:
         for column, number in NUMBERS.items():  # splits "fiscal_year": int into column and number
-            row[column] = number(row[column]) if row[column] else None
-    found = rows
-    for column, wanted in filters.items():
+            row[column] = number(row[column]) if row[column] else None  # text to number, or None if empty
+    found = rows  # second name for the same list; filtering below makes a new list, so rows stays full
+    for column, wanted in filters.items():  # splits ticker="BHP" into column and wanted, one filter at a time
         if column not in rows[0]:
             raise ValueError(f"no column {column!r}; columns are {', '.join(rows[0])}")
         wanted = set(wanted) if isinstance(wanted, (list, tuple, set)) else {wanted}
