@@ -18,17 +18,14 @@ def load(**filters):
         rows = list(csv.DictReader(f))  # each line becomes a dict: {column: text}
     # Turn number columns into real numbers; empty cells become None
     for row in rows:
-        for column, number in NUMBERS.items():
+        for column, number in NUMBERS.items():  # splits "fiscal_year": int into column and number
             row[column] = number(row[column]) if row[column] else None
-    found = rows  # start with everything, then narrow down one filter at a time
+    found = rows
     for column, wanted in filters.items():
-        if column not in rows[0]:  # misspelt column name
+        if column not in rows[0]:
             raise ValueError(f"no column {column!r}; columns are {', '.join(rows[0])}")
-        # Accept one value or several
         wanted = set(wanted) if isinstance(wanted, (list, tuple, set)) else {wanted}
-        # Stop if a value, such as a ticker, is nowhere in the data
         if unknown := wanted - {row[column] for row in rows}:
             raise ValueError(f"no {column} {', '.join(map(repr, unknown))} in the data")
-        # Keep only the matching rows
         found = [row for row in found if row[column] in wanted]
     return found
