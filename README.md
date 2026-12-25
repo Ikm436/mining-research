@@ -25,6 +25,51 @@ In `companies/<ticker>/`:
 - `issues.md`: what is missing, what doesn't fit the schema and judgement calls. SFR doesn't have one.
 - `pdfs/`: the downloaded filings. Git ignores these, so they are not in the repository.
 
+## Using the data in another project
+
+Install it from GitHub. It needs Python 3.9 or later and nothing else:
+
+```
+pip install git+https://github.com/Ikm436/mining-research.git
+```
+
+```python
+from mining_data import formulas, load
+
+rows = load(ticker=["BHP", "RIO"], metric="ebit", fiscal_year=2025)
+rows[0]["std_value"], rows[0]["std_unit"], rows[0]["ratio_warning"]
+
+formulas.ebit(ebitda=1000, depreciation=400)  # the same formula on your own numbers
+```
+
+- `load()` returns every row as a dict. Filter on any column, by one value or a list.
+- `value` and `unit` are as reported. `std_value` and `std_unit` are on common units; calculated rows have only these.
+- A number that isn't published is `None`, not 0. If `value` is there but `std_value` is `None`, `std_note` says why.
+- For pandas: `pd.DataFrame(load())`.
+- Read [Before you compare companies](#before-you-compare-companies) first.
+
+### Formulas
+
+All are in `mining_data/formulas.py`. These are already worked out, so load them like any other metric:
+
+| Metric | Formula |
+|---|---|
+| ebit | EBITDA - depreciation |
+| free_cash_flow | operating cash flow - capex |
+| ebitda_margin, ebit_margin, net_profit_margin, free_cash_flow_margin | each / revenue, % |
+| cash_conversion | operating cash flow / EBITDA, % |
+| net_debt_to_ebitda | net debt / EBITDA |
+| ebitda_to_interest_paid, ebit_to_interest_paid | each / interest paid |
+| capex_to_operating_cash_flow | capex / operating cash flow |
+| unit_margin | realised price - unit cost, per lb, oz or tonne |
+| unit_margin_percent | unit margin / realised price, % |
+
+`growth(current, previous)` and `reserve_life(reserves, production)` are functions only. Whether they are fair depends on the notes of the two rows: a mine may have been sold between the years, and reserves are often at 100% while production is the company's share.
+
+EBIT follows each company's headline EBITDA, so it is usually underlying, before impairments. It can differ from the EBIT a company publishes.
+
+After the data changes, run `compare.py`, commit and push. Then run the install again with `--force-reinstall` in the other project.
+
 ## Running the scripts
 
 Run these from the top folder. They need Python 3 and nothing else.
@@ -32,12 +77,13 @@ Run these from the top folder. They need Python 3 and nothing else.
 ```
 python3 scripts/validate.py          # check every company against SCHEMA.md
 python3 scripts/validate.py BHP RIO  # check only these
-python3 scripts/compare.py           # rebuild comparable.csv
+python3 scripts/compare.py           # rebuild mining_data/comparable.csv
 python3 scripts/test_validate.py     # tests
 python3 scripts/test_compare.py
+python3 scripts/test_load.py
 ```
 
-`compare.py` puts all the companies in `comparable.csv` on common units and adds four ratios. It leaves out any company that fails validation. It never converts currencies.
+`compare.py` puts all the companies in `mining_data/comparable.csv` on common units and adds the formulas. It leaves out any company that fails validation. It never converts currencies.
 
 ## Before you compare companies
 
@@ -45,6 +91,6 @@ python3 scripts/test_compare.py
 
 - `cost_basis`: which cost measure it is (such as C1 or AISC), and whether by-product credits are taken off. Only compare costs with the same basis.
 - `basis`: whether tonnes are wet or dry, whether metal is contained, payable or recoverable, and whether net debt includes leases.
-- `ratio_warning`: why a ratio's two inputs may not match, for example when EBITDA includes a joint venture that revenue leaves out.
+- `ratio_warning`: why a calculated row's inputs may not match, for example when EBITDA includes a joint venture that revenue leaves out.
 
 These columns are worked out from the wording in the notes, so a blank warning doesn't prove a ratio is safe. Also check `currency`, `flag` and `notes`, and the company's `issues.md`. Year-ends differ too: see `period_end`.

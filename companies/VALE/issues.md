@@ -9,3 +9,4 @@
 - **Interest paid covers loans only.** Payments on participative debentures are in `notes`, because the 2025 figure mixes interest with a partial repurchase.
 - **EBITDA for 2021 is on an older definition.** No restated figure was found.
 - **Production in 2024 and 2025 still counts nickel from PTVI ore at 100%**, although Vale holds only a minority stake.
+- **EBIT is slightly overstated from 2022.** EBITDA includes associates and joint ventures, but the depreciation published leaves them out.

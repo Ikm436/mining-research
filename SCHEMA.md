@@ -22,7 +22,7 @@ One row per number, in `companies/<ticker>/data.csv`.
 
 ## Which rows are needed
 
-- **Group rows** for 5 consecutive years, blank where not published: all 7 financial metrics, and the operating metrics for each commodity listed.
+- **Group rows** for 5 consecutive years, blank where not published: all 8 financial metrics, and the operating metrics for each commodity listed.
 - **Main commodities** need `unit_cost`; by-products don't. A commodity is main if it has a unit cost of its own, or is the biggest by revenue. The validator treats any commodity with group `unit_cost` rows as main, so add them for every main commodity.
 - **Small commodities** are left out if under 5% of revenue in all 5 years. If a year's share isn't published, leave the commodity out only if the filing still shows it was under 5%. Exception: keep a small commodity if the company is a major producer of it, and put "KEEP: major producer" in the notes of its group `revenue_share` rows.
 - **Mine rows** are optional. But if a main commodity's group `grade` or `unit_cost` is blank, add mine rows for that year, or write "no mine figures published" in the group row's notes.
@@ -49,6 +49,7 @@ A row takes one flag. If two apply, use the first in this list and explain the o
 |---|---|
 | revenue | Statutory sales revenue from the income statement |
 | ebitda | The company's headline EBITDA. Usually non-IFRS: say in `notes` if it is underlying/adjusted, and give the statutory-basis figure if published |
+| depreciation | Depreciation and amortisation charged in the year, without impairments. Positive. Take it from the company's EBITDA reconciliation if there is one, so that `ebitda` less `depreciation` is EBIT. If EBITDA includes equity accounted businesses and this figure already allows for them, start `notes` with "SAME SCOPE AS EBITDA" |
 | operating_cash_flow | Net cash from operating activities, from the cash flow statement |
 | capex | Cash paid for property, plant and equipment plus mine properties/development, from the cash flow statement. Positive. Excludes acquisitions and exploration. Give the company's own headline capex in `notes` |
 | net_debt | The company's reported net debt at year-end. Positive = net debt, negative = net cash. Say whether leases are included |

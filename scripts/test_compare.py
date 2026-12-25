@@ -79,22 +79,30 @@ for notes, wanted in {
     assert compare.cost_basis(notes) == wanted, (notes, compare.cost_basis(notes))
 
 
-# ratios
+# formulas
 def ratios(issues="", **changes):
-    """Ratio rows for one year; each change is the fields to alter on that metric, or None to drop it."""
+    """Formula rows for one year; each change is the fields to alter on that metric, or None to drop it."""
     rows = {"revenue": row("revenue", "2000"), "ebitda": row("ebitda", "1000"),
             "net_debt": row("net_debt", "500", notes="INCLUDES leases."),
             "interest_paid": row("interest_paid", "50"), "capex": row("capex", "300"),
-            "operating_cash_flow": row("operating_cash_flow", "600")}
+            "operating_cash_flow": row("operating_cash_flow", "600"),
+            "depreciation": row("depreciation", "400"), "net_profit": row("net_profit", "200")}
     for metric, change in changes.items():
         rows[metric] = rows[metric] | change if change else None
     out = compare.compare([r for r in rows.values() if r], issues)
-    return {r["metric"]: r for r in out if r["metric"] in compare.RATIOS}
+    return {r["metric"]: r for r in out if r["metric"] in compare.CALCULATED}
 
 
-MARGIN, DEBT, COVER, CAPEX = compare.RATIOS
+MARGIN, DEBT, COVER, CAPEX = ("ebitda_margin", "net_debt_to_ebitda", "ebitda_to_interest_paid",
+                              "capex_to_operating_cash_flow")
 clean = ratios()
-assert {m: r["std_value"] for m, r in clean.items()} == {MARGIN: "50", DEBT: "0.5", COVER: "20", CAPEX: "0.5"}
+assert {m: r["std_value"] for m, r in clean.items()} == {
+    "ebit": "600", "free_cash_flow": "300", MARGIN: "50", "ebit_margin": "30", "net_profit_margin": "10",
+    "free_cash_flow_margin": "15", "cash_conversion": "60", DEBT: "0.5", COVER: "20",
+    "ebit_to_interest_paid": "12", CAPEX: "0.5"}
+assert (clean["ebit"]["std_unit"], clean["ebit_margin"]["std_unit"]) == ("USD million", "%")
+assert ratios(depreciation=None)["ebit"]["std_note"] == "missing depreciation"
+assert ratios(depreciation=None)["ebit_margin"]["std_note"] == "missing EBIT"
 assert not any(r["ratio_warning"] for r in clean.values())
 assert ratios(ebitda={"value": "1000000", "unit": "thousand"})[MARGIN]["std_value"] == "50"
 assert ratios(net_debt={"value": ""})[DEBT]["std_note"] == "missing net debt"
@@ -111,6 +119,11 @@ def warns(ratio, wanted, issues="", **changes):
 
 SHARE = "Underlying EBITDA. Includes the company's share of Escondida and other equity accounted units."
 warns(MARGIN, "EBITDA includes a share of equity accounted businesses, revenue doesn't", ebitda=SHARE)
+warns("ebit", "equity accounted businesses, depreciation doesn't", ebitda=SHARE)
+warns("ebit", None, ebitda=SHARE, depreciation="SAME SCOPE AS EBITDA. Includes the share.")
+warns("ebit_margin", "revenue doesn't", ebitda=SHARE, depreciation="SAME SCOPE AS EBITDA.")
+warns("ebit_to_interest_paid", "net of interest received", interest_paid="Net interest paid.")
+warns("free_cash_flow", "capex includes exploration", capex="Includes exploration.")
 warns(MARGIN, None, ebitda="OLD: excludes the share of EBITDA from associates.")
 warns(MARGIN, "partners' share", ebitda="Attributable, WITHOUT the partners' share.")
 warns(MARGIN, "EBITDA includes sold", ebitda="Covers businesses sold.", revenue="Restated to exclude a mine.")
@@ -131,6 +144,21 @@ warns(DEBT, "don't say if net debt includes leases", net_debt="Debt less cash.")
 warns(DEBT, "net debt excludes leases", "- **Net cash leaves out leases.**", net_debt="Debt less cash.")
 warns(DEBT, "part of the year", ebitda={"flag": "partial_year"})
 warns(DEBT, "published in billions only", net_debt={"value": "0.5", "unit": "billion", "notes": "INCLUDES leases."})
+
+
+# price less cost, per product
+def unit_margins(commodity, price, cost, price_currency="USD"):
+    out = compare.compare([row("realised_price", "100", price, commodity, currency=price_currency),
+                           row("unit_cost", "60", cost, commodity, "C1 cost.")])
+    return [(r["std_value"], r["std_unit"], r["std_note"], r["ratio_warning"]) for r in out[2:]]
+
+
+assert unit_margins("gold", "per oz", "per oz sold") == [("40", "USD per oz", "", ""), ("40", "%", "", "")]
+assert unit_margins("iron ore", "per wmt", "per wmt sold")[0][3] == ""
+assert unit_margins("iron ore", "per dmt", "per wmt")[0][3] == "price is per dry tonne, cost is per wet tonne"
+assert "don't say" in unit_margins("iron ore", "per t", "per wmt")[0][3]
+assert unit_margins("gold", "per oz", "per oz", "AUD")[0][::2] == ("", "inputs are in different currencies")
+assert len(compare.compare([row("realised_price", "1", "per oz", "gold")])) == 1  # no cost, so no margin
 
 
 # whole run: picks up a new company, leaves out an unfinished one, never touches the company files

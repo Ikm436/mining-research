@@ -13,7 +13,7 @@ from pathlib import Path
 COMPANIES = Path(__file__).resolve().parent.parent / "companies"
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
-FINANCIAL = {"revenue", "ebitda", "operating_cash_flow", "capex", "net_debt",
+FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex", "net_debt",
              "interest_paid", "net_profit"}
 OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
              "revenue_share"}

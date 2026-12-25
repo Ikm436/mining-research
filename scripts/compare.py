@@ -10,10 +10,15 @@ import csv
 import re
 import sys
 from collections import Counter
+from inspect import signature
+from itertools import combinations
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from mining_data import formulas
 from validate import COLUMNS, COMPANIES, FINANCIAL, validate
 
-OUT = COMPANIES.parent / "comparable.csv"
+OUT = COMPANIES.parent / "mining_data" / "comparable.csv"
 ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]
 
 LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in a pound and in a troy ounce
@@ -146,16 +151,24 @@ def cost_basis(notes):
     return f"{measure or 'measure unclear'}, {by_product or 'net or gross unclear'}"
 
 
-# --- ratios ---------------------------------------------------------------------------------
+# --- formulas -------------------------------------------------------------------------------
 
-RATIOS = {  # name: (top, bottom, unit)
-    "ebitda_margin": ("ebitda", "revenue", "%"),
-    "net_debt_to_ebitda": ("net_debt", "ebitda", "x"),
-    "ebitda_to_interest_paid": ("ebitda", "interest_paid", "x"),
-    "capex_to_operating_cash_flow": ("capex", "operating_cash_flow", "x"),
+# Unit of each result; "" keeps the inputs' unit. An input that is itself a formula must come first.
+FINANCIAL_FORMULAS = {
+    formulas.ebit: "", formulas.free_cash_flow: "",
+    formulas.ebitda_margin: "%", formulas.ebit_margin: "%", formulas.net_profit_margin: "%",
+    formulas.free_cash_flow_margin: "%", formulas.cash_conversion: "%",
+    formulas.net_debt_to_ebitda: "x", formulas.ebitda_to_interest_paid: "x",
+    formulas.ebit_to_interest_paid: "x", formulas.capex_to_operating_cash_flow: "x",
 }
+UNIT_FORMULAS = {formulas.unit_margin: "", formulas.unit_margin_percent: "%"}
+CALCULATED = {f.__name__ for f in FINANCIAL_FORMULAS | UNIT_FORMULAS}
+SAME_SCOPE = "SAME SCOPE AS EBITDA"  # opens depreciation notes that already cover equity accounted units
 LABEL = {"ebitda": "EBITDA", "revenue": "revenue", "net_debt": "net debt", "capex": "capex",
-         "interest_paid": "interest paid", "operating_cash_flow": "operating cash flow"}
+         "interest_paid": "interest paid", "operating_cash_flow": "operating cash flow",
+         "depreciation": "depreciation", "net_profit": "net profit", "ebit": "EBIT",
+         "free_cash_flow": "free cash flow", "realised_price": "realised price",
+         "unit_cost": "unit cost", "unit_margin": "unit margin"}
 
 
 def leases(notes, issues=""):
@@ -173,7 +186,7 @@ def scope(notes):
 
 
 def warnings(name, top, bottom, issues):
-    """Reasons the two inputs of a ratio don't match, or don't match other companies.
+    """Reasons two reported inputs of a formula don't match, or don't match other companies.
 
     shortcut: matches the wording used in the notes; add a rule when a new company words it differently.
     """
@@ -183,8 +196,9 @@ def warnings(name, top, bottom, issues):
 
     if "ebitda" in note:
         ebitda = note["ebitda"]
-        if any(re.match(r"(?i)(now )?includes .*(associates|joint venture|equity accounted|share of)", s)
-               for s in re.split(r"(?<=[.;])\s+", ebitda)):
+        includes = r"(?i)(now )?includes .*(associates|joint venture|equity accounted|share of)"
+        if not note[other].startswith(SAME_SCOPE) and any(
+                re.match(includes, s) for s in re.split(r"(?<=[.;])\s+", ebitda)):
             out.append(f"EBITDA includes a share of equity accounted businesses, {LABEL[other]} doesn't")
         if re.search(r"(?i)without the partners' share", ebitda):
             out.append(f"EBITDA leaves out partners' share of the mines, {LABEL[other]} includes it")
@@ -223,7 +237,7 @@ def warnings(name, top, bottom, issues):
             out.append("EBITDA covers a mine owned for part of the year, net debt is at year-end")
         if rows["net_debt"]["unit"] == "billion":
             out.append("net debt is rounded: published in billions only")
-    if name == "ebitda_to_interest_paid":
+    if "interest_paid" in note:
         interest = note["interest_paid"]
         if re.search(r"(?i)\bnet interest paid|less interest received|net of interest received", interest):
             out.append("interest is net of interest received, so the ratio looks high")
@@ -233,7 +247,7 @@ def warnings(name, top, bottom, issues):
             out.append("interest may leave out some capitalised borrowing costs")
         if re.search(r"(?i)loans and borrowings only", interest):
             out.append("interest covers loans only, not other debt payments")
-    if name == "capex_to_operating_cash_flow":
+    if "capex" in note:
         for pattern, message in {
                 r"includes (capitalised )?exploration": "capex includes exploration",
                 r"intangible assets": "capex includes intangible assets",
@@ -246,42 +260,74 @@ def warnings(name, top, bottom, issues):
                     "capex excludes advance payments or deposits"}.items():
             if re.search(pattern, note["capex"], re.I):
                 out.append(message)
-        if float(bottom["value"]) < 0:
+        if name == "capex_to_operating_cash_flow" and float(bottom["value"]) < 0:
             out.append("operating cash flow is negative, so the ratio has no useful meaning")
-    return "; ".join(out)
+    return out
 
 
-def ratio_rows(rows, issues):
-    """One row per ratio and year. std_value is blank if an input is missing."""
-    group = {(r["fiscal_year"], r["metric"]): r for r in rows if r["metric"] in FINANCIAL}
+def unit_warnings(price, cost):
+    """Bulk products only: wet tonnes weigh more than dry ones, so price and cost must match."""
+    if price["commodity"] not in BULK:
+        return ""
+    a, b = (next((p for p in r["basis"].split(", ") if p in ("wet", "dry")), None) for r in (price, cost))
+    if not a or not b:
+        return "the notes don't say if price and cost are both per wet or both per dry tonne"
+    return f"price is per {a} tonne, cost is per {b} tonne" if a != b else ""
+
+
+def formula_rows(rows, issues):
+    """One row per formula: every year for group money, and wherever a product has a price and a cost.
+
+    std_value is blank if an input is missing.
+    """
+    tables = {}
+    for r in rows:
+        tables.setdefault((r["commodity"], r["asset"], r["fiscal_year"]), {})[r["metric"]] = r
     out = []
-    for year in sorted({y for y, _ in group}):
-        for name, (a, b, unit) in RATIOS.items():
-            top, bottom = group.get((year, a)), group.get((year, b))
-            some = top or bottom or group[next(k for k in group if k[0] == year)]
+    for key, table in sorted(tables.items(), key=lambda t: (t[0][0] != "group", t[0])):
+        financial = key[0] == "group"
+        if not financial and not {"realised_price", "unit_cost"} <= table.keys():
+            continue
+        some, sources = next(iter(table.values())), {m: [m] for m in table}
+        for formula, unit in (FINANCIAL_FORMULAS if financial else UNIT_FORMULAS).items():
+            name, needs = formula.__name__, list(signature(formula).parameters)
+            inputs = [table.get(m) for m in needs]
             row = dict.fromkeys(COLUMNS + ADDED, "") | {
                 k: some[k] for k in ("ticker", "commodity", "asset", "fiscal_year", "period_end")}
             row |= {"metric": name, "std_unit": unit}
+            sources[name] = list(dict.fromkeys(s for m in needs for s in sources.get(m, [])))
             out.append(row)
-            missing = [LABEL[m] for m, r in ((a, top), (b, bottom)) if not r or not r["std_value"]]
+            table[name] = row
+            if name == "net_debt_to_ebitda" and inputs[0]:
+                row["basis"] = inputs[0]["basis"]
+            if not financial:
+                row["cost_basis"] = table["unit_cost"]["cost_basis"]
+            missing = [LABEL[m] for m, r in zip(needs, inputs) if not r or not r["std_value"]]
             if missing:
                 row["std_note"] = f"missing {' and '.join(missing)}"
-            elif top["currency"] != bottom["currency"]:
+                continue
+            if len({r["std_unit"] for r in inputs}) > 1:
                 row["std_note"] = "inputs are in different currencies"
-            elif not float(bottom["value"]):
-                row["std_note"] = f"{LABEL[b]} is zero"
+                continue
+            numbers = [float(r["std_value"]) for r in inputs]
+            if unit and not numbers[1]:
+                row["std_note"] = f"{LABEL[needs[1]]} is zero"
+                continue
+            row["std_value"] = text(formula(*numbers))
+            row["std_unit"] = unit or inputs[0]["std_unit"]
+            parts = [f"{LABEL[m]} {text(n)}" for m, n in zip(needs, numbers)]
+            row["notes"] = f"Calculated: {(' / ' if unit else ' - ').join(parts)}, {inputs[0]['std_unit']}."
+            if financial:
+                found = [w for a, b in combinations(sources[name], 2)
+                         for w in warnings(name, table[a], table[b], issues)]
+                row["ratio_warning"] = "; ".join(dict.fromkeys(found))
             else:
-                x, y = standardise(top)[0], standardise(bottom)[0]
-                row["std_value"] = text(x / y * (100 if unit == "%" else 1))
-                row["notes"] = f"Calculated: {LABEL[a]} {text(x)} / {LABEL[b]} {text(y)}, {top['std_unit']}."
-                row["ratio_warning"] = warnings(name, top, bottom, issues)
-            if name == "net_debt_to_ebitda" and top:
-                row["basis"] = top["basis"]
+                row["ratio_warning"] = unit_warnings(table["realised_price"], table["unit_cost"])
     return out
 
 
 def compare(rows, issues=""):
-    """Add the new columns to one company's rows, then add its ratio rows."""
+    """Add the new columns to one company's rows, then add its calculated rows."""
     out = []
     for source in rows:
         row = dict(source) | dict.fromkeys(ADDED, "")
@@ -298,7 +344,7 @@ def compare(rows, issues=""):
             row["std_note"] = str(reason)
         if row["metric"] == "net_debt":
             row["basis"] = leases(row["notes"], issues)
-    return out + ratio_rows(out, issues)
+    return out + formula_rows(out, issues)
 
 
 def main():
@@ -322,8 +368,8 @@ def main():
     print(f"\nUnits not converted: {sum(failed.values())} values")
     for (ticker, commodity, metric, unit, reason), n in sorted(failed.items()):
         print(f"  {ticker}  {commodity} {metric}, '{unit}' ({n}): {reason}")
-    ratios = [r for r in result if r["metric"] in RATIOS]
-    print(f"\nRatios: {sum(bool(r['std_value']) for r in ratios)} calculated, "
+    ratios = [r for r in result if r["metric"] in CALCULATED]
+    print(f"\nFormulas: {sum(bool(r['std_value']) for r in ratios)} calculated, "
           f"{sum(not r['std_value'] for r in ratios)} blank, "
           f"{sum(bool(r['ratio_warning']) for r in ratios)} with a warning")
     quiet = sorted({r["ticker"] for r in ratios} - {r["ticker"] for r in ratios if r["ratio_warning"]})

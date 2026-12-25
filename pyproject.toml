@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mining-data"
+version = "0.1.0"
+description = "Five years of figures for listed mining companies, from their own filings"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+packages = ["mining_data"]
+
+[tool.setuptools.package-data]
+mining_data = ["comparable.csv"]
