@@ -18,6 +18,7 @@ COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric"
 # Money figures for the whole company. Every company needs a row for each of these, for all 5 years
 FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex", "net_debt",
              "interest_paid", "net_profit"}
+# Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost
 OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
              "revenue_share"}
 MONEY = FINANCIAL | {"unit_cost", "realised_price"}
