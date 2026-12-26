@@ -20,7 +20,9 @@ Call them directly for your own numbers. Money inputs must be in the same curren
 
 # ---------- PROFIT AND CASH (an amount of money) ----------
 
-def ebit(ebitda, depreciation):
+# In this data, "depreciation" means depreciation AND amortisation (the D and the A in EBITDA).
+# Taking off only depreciation would give EBITA, not EBIT.
+def ebit(ebitda, depreciation):  # EBIT = EBITDA - depreciation and amortisation
     """Earnings before interest and tax. Before any impairment the company leaves out of its EBITDA."""
     return ebitda - depreciation  # 1000 - 400 = 600
 

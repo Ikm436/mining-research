@@ -76,7 +76,7 @@ All are in `mining_data/formulas.py`. These are already worked out, so load them
 
 | Metric | Formula |
 |---|---|
-| ebit | EBITDA - depreciation |
+| ebit | EBITDA - depreciation and amortisation (both are in the `depreciation` metric) |
 | free_cash_flow | operating cash flow - capex |
 | ebitda_margin, ebit_margin, net_profit_margin, free_cash_flow_margin | each / revenue, % |
 | cash_conversion | operating cash flow / EBITDA, % |
