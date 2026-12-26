@@ -34,7 +34,7 @@ NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -47
 YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP
 KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold
-NO_MINE_FIGURES = "no mine figures published"
+NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either
 
 
 def validate(path, ticker):
