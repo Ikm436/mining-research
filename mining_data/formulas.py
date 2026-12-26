@@ -56,7 +56,7 @@ def free_cash_flow_margin(free_cash_flow, revenue):  # free cash flow margin = f
 
 # ---------- CASH QUALITY (is profit turning into cash, and where does it go?) ----------
 
-def cash_conversion(operating_cash_flow, ebitda):
+def cash_conversion(operating_cash_flow, ebitda):  # cash conversion = operating cash flow / EBITDA x 100
     """% of EBITDA that became operating cash. None if EBITDA is zero or negative."""
     if ebitda > 0:
         return operating_cash_flow / ebitda * 100  # 600 / 1000 = 60%
