@@ -85,12 +85,12 @@ def ebit_to_interest_paid(ebit, interest_paid):
 
 # ---------- PER PRODUCT (one lb, oz or tonne) ----------
 
-def unit_margin(realised_price, unit_cost):
+def unit_margin(realised_price, unit_cost):  # unit margin = price sold at - cost to produce
     """Margin per lb, oz or tonne. What it leaves out depends on the row's cost_basis (C1, AISC...)."""
     return realised_price - unit_cost  # sold at 5, cost 2: 5 - 2 = 3
 
 
-def unit_margin_percent(unit_margin, realised_price):
+def unit_margin_percent(unit_margin, realised_price):  # unit margin % = unit margin / price sold at x 100
     """The same as a % of the price."""
     return unit_margin / realised_price * 100  # 3 / 5 = 60%
 
@@ -98,7 +98,7 @@ def unit_margin_percent(unit_margin, realised_price):
 # ---------- FUNCTIONS ONLY (not in load(), so call them yourself) ----------
 # Whether these are fair depends on the notes of the two rows you use.
 
-def growth(current, previous):
+def growth(current, previous):  # growth = (this year / last year - 1) x 100
     """% change. None if previous is zero or negative. Check both years cover the same businesses."""
     if previous > 0:
         return (current / previous - 1) * 100  # 110 now, 100 before: 1.1 - 1 = 0.1, so 10%
