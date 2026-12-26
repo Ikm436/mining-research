@@ -27,7 +27,7 @@ def ebit(ebitda, depreciation):  # EBIT = EBITDA - depreciation and amortisation
     return ebitda - depreciation  # 1000 - 400 = 600
 
 
-def free_cash_flow(operating_cash_flow, capex):
+def free_cash_flow(operating_cash_flow, capex):  # free cash flow = operating cash flow - capex
     """Cash left after paying for mines and equipment."""
     return operating_cash_flow - capex  # 600 - 300 = 300
 
