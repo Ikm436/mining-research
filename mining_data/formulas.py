@@ -49,7 +49,7 @@ def net_profit_margin(net_profit, revenue):  # net profit margin = net profit / 
     return net_profit / revenue * 100  # 200 / 2000 = 10%
 
 
-def free_cash_flow_margin(free_cash_flow, revenue):
+def free_cash_flow_margin(free_cash_flow, revenue):  # free cash flow margin = free cash flow / total revenue x 100
     """What's left as spare cash."""
     return free_cash_flow / revenue * 100  # 300 / 2000 = 15%
 
