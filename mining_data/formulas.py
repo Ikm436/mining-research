@@ -64,7 +64,7 @@ def cash_conversion(operating_cash_flow, ebitda):  # cash conversion = operating
         return None
 
 
-def capex_to_operating_cash_flow(capex, operating_cash_flow):
+def capex_to_operating_cash_flow(capex, operating_cash_flow):  # capex to operating cash flow = capex / operating cash flow
     """Share of operating cash spent on mines and equipment. Above 1 means it spent more than it made.
 
     None if operating cash flow is zero or negative.
