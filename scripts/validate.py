@@ -44,11 +44,14 @@ def validate(path, ticker):
         if reader.fieldnames != COLUMNS:  # reads only the headers: are they exactly the same as COLUMNS?
             return [f"columns are {reader.fieldnames}, expected {COLUMNS}"]  # no: stop here and say what's wrong
         rows = list(reader)  # yes: now read every row, each as a dictionary
-    if not rows:
-        return ["no data rows"]
+    if not rows:  # the headers were right, but there is nothing under them
+        return ["no data rows"]  # stop here, there is nothing to check
 
-    errors, seen, commodities, group = [], Counter(), {"group"}, {}
-    for n, row in enumerate(rows, 2):
+    errors = []  # every mistake found goes in here. Still empty at the end = the file passes
+    seen = Counter()  # counts each row, to spot the same one entered twice
+    commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group"
+    group = {}  # the company-wide rows, to check no years are missing
+    for n, row in enumerate(rows, 2):  # n is the line number in data.csv: files count from 1, not 0, and line 1 is the headers
         def err(msg):
             errors.append(f"row {n}: {msg}")
 
