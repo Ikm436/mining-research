@@ -2647,7 +2647,7 @@ MIN,group,group,2025,2025-06-30,cash_conversion,,,,,,,"Calculated: operating cas
 MIN,group,group,2025,2025-06-30,net_debt_to_ebitda,,,,,,,"Calculated: net debt 5349 / EBITDA 901, AUD million.",5.9367,x,leases included,,,
 MIN,group,group,2025,2025-06-30,ebitda_to_interest_paid,,,,,,,"Calculated: EBITDA 901 / interest paid 472, AUD million.",1.9089,x,,,,
 MIN,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 143 / interest paid 472, AUD million.",0.303,x,,,,
-MIN,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2030 / operating cash flow -475, AUD million.",-4.2737,x,,,,"capex includes equipment financed later; operating cash flow is negative, so the ratio has no useful meaning"
+MIN,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,,,x,,,"operating cash flow is zero or negative, so the result would mislead",
 MIN,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 2551 - depreciation 928, AUD million.",1623,AUD million,,,,
 MIN,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 2084 - capex 1184, AUD million.",900,AUD million,,,,
 MIN,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 2551 / revenue 6461, AUD million.",39.4831,%,,,,
