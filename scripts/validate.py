@@ -21,6 +21,7 @@ FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex"
 # Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost
 OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
              "revenue_share"}
+# Metrics that must have a currency: all of FINANCIAL plus these two. The rest are tonnes, ounces or %
 MONEY = FINANCIAL | {"unit_cost", "realised_price"}
 FLAGS = {"", "stale", "partial_year", "restated"}
 NUMBER = re.compile(r"-?\d+(\.\d+)?")
