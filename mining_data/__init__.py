@@ -43,13 +43,19 @@ def load(**filters):  # ** collects what you type into a dictionary, e.g. {"tick
     return found  # after the last filter
 
 
-def get(ticker, metric, fiscal_year, commodity="group", asset="group"):
+def get(ticker, metric, fiscal_year, commodity="group", asset="group"):  # "group" = whole company, used if you leave it out
     """One number for one company, e.g. get("BHP", "ebit", 2025). None if it wasn't published.
 
     For a product, add the commodity: get("ABX", "unit_margin", 2025, commodity="gold")
     You only get the number. Its currency, notes and any warning are on the row: use load() to see them.
     """
-    rows = load(ticker=ticker, metric=metric, fiscal_year=fiscal_year, commodity=commodity, asset=asset)
+    rows = load(  # find the row that matches everything you typed
+        ticker=ticker,  # left: the column to filter on. right: what you typed, e.g. "BHP"
+        metric=metric,
+        fiscal_year=fiscal_year,
+        commodity=commodity,
+        asset=asset,
+    )
     if not rows:  # each name is real, but not together, e.g. copper for Kumba
         raise ValueError(f"no {metric} for {ticker} in {fiscal_year} (commodity {commodity!r}, asset {asset!r})")
-    return rows[0]["std_value"]  # these five filters only ever match one row, so take the first
+    return rows[0]["std_value"]  # rows is a list with one dictionary in it: [0] takes it out, then get its number

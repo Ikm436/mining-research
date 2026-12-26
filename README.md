@@ -49,7 +49,7 @@ To correct a number, change it in the company's `data.csv` and repeat steps 6 an
 Install it from GitHub. It needs Python 3.9 or later and nothing else:
 
 ```
-pip install git+https://github.com/Ikm436/mining-research.git
+python3 -m pip install git+https://github.com/Ikm436/mining-research.git
 ```
 
 ```python
