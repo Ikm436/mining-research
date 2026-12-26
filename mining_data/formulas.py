@@ -77,7 +77,7 @@ def capex_to_operating_cash_flow(capex, operating_cash_flow):  # capex to operat
 
 # ---------- DEBT (can it carry what it owes?) ----------
 
-def net_debt_to_ebitda(net_debt, ebitda):
+def net_debt_to_ebitda(net_debt, ebitda):  # net debt to EBITDA = net debt / EBITDA
     """Years of EBITDA needed to pay off the debt. Lower is safer; negative means more cash than debt.
 
     None if EBITDA is zero or negative.
