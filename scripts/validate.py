@@ -40,10 +40,10 @@ NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in d
 def validate(path, ticker):
     """Return a list of error strings; empty means the file is valid."""
     with open(path, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        if reader.fieldnames != COLUMNS:
-            return [f"columns are {reader.fieldnames}, expected {COLUMNS}"]
-        rows = list(reader)
+        reader = csv.DictReader(f)  # gets ready to read f, but reads no rows yet
+        if reader.fieldnames != COLUMNS:  # reads only the headers: are they exactly the same as COLUMNS?
+            return [f"columns are {reader.fieldnames}, expected {COLUMNS}"]  # no: stop here and say what's wrong
+        rows = list(reader)  # yes: now read every row, each as a dictionary
     if not rows:
         return ["no data rows"]
 
