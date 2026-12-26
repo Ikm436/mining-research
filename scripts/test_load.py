@@ -18,7 +18,7 @@ assert blank["value"] is None and blank["std_value"] is None  # never 0
 [ebit] = load(ticker="S32", metric="ebit", fiscal_year=2026)
 assert ebit["std_value"] == formulas.ebit(2462, 745) == 1717  # South32 publishes 1,717 itself
 assert round(formulas.growth(110, 100), 9) == 10 and formulas.growth(5, -5) is None
-assert formulas.reserve_life(100, 20) == 5 and formulas.reserve_life(100, 0) is None
+assert formulas.reserves_to_production_ratio(100, 20) == 5 and formulas.reserves_to_production_ratio(100, 0) is None
 
 assert get("S32", "ebit", 2026) == 1717
 assert get("ABX", "unit_margin", 2025, commodity="gold") == 3501 - 1637

@@ -126,8 +126,8 @@ def growth(current, previous):  # growth = (this year / last year - 1) x 100
     else:  # a % change from zero or a loss means nothing
         return None
 
-
-def reserve_life(reserves, production):
+# Careful: both must measure the same thing. Tonnes of ore / tonnes of copper metal gives a wrong answer, and the code can't spot it.
+def reserves_to_production_ratio(reserves, production):  # reserves to production ratio = reserves / production
     """Years left at this rate. None if nothing was produced. Use the same unit, ownership share and basis (ore, contained or recovered metal) for both."""
     if production:
         return reserves / production  # 100 in the ground, 20 mined a year = 5 years

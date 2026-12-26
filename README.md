@@ -86,7 +86,7 @@ All are in `mining_data/formulas.py`. These are already worked out, so load them
 | unit_margin | realised price - unit cost, per lb, oz or tonne |
 | unit_margin_percent | unit margin / realised price, % |
 
-`growth(current, previous)` and `reserve_life(reserves, production)` are functions only. Whether they are fair depends on the notes of the two rows: a mine may have been sold between the years, and reserves are often at 100% while production is the company's share.
+`growth(current, previous)` and `reserves_to_production_ratio(reserves, production)` are functions only. Whether they are fair depends on the notes of the two rows: a mine may have been sold between the years, and reserves are often at 100% while production is the company's share.
 
 EBIT follows each company's headline EBITDA, so it is usually underlying, before impairments. It can differ from the EBIT a company publishes.
 
