@@ -30,8 +30,8 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")
-YEARS = 5
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't
+YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP
 KEEP = "KEEP: major producer"
 NO_MINE_FIGURES = "no mine figures published"
