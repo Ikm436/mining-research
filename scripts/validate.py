@@ -77,10 +77,10 @@ def validate(path, ticker):
             err(f"unknown metric {metric!r}")
         elif (metric in FINANCIAL) != (commodity == "group"):  # is it on the right kind of row? revenue is for group, production is for copper
             err(f"metric {metric!r} not allowed for commodity {commodity!r}")
-        try:
-            if str(date.fromisoformat(row["period_end"]).year) != year:
+        try:  # turning text into a date crashes if Python can't read it, like 31/12/2023, so have a go...
+            if str(date.fromisoformat(row["period_end"]).year) != year:  # does the date's year match fiscal_year?
                 err(f"fiscal_year {year!r} does not match period_end {row['period_end']}")
-        except ValueError:
+        except ValueError:  # ...and if it crashes, write it down as a mistake and carry on
             err(f"period_end {row['period_end']!r} is not YYYY-MM-DD")
 
         if row["value"]:
