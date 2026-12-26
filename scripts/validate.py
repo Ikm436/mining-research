@@ -52,7 +52,7 @@ def validate(path, ticker):
     commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group"
     group = {}  # the company-wide rows, to check no years are missing
     for n, row in enumerate(rows, 2):  # n is the line number in data.csv: files count from 1, not 0, and line 1 is the headers
-        def err(msg):
+        def err(msg):  # a shortcut for the checks below: adds the message to errors, with its row number in front
             errors.append(f"row {n}: {msg}")
 
         if None in row or None in row.values():
