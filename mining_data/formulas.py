@@ -39,7 +39,7 @@ def ebitda_margin(ebitda, revenue):  # EBITDA margin = EBITDA / total revenue x 
     return ebitda / revenue * 100  # 1000 / 2000 = 0.5, times 100 = 50%
 
 
-def ebit_margin(ebit, revenue):
+def ebit_margin(ebit, revenue):  # EBIT margin = EBIT / total revenue x 100
     """What's left after depreciation, before interest and tax."""
     return ebit / revenue * 100  # 600 / 2000 = 30%
 
