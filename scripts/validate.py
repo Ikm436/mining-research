@@ -15,6 +15,7 @@ COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this fi
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
+# Money figures for the whole company. Every company needs a row for each of these, for all 5 years
 FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex", "net_debt",
              "interest_paid", "net_profit"}
 OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
