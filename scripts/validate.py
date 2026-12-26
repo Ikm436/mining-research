@@ -58,21 +58,24 @@ def validate(path, ticker):
         if None in row or None in row.values():  # too many columns, or too few. A comma in 2,030 would do it
             err("wrong number of columns")
             continue  # skip the other checks for this row only, because its boxes don't line up. Then on to the next row
-        commodity, metric, year = row["commodity"], row["metric"], row["fiscal_year"]
+        # this row's boxes, under shorter names. They are replaced each time the loop goes to the next row
+        commodity = row["commodity"]
+        metric = row["metric"]
+        year = row["fiscal_year"]
         asset = row["asset"]
-        if row["ticker"] != ticker:
+        if row["ticker"] != ticker:  # does the ticker match the folder?
             err(f"ticker {row['ticker']!r} does not match folder {ticker!r}")
-        if commodity != commodity.strip().lower() or not commodity:
+        if commodity != commodity.strip().lower() or not commodity:  # is it filled in, in small letters, with no extra spaces?
             err(f"commodity {commodity!r} must be lower case and not blank")
-        if not asset or asset != asset.strip() or (asset != "group" and asset.lower() == "group"):
+        if not asset or asset != asset.strip() or (asset != "group" and asset.lower() == "group"):  # is it filled in, as "group" or a mine name?
             err(f"asset {asset!r} must be 'group' or a mine name")
-        if metric in FINANCIAL and asset != "group":
+        if metric in FINANCIAL and asset != "group":  # is a company figure, like revenue, on a mine's row?
             err(f"metric {metric!r} is only allowed for asset 'group'")
-        if row["flag"] not in FLAGS:
+        if row["flag"] not in FLAGS:  # is it one of the 4 flags?
             err(f"unknown flag {row['flag']!r}")
-        if metric not in FINANCIAL | OPERATING:
+        if metric not in FINANCIAL | OPERATING:  # is it a metric we know? "revenu" isn't
             err(f"unknown metric {metric!r}")
-        elif (metric in FINANCIAL) != (commodity == "group"):
+        elif (metric in FINANCIAL) != (commodity == "group"):  # is it on the right kind of row? revenue is for group, production is for copper
             err(f"metric {metric!r} not allowed for commodity {commodity!r}")
         try:
             if str(date.fromisoformat(row["period_end"]).year) != year:
