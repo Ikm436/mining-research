@@ -23,7 +23,13 @@ OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
              "revenue_share"}
 # Metrics that must have a currency: all of FINANCIAL plus these two. The rest are tonnes, ounces or %
 MONEY = FINANCIAL | {"unit_cost", "realised_price"}
-FLAGS = {"", "stale", "partial_year", "restated"}
+# Warning labels for the flag column. It must be one of these 4. They don't change the number
+FLAGS = {
+    "",              # nothing special
+    "restated",      # the company changed it later: South32's 2023 revenue was 7429, now 5646
+    "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
+    "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
+}
 NUMBER = re.compile(r"-?\d+(\.\d+)?")
 YEARS = 5
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP
