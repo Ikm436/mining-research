@@ -11,7 +11,7 @@ from collections import Counter  # counts things, to spot the same row entered t
 from datetime import date  # checks a date is real: 2025-02-30 gives an error
 from pathlib import Path  # finds files and folders, like companies/ below
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
 FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex", "net_debt",
