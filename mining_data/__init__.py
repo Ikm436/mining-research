@@ -2,11 +2,11 @@
 import csv
 from pathlib import Path
 
-# Columns to turn from text into numbers, and the type for each
+# The 3 columns to turn from text into numbers. int makes whole numbers, float makes decimals
 NUMBERS = {"fiscal_year": int, "value": float, "std_value": float}
 
 
-def load(**filters):
+def load(**filters):  # ** collects what you type into a dictionary, e.g. {"ticker": "BHP", "fiscal_year": 2025}
     """Rows of comparable.csv as dicts. Unpublished numbers are None, other blanks are "".
 
     Filter on any column, by one value or several:
@@ -17,11 +17,14 @@ def load(**filters):
     with open(Path(__file__).with_name("comparable.csv"), newline="", encoding="utf-8") as f:  # f is the open file
         rows = list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
     # Turn number columns into real numbers; empty cells become None
-    for row in rows:
-        for column, number in NUMBERS.items():  # splits "fiscal_year": int into column and number
-            row[column] = number(row[column]) if row[column] else None  # text to number, or None if empty
-    found = rows  # second name for the same list; filtering below makes a new list, so rows stays full
-    for column, wanted in filters.items():  # splits ticker="BHP" into column and wanted, one filter at a time
+    for row in rows:  # row is one whole dictionary (one CSV line)
+        for column, convert in NUMBERS.items():  # column = "fiscal_year", convert = int, then the next pair
+            if row[column]:  # the cell has something in it
+                row[column] = convert(row[column])  # e.g. int("2025") gives 2025
+            else:  # the cell is empty
+                row[column] = None  # not published, which isn't the same as 0
+    found = rows  # start with every row; found shrinks with each filter, rows always stays full
+    for column, wanted in filters.items():  # one filter at a time: column = "ticker", wanted = "BHP"
         if column not in rows[0]:  # not a real column name; every row has the same ones, so check the first
             raise ValueError(f"no column {column!r}; columns are {', '.join(rows[0])}")  # stop and list the real column names
         if isinstance(wanted, (list, tuple, set)):  # several values: turn them into a set
@@ -32,9 +35,9 @@ def load(**filters):
         unknown = wanted - real_values  # what you asked for minus what's real; anything left is a mistake
         if unknown:  # true only if something is left over
             raise ValueError(f"no {column} {', '.join(map(repr, unknown))} in the data")  # stop and list the values that don't exist
-        matches = []  # start with an empty list
+        matches = []  # empty again for each filter
         for row in found:  # take one dictionary (one CSV line) at a time
             if row[column] in wanted:  # is its value in this column, e.g. its ticker, one you asked for?
                 matches.append(row)  # yes: keep the whole dictionary
-        found = matches  # found is now only the matching rows Can do found = [row for row in found if row[column] in wanted]
-    return found
+        found = matches  # the next filter only looks through these. Can do found = [row for row in found if row[column] in wanted]
+    return found  # after the last filter
