@@ -41,3 +41,15 @@ def load(**filters):  # ** collects what you type into a dictionary, e.g. {"tick
                 matches.append(row)  # yes: keep the whole dictionary
         found = matches  # the next filter only looks through these. Can do found = [row for row in found if row[column] in wanted]
     return found  # after the last filter
+
+
+def get(ticker, metric, fiscal_year, commodity="group", asset="group"):
+    """One number for one company, e.g. get("BHP", "ebit", 2025). None if it wasn't published.
+
+    For a product, add the commodity: get("ABX", "unit_margin", 2025, commodity="gold")
+    You only get the number. Its currency, notes and any warning are on the row: use load() to see them.
+    """
+    rows = load(ticker=ticker, metric=metric, fiscal_year=fiscal_year, commodity=commodity, asset=asset)
+    if not rows:  # each name is real, but not together, e.g. copper for Kumba
+        raise ValueError(f"no {metric} for {ticker} in {fiscal_year} (commodity {commodity!r}, asset {asset!r})")
+    return rows[0]["std_value"]  # these five filters only ever match one row, so take the first

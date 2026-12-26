@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mining_data import formulas, load
+from mining_data import formulas, get, load
 
 rows = load()
 assert len({r["ticker"] for r in rows}) == 18
@@ -19,6 +19,18 @@ assert blank["value"] is None and blank["std_value"] is None  # never 0
 assert ebit["std_value"] == formulas.ebit(2462, 745) == 1717  # South32 publishes 1,717 itself
 assert round(formulas.growth(110, 100), 9) == 10 and formulas.growth(5, -5) is None
 assert formulas.reserve_life(100, 20) == 5 and formulas.reserve_life(100, 0) is None
+
+assert get("S32", "ebit", 2026) == 1717
+assert get("ABX", "unit_margin", 2025, commodity="gold") == 3501 - 1637
+assert get("CIA", "net_debt", 2026) is None  # not published
+keys = [(r["ticker"], r["metric"], r["fiscal_year"], r["commodity"], r["asset"]) for r in rows]
+assert len(keys) == len(set(keys))  # get() relies on one row per combination
+try:
+    get("KIO", "production", 2025, commodity="copper")
+except ValueError:
+    pass
+else:
+    raise AssertionError("get() should refuse a combination that isn't there")
 
 for typo in ({"ticker": "BPH"}, {"tickers": "BHP"}, {"fiscal_year": "2026"}):
     try:

@@ -25,6 +25,25 @@ In `companies/<ticker>/`:
 - `issues.md`: what is missing, what doesn't fit the schema and judgement calls. SFR doesn't have one.
 - `pdfs/`: the downloaded filings. Git ignores these, so they are not in the repository.
 
+## How the data is captured
+
+No script reads the PDFs. Each number is found in a filing and entered in `data.csv`, one company at a time. The scripts then check it and calculate from it.
+
+1. **Get the filings.** Download the company's own annual reports, results, production reports and reserve statements for the last 5 reported years into `pdfs/`. Some company websites block automated downloads, so those files are downloaded by hand.
+2. **Find each number.** `SCHEMA.md` lists the metrics needed and what each one means.
+3. **Enter it as one row in `data.csv`**, in the currency and units reported, with the link to the filing and its PDF page. For example, BHP's 2025 depreciation:
+
+   | metric | value | unit | currency | page |
+   |---|---|---|---|---|
+   | depreciation | 5540 | million | USD | 78 |
+
+4. **Explain anything unusual in `notes`.** If a number isn't published, leave `value` blank and say why. If the company later restated it, use the latest version and set `flag` to `restated`.
+5. **Write up the company.** `profile.md` covers the business and how it defines unit cost. `issues.md` lists gaps and judgement calls.
+6. **Check it.** `validate.py` looks for missing years, missing sources, duplicates and badly formatted values. It can't tell whether a number matches the filing, so check that against the cited page.
+7. **Build the finished file.** `compare.py` puts every company on common units, runs the formulas and saves `mining_data/comparable.csv`.
+
+To correct a number, change it in the company's `data.csv` and repeat steps 6 and 7. Never edit `comparable.csv`, because `compare.py` overwrites it.
+
 ## Using the data in another project
 
 Install it from GitHub. It needs Python 3.9 or later and nothing else:
@@ -34,7 +53,9 @@ pip install git+https://github.com/Ikm436/mining-research.git
 ```
 
 ```python
-from mining_data import formulas, load
+from mining_data import formulas, get, load
+
+get("BHP", "ebit", 2025)  # one number for one company
 
 rows = load(ticker=["BHP", "RIO"], metric="ebit", fiscal_year=2025)
 rows[0]["std_value"], rows[0]["std_unit"], rows[0]["ratio_warning"]
@@ -42,6 +63,7 @@ rows[0]["std_value"], rows[0]["std_unit"], rows[0]["ratio_warning"]
 formulas.ebit(ebitda=1000, depreciation=400)  # the same formula on your own numbers
 ```
 
+- `get()` returns only the number (`std_value`). Use `load()` when you also need its currency, notes or warning, or many figures at once: each call reads the whole file.
 - `load()` returns every row as a dict. Filter on any column, by one value or a list.
 - `value` and `unit` are as reported. `std_value` and `std_unit` are on common units; calculated rows have only these.
 - A number that isn't published is `None`, not 0. If `value` is there but `std_value` is `None`, `std_note` says why.

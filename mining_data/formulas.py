@@ -3,69 +3,110 @@
 Call them directly for your own numbers. Money inputs must be in the same currency and unit.
 """
 
+# ABOUT EBITDA
+# - All 18 companies publish it for all 5 years, so there are no gaps.
+# - It is each company's own version, usually "underlying" or "adjusted" (one-off items left out).
+#   Check the notes and ratio_warning on a row before comparing companies.
+#
+# HOW THESE WORK
+# - They don't look anything up. You give the numbers when you call one: ebit(1000, 400)
+# - For a real company, already worked out, use get("BHP", "ebit", 2025).
+# - A missing number is None, and maths on None crashes, so check for it first.
+#
+# The examples below are all one made-up company, in millions:
+#   revenue 2000, ebitda 1000, depreciation 400, net profit 200, operating cash flow 600,
+#   capex 300, net debt 500, interest paid 50
+
+
+# ---------- PROFIT AND CASH (an amount of money) ----------
 
 def ebit(ebitda, depreciation):
     """Earnings before interest and tax. Before any impairment the company leaves out of its EBITDA."""
-    return ebitda - depreciation
+    return ebitda - depreciation  # 1000 - 400 = 600
 
 
 def free_cash_flow(operating_cash_flow, capex):
-    return operating_cash_flow - capex
+    """Cash left after paying for mines and equipment."""
+    return operating_cash_flow - capex  # 600 - 300 = 300
 
+
+# ---------- MARGINS (% of revenue: how much of each $100 of sales is left) ----------
 
 def ebitda_margin(ebitda, revenue):
-    return ebitda / revenue * 100
+    """What's left before depreciation, interest and tax."""
+    return ebitda / revenue * 100  # 1000 / 2000 = 0.5, times 100 = 50%
 
 
 def ebit_margin(ebit, revenue):
-    return ebit / revenue * 100
+    """What's left after depreciation, before interest and tax."""
+    return ebit / revenue * 100  # 600 / 2000 = 30%
 
 
 def net_profit_margin(net_profit, revenue):
-    return net_profit / revenue * 100
+    """What's left after everything, including interest and tax."""
+    return net_profit / revenue * 100  # 200 / 2000 = 10%
 
 
 def free_cash_flow_margin(free_cash_flow, revenue):
-    return free_cash_flow / revenue * 100
+    """What's left as spare cash."""
+    return free_cash_flow / revenue * 100  # 300 / 2000 = 15%
 
+
+# ---------- CASH QUALITY (is profit turning into cash, and where does it go?) ----------
 
 def cash_conversion(operating_cash_flow, ebitda):
     """% of EBITDA that became operating cash."""
-    return operating_cash_flow / ebitda * 100
-
-
-def net_debt_to_ebitda(net_debt, ebitda):
-    return net_debt / ebitda
-
-
-def ebitda_to_interest_paid(ebitda, interest_paid):
-    return ebitda / interest_paid
-
-
-def ebit_to_interest_paid(ebit, interest_paid):
-    return ebit / interest_paid
+    return operating_cash_flow / ebitda * 100  # 600 / 1000 = 60%
 
 
 def capex_to_operating_cash_flow(capex, operating_cash_flow):
-    return capex / operating_cash_flow
+    """Share of operating cash spent on mines and equipment. Above 1 means it spent more than it made."""
+    return capex / operating_cash_flow  # 300 / 600 = 0.5, so half
 
+
+# ---------- DEBT (can it carry what it owes?) ----------
+
+def net_debt_to_ebitda(net_debt, ebitda):
+    """Years of EBITDA needed to pay off the debt. Lower is safer; negative means more cash than debt."""
+    return net_debt / ebitda  # 500 / 1000 = 0.5 years
+
+
+def ebitda_to_interest_paid(ebitda, interest_paid):
+    """How many times EBITDA covers the interest. Higher is safer."""
+    return ebitda / interest_paid  # 1000 / 50 = 20 times
+
+
+def ebit_to_interest_paid(ebit, interest_paid):
+    """The same using EBIT. Stricter, because depreciation has been taken off."""
+    return ebit / interest_paid  # 600 / 50 = 12 times
+
+
+# ---------- PER PRODUCT (one lb, oz or tonne) ----------
 
 def unit_margin(realised_price, unit_cost):
     """Margin per lb, oz or tonne. What it leaves out depends on the row's cost_basis (C1, AISC...)."""
-    return realised_price - unit_cost
+    return realised_price - unit_cost  # sold at 5, cost 2: 5 - 2 = 3
 
 
 def unit_margin_percent(unit_margin, realised_price):
-    return unit_margin / realised_price * 100
+    """The same as a % of the price."""
+    return unit_margin / realised_price * 100  # 3 / 5 = 60%
 
 
-# Not rows in the data: whether these are fair depends on the notes of the two rows used.
+# ---------- FUNCTIONS ONLY (not in load(), so call them yourself) ----------
+# Whether these are fair depends on the notes of the two rows you use.
 
 def growth(current, previous):
     """% change. None if previous is zero or negative. Check both years cover the same businesses."""
-    return (current / previous - 1) * 100 if previous > 0 else None
+    if previous > 0:
+        return (current / previous - 1) * 100  # 110 now, 100 before: 1.1 - 1 = 0.1, so 10%
+    else:  # a % change from zero or a loss means nothing
+        return None
 
 
 def reserve_life(reserves, production):
     """Years left at this rate. None if nothing was produced. Use the same unit and ownership share for both."""
-    return reserves / production if production else None
+    if production:
+        return reserves / production  # 100 in the ground, 20 mined a year = 5 years
+    else:  # nothing was produced, and dividing by 0 would crash
+        return None
