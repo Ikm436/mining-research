@@ -34,7 +34,7 @@ def free_cash_flow(operating_cash_flow, capex):  # free cash flow = operating ca
 
 # ---------- MARGINS (% of revenue: how much of each $100 of sales is left) ----------
 
-def ebitda_margin(ebitda, revenue):
+def ebitda_margin(ebitda, revenue):  # EBITDA margin = EBITDA / total revenue x 100
     """What's left before depreciation, interest and tax."""
     return ebitda / revenue * 100  # 1000 / 2000 = 0.5, times 100 = 50%
 
