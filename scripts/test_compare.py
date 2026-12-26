@@ -107,7 +107,7 @@ assert not any(r["ratio_warning"] for r in clean.values())
 assert ratios(ebitda={"value": "1000000", "unit": "thousand"})[MARGIN]["std_value"] == "50"
 assert ratios(net_debt={"value": ""})[DEBT]["std_note"] == "missing net debt"
 assert ratios(net_debt=None)[DEBT]["std_value"] == ""
-assert ratios(interest_paid={"value": "0"})[COVER]["std_note"] == "interest paid is zero"
+assert ratios(revenue={"value": "0"})[MARGIN]["std_note"] == "revenue is zero"
 assert ratios(capex={"currency": "AUD"})[CAPEX]["std_note"] == "inputs are in different currencies"
 
 
@@ -137,13 +137,38 @@ warns(CAPEX, "operating cash flow includes sold or discontinued", operating_cash
       capex="Continuing operations only.")
 warns(CAPEX, "the capex notes don't say", operating_cash_flow=PETROLEUM)
 warns(CAPEX, None, operating_cash_flow="Total, including discontinued operations. Continuing operations only: 600.")
-warns(CAPEX, "is negative", operating_cash_flow={"value": "-10"})
 warns(DEBT, "net debt excludes leases", net_debt="EXCLUDES leases. First reported as 5 including leases.")
 warns(DEBT, None, net_debt="Borrowings and lease liabilities less cash, so leases are included.")
 warns(DEBT, "don't say if net debt includes leases", net_debt="Debt less cash.")
 warns(DEBT, "net debt excludes leases", "- **Net cash leaves out leases.**", net_debt="Debt less cash.")
 warns(DEBT, "part of the year", ebitda={"flag": "partial_year"})
 warns(DEBT, "published in billions only", net_debt={"value": "0.5", "unit": "billion", "notes": "INCLUDES leases."})
+
+
+# formulas that return None: the result is blank and the reason that fits the formula is saved
+NO_EBITDA = "EBITDA is zero or negative, so the result would mislead"
+NO_CASH = "operating cash flow is zero or negative, so the result would mislead"
+NO_INTEREST = "no interest was paid, so there is nothing to cover"
+
+
+def blank(result, reason):
+    assert result["std_value"] == "", f"expected a blank, got {result['std_value']}"
+    assert result["std_note"] == reason, f"expected {reason!r}, got {result['std_note']!r}"
+
+
+for number in ("0", "-10"):
+    blank(ratios(ebitda={"value": number})[DEBT], NO_EBITDA)
+    blank(ratios(ebitda={"value": number})["cash_conversion"], NO_EBITDA)
+    blank(ratios(operating_cash_flow={"value": number})[CAPEX], NO_CASH)
+blank(ratios(interest_paid={"value": "0"})[COVER], NO_INTEREST)
+blank(ratios(interest_paid={"value": "0"})["ebit_to_interest_paid"], NO_INTEREST)
+
+# the real case: MinRes had operating cash flow of -475 in 2025
+with open(compare.COMPANIES / "MIN" / "data.csv", newline="", encoding="utf-8") as f:
+    minres = {(r["metric"], r["fiscal_year"]): r for r in compare.compare(csv.DictReader(f)) if r["asset"] == "group"}
+assert float(minres["operating_cash_flow", "2025"]["value"]) == -475
+blank(minres[CAPEX, "2025"], NO_CASH)
+assert minres[CAPEX, "2026"]["std_value"]  # a normal year still gets a number
 
 
 # price less cost, per product
