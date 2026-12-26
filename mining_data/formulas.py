@@ -57,30 +57,51 @@ def free_cash_flow_margin(free_cash_flow, revenue):  # free cash flow margin = f
 # ---------- CASH QUALITY (is profit turning into cash, and where does it go?) ----------
 
 def cash_conversion(operating_cash_flow, ebitda):
-    """% of EBITDA that became operating cash."""
-    return operating_cash_flow / ebitda * 100  # 600 / 1000 = 60%
+    """% of EBITDA that became operating cash. None if EBITDA is zero or negative."""
+    if ebitda > 0:
+        return operating_cash_flow / ebitda * 100  # 600 / 1000 = 60%
+    else:  # -50 cash / -100 EBITDA = 50%, which looks healthy but both are negative
+        return None
 
 
 def capex_to_operating_cash_flow(capex, operating_cash_flow):
-    """Share of operating cash spent on mines and equipment. Above 1 means it spent more than it made."""
-    return capex / operating_cash_flow  # 300 / 600 = 0.5, so half
+    """Share of operating cash spent on mines and equipment. Above 1 means it spent more than it made.
+
+    None if operating cash flow is zero or negative.
+    """
+    if operating_cash_flow > 0:
+        return capex / operating_cash_flow  # 300 / 600 = 0.5, so half
+    else:  # 300 capex / -100 cash = -3, which looks low but it made no cash to spend
+        return None
 
 
 # ---------- DEBT (can it carry what it owes?) ----------
 
 def net_debt_to_ebitda(net_debt, ebitda):
-    """Years of EBITDA needed to pay off the debt. Lower is safer; negative means more cash than debt."""
-    return net_debt / ebitda  # 500 / 1000 = 0.5 years
+    """Years of EBITDA needed to pay off the debt. Lower is safer; negative means more cash than debt.
+
+    None if EBITDA is zero or negative.
+    """
+    if ebitda > 0:
+        return net_debt / ebitda  # 500 / 1000 = 0.5 years
+    else:  # 500 debt / -100 EBITDA = -5, which looks like spare cash but is a loss-maker in debt
+        return None
 
 
 def ebitda_to_interest_paid(ebitda, interest_paid):
-    """How many times EBITDA covers the interest. Higher is safer."""
-    return ebitda / interest_paid  # 1000 / 50 = 20 times
+    """How many times EBITDA covers the interest. Higher is safer. None if no interest was paid."""
+    if interest_paid:
+        return ebitda / interest_paid  # 1000 / 50 = 20 times
+    else:  # 1000 / 0 would crash; no interest paid means there is nothing to cover
+        return None
 
 
 def ebit_to_interest_paid(ebit, interest_paid):
-    """The same using EBIT. Stricter, because depreciation has been taken off."""
-    return ebit / interest_paid  # 600 / 50 = 12 times
+    """The same using EBIT. Stricter, because depreciation has been taken off. None if no interest was paid."""
+    if interest_paid:
+        return ebit / interest_paid  # 600 / 50 = 12 times
+    else:  # 1000 / 0 would crash; no interest paid means there is nothing to cover
+        return None
 
 
 # ---------- PER PRODUCT (one lb, oz or tonne) ----------
@@ -107,7 +128,7 @@ def growth(current, previous):  # growth = (this year / last year - 1) x 100
 
 
 def reserve_life(reserves, production):
-    """Years left at this rate. None if nothing was produced. Use the same unit and ownership share for both."""
+    """Years left at this rate. None if nothing was produced. Use the same unit, ownership share and basis (ore, contained or recovered metal) for both."""
     if production:
         return reserves / production  # 100 in the ground, 20 mined a year = 5 years
     else:  # nothing was produced, and dividing by 0 would crash
