@@ -6,19 +6,19 @@ Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 # These tools all come with Python, so there is nothing to install.
 import csv  # reads data.csv and turns each line into a dictionary. Used on line 43
 import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 33
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 163
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 171
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 51
 from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on line 81
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 146, 151 and 153
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 154, 159 and 161
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 44
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
-# Money figures for the whole company. Every company needs a row for each of these, for all 5 years. Used on lines 25, 72, 76, 78 and 114
+# Money figures for the whole company. Every company needs a row for each of these, for all 5 years. Used on lines 25, 72, 76, 78 and 122
 FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex", "net_debt",
              "interest_paid", "net_profit"}
-# Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost. Used on lines 76 and 114
+# Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost. Used on lines 76 and 122
 OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
              "revenue_share"}
 # Metrics that must have a currency: all of FINANCIAL plus these two. The rest are tonnes, ounces or %. Checked on line 93
@@ -30,11 +30,11 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 87 and 134
-YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 107, 110, 139 and 140
-MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 139 and 140
-KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 141
-NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 124
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 87 and 142
+YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 115, 118, 147 and 148
+MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 147 and 148
+KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 149
+NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 132
 
 
 def validate(path, ticker):
@@ -43,14 +43,14 @@ def validate(path, ticker):
         reader = csv.DictReader(f)  # gets ready to read f, but reads no rows yet
         if reader.fieldnames != COLUMNS:  # reads only the headers: are they exactly the same as COLUMNS?
             return [f"columns are {reader.fieldnames}, expected {COLUMNS}"]  # no: stop here and say what's wrong
-        rows = list(reader)  # yes: now read every row, each as a dictionary. Used on lines 54, 105 and 120
+        rows = list(reader)  # yes: now read every row, each as a dictionary. Used on lines 54, 110 and 128
     if not rows:  # the headers were right, but there is nothing under them
         return ["no data rows"]  # stop here, there is nothing to check
 
-    errors = []  # every mistake found goes in here. Still empty at the end = the file passes. Handed back on line 127
-    seen = Counter()  # counts each row, to spot the same one entered twice. Added to on line 98, checked on line 103
-    commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group". Added to on line 99, used on lines 111 and 113
-    group = {}  # the company-wide rows, to check no years are missing. Filled on line 101, used on lines 111, 116 and 121
+    errors = []  # every mistake found goes in here. Still empty at the end = the file passes. Handed back on line 135
+    seen = Counter()  # counts each row, to spot the same one entered twice. Added to on line 98, checked on line 104
+    commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group". Added to on line 99, used on lines 119 and 121
+    group = {}  # the company-wide rows, to check no years are missing. Filled on line 101, used on lines 119, 124 and 129
     for n, row in enumerate(rows, 2):  # n is the line number in data.csv: files count from 1, not 0, and line 1 is the headers
         def err(msg):  # a shortcut for the checks: adds the message to errors, with its row number in front. Used on lines 59 to 96
             errors.append(f"row {n}: {msg}")
@@ -95,14 +95,22 @@ def validate(path, ticker):
         elif not row["notes"]:  # no number, so do the notes say why? Caught: value and notes both blank
             err("blank value needs an explanation in notes")
         # Not checks: these keep notes on each row, to use after the loop
-        seen[commodity, asset, metric, year] += 1  # count this row. Entered twice = 2, reported as a duplicate on line 103
-        commodities.add(commodity)  # remember the commodity, like copper. A set only keeps it once. Used on lines 111 and 113
+        seen[commodity, asset, metric, year] += 1  # count this row. Entered twice = 2, reported as a duplicate on line 104
+        commodities.add(commodity)  # remember the commodity, like copper. A set only keeps it once. Used on lines 119 and 121
         if asset == "group":  # company-wide rows only. Mines are skipped, so they don't need all 5 years
-            group[commodity, metric, year] = row  # save the row, to look for missing years on line 116, and blank grades or unit costs on line 121
+            group[commodity, metric, year] = row  # save the row, to look for missing years on line 124, and blank grades or unit costs on line 129
 
-    errors += [f"duplicate: {' / '.join(k)} appears {c} times" for k, c in seen.items() if c > 1]
+    # The same in one line: errors += [f"duplicate: {' / '.join(k)} appears {c} times" for k, c in seen.items() if c > 1]
+    for k, c in seen.items():  # k is the row's details, c is how many times it was seen
+        if c > 1:  # entered more than once
+            errors.append(f"duplicate: {' / '.join(k)} appears {c} times")  # like: copper / group / production / 2025 appears 2 times
 
-    years = [int(r["fiscal_year"]) for r in rows if (r["fiscal_year"] or "").isdigit()]
+    # The same in one line: years = [int(r["fiscal_year"]) for r in rows if (r["fiscal_year"] or "").isdigit()]
+    years = []  # the year from every row, as numbers
+    for r in rows:
+        text = r["fiscal_year"] or ""  # a row that is too short has None here, so use "" instead
+        if text.isdigit():  # only digits, like "2025". A typo like "FY25" is skipped, because int("FY25") would crash
+            years.append(int(text))  # "2025" is text, 2025 is a number, so now we can count back from it
     if years:
         expected = {str(max(years) - i) for i in range(YEARS)}
         extra = {str(y) for y in years} - expected
