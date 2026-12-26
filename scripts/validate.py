@@ -77,27 +77,28 @@ def validate(path, ticker):
             err(f"unknown metric {metric!r}")
         elif (metric in FINANCIAL) != (commodity == "group"):  # is it on the right kind of row? revenue is for group, production is for copper
             err(f"metric {metric!r} not allowed for commodity {commodity!r}")
-        try:  # turning text into a date crashes if Python can't read it, like 31/12/2023, so have a go...
+        try:  # turning text into a date crashes if Python can't read it, like 31/12/2023 
             if str(date.fromisoformat(row["period_end"]).year) != year:  # does the date's year match fiscal_year?
                 err(f"fiscal_year {year!r} does not match period_end {row['period_end']}")
         except ValueError:  # ...and if it crashes, write it down as a mistake and carry on
             err(f"period_end {row['period_end']!r} is not YYYY-MM-DD")
 
-        if row["value"]:
-            if not NUMBER.fullmatch(row["value"]):
+        if row["value"]:  # there is a number, so check everything that goes with it. A good row: ebitda, 3987, million, USD, link, page 62
+            if not NUMBER.fullmatch(row["value"]):  # is it a plain number? "3,987" in quotes gets caught here. Without quotes it splits in two, so the column check above gets it
                 err(f"value {row['value']!r} is not a plain number")
-            if not row["source_url"].startswith(("https://", "http://")) or not row["page"]:
+            if not row["source_url"].startswith(("https://", "http://")) or not row["page"]:  # does it have a link and a page? "Barrick annual report" isn't a link
                 err("value has no source_url or page")
-            if not row["unit"]:
+            if not row["unit"]:  # does it have a unit? 3987 of what?
                 err("value has no unit")
-            if (metric in MONEY) != bool(row["currency"]):
+            if (metric in MONEY) != bool(row["currency"]):  # caught: ebitda with no currency, or gold production (ounces) with USD
                 err("currency is required for money amounts and must be blank otherwise")
-        elif not row["notes"]:
+        elif not row["notes"]:  # no number, so do the notes say why? Caught: value and notes both blank
             err("blank value needs an explanation in notes")
-        seen[commodity, asset, metric, year] += 1
-        commodities.add(commodity)
-        if asset == "group":
-            group[commodity, metric, year] = row
+        # Not checks: these keep notes on each row, to use after the loop
+        seen[commodity, asset, metric, year] += 1  # count this row. Entered twice = 2, reported as a duplicate on line 103
+        commodities.add(commodity)  # remember the commodity, like copper. A set only keeps it once. Used on line 113
+        if asset == "group":  # company-wide rows only. Mines are skipped, so they don't need all 5 years
+            group[commodity, metric, year] = row  # save the row, to look for missing years on line 116
 
     errors += [f"duplicate: {' / '.join(k)} appears {c} times" for k, c in seen.items() if c > 1]
 
