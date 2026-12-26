@@ -163,6 +163,14 @@ FINANCIAL_FORMULAS = {
 }
 UNIT_FORMULAS = {formulas.unit_margin: "", formulas.unit_margin_percent: "%"}
 CALCULATED = {f.__name__ for f in FINANCIAL_FORMULAS | UNIT_FORMULAS}
+# Some formulas return None when the answer would mislead. This is the reason saved in std_note for each one.
+NO_ANSWER = {
+    "net_debt_to_ebitda": "EBITDA is zero or negative, so the result would mislead",
+    "cash_conversion": "EBITDA is zero or negative, so the result would mislead",
+    "capex_to_operating_cash_flow": "operating cash flow is zero or negative, so the result would mislead",
+    "ebitda_to_interest_paid": "no interest was paid, so there is nothing to cover",
+    "ebit_to_interest_paid": "no interest was paid, so there is nothing to cover",
+}
 SAME_SCOPE = "SAME SCOPE AS EBITDA"  # opens depreciation notes that already cover equity accounted units
 LABEL = {"ebitda": "EBITDA", "revenue": "revenue", "net_debt": "net debt", "capex": "capex",
          "interest_paid": "interest paid", "operating_cash_flow": "operating cash flow",
@@ -260,8 +268,6 @@ def warnings(name, top, bottom, issues):
                     "capex excludes advance payments or deposits"}.items():
             if re.search(pattern, note["capex"], re.I):
                 out.append(message)
-        if name == "capex_to_operating_cash_flow" and float(bottom["value"]) < 0:
-            out.append("operating cash flow is negative, so the ratio has no useful meaning")
     return out
 
 
@@ -310,10 +316,14 @@ def formula_rows(rows, issues):
                 row["std_note"] = "inputs are in different currencies"
                 continue
             numbers = [float(r["std_value"]) for r in inputs]
-            if unit and not numbers[1]:
+            if unit and not numbers[1] and name not in NO_ANSWER:  # these have no guard, so dividing by 0 would crash
                 row["std_note"] = f"{LABEL[needs[1]]} is zero"
                 continue
-            row["std_value"] = text(formula(*numbers))
+            answer = formula(*numbers)
+            if answer is None:  # e.g. MinRes 2025: capex 2030 / operating cash flow -475
+                row["std_note"] = NO_ANSWER[name]  # leave the result blank and save the reason
+                continue
+            row["std_value"] = text(answer)
             row["std_unit"] = unit or inputs[0]["std_unit"]
             parts = [f"{LABEL[m]} {text(n)}" for m, n in zip(needs, numbers)]
             row["notes"] = f"Calculated: {(' / ' if unit else ' - ').join(parts)}, {inputs[0]['std_unit']}."
