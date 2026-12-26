@@ -88,7 +88,7 @@ def net_debt_to_ebitda(net_debt, ebitda):  # net debt to EBITDA = net debt / EBI
         return None
 
 
-def ebitda_to_interest_paid(ebitda, interest_paid):
+def ebitda_to_interest_paid(ebitda, interest_paid):  # EBITDA to interest paid = EBITDA / interest paid
     """How many times EBITDA covers the interest. Higher is safer. None if no interest was paid."""
     if interest_paid:
         return ebitda / interest_paid  # 1000 / 50 = 20 times
@@ -96,7 +96,7 @@ def ebitda_to_interest_paid(ebitda, interest_paid):
         return None
 
 
-def ebit_to_interest_paid(ebit, interest_paid):
+def ebit_to_interest_paid(ebit, interest_paid):  # EBIT to interest paid = EBIT / interest paid
     """The same using EBIT. Stricter, because depreciation has been taken off. None if no interest was paid."""
     if interest_paid:
         return ebit / interest_paid  # 600 / 50 = 12 times
