@@ -44,7 +44,7 @@ def ebit_margin(ebit, revenue):  # EBIT margin = EBIT / total revenue x 100
     return ebit / revenue * 100  # 600 / 2000 = 30%
 
 
-def net_profit_margin(net_profit, revenue):
+def net_profit_margin(net_profit, revenue):  # net profit margin = net profit / total revenue x 100
     """What's left after everything, including interest and tax."""
     return net_profit / revenue * 100  # 200 / 2000 = 10%
 
