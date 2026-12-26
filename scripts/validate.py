@@ -55,9 +55,9 @@ def validate(path, ticker):
         def err(msg):  # a shortcut for the checks below: adds the message to errors, with its row number in front
             errors.append(f"row {n}: {msg}")
 
-        if None in row or None in row.values():
+        if None in row or None in row.values():  # too many columns, or too few. A comma in 2,030 would do it
             err("wrong number of columns")
-            continue
+            continue  # skip the other checks for this row only, because its boxes don't line up. Then on to the next row
         commodity, metric, year = row["commodity"], row["metric"], row["fiscal_year"]
         asset = row["asset"]
         if row["ticker"] != ticker:
