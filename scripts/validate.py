@@ -3,12 +3,13 @@
 
 Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 """
-import csv
-import re
-import sys
-from collections import Counter
-from datetime import date
-from pathlib import Path
+# These tools all come with Python, so there is nothing to install.
+import csv  # reads data.csv and turns each line into a dictionary
+import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end
+from collections import Counter  # counts things, to spot the same row entered twice
+from datetime import date  # checks a date is real: 2025-02-30 gives an error
+from pathlib import Path  # finds files and folders, like companies/ below
 
 COMPANIES = Path(__file__).resolve().parent.parent / "companies"
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
