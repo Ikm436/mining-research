@@ -57,5 +57,6 @@ def get(ticker, metric, fiscal_year, commodity="group", asset="group"):  # "grou
         asset=asset,
     )
     if not rows:  # each name is real, but not together, e.g. copper for Kumba
-        raise ValueError(f"no {metric} for {ticker} in {fiscal_year} (commodity {commodity!r}, asset {asset!r})")
-    return rows[0]["std_value"]  # rows is a list with one dictionary in it: [0] takes it out, then get its number
+        raise ValueError(f"no {metric} for {ticker} in {fiscal_year} (commodity {commodity!r}, asset {asset!r})")  # just the error message: stop and say what wasn't found
+    row = rows[0]  # load() always gives a list, even for one match, so [0] picks the dictionary out of it
+    return row["std_value"]  # just its number, on common units (compare.py already worked it out)
