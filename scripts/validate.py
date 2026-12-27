@@ -6,12 +6,12 @@ Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 # These tools all come with Python, so there is nothing to install.
 import csv  # reads data.csv and turns each line into a dictionary. Used on line 43
 import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 33
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 201
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 207
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 51
 from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on line 81
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 184, 189 and 191
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 190, 195 and 197
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 44
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
@@ -30,10 +30,10 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 87 and 172
-YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 119, 128, 177 and 178
-MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 177 and 178
-KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 179
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 87 and 177
+YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 119, 128, 183 and 184
+MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 183 and 184
+KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 185
 NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 161
 
 
@@ -167,10 +167,16 @@ def validate(path, ticker):
 
 def main_commodities(commodities, group, years):
     """Main = has unit_cost rows, or is the biggest seller. Also find ones too small to list."""
-    shares = {c: [float(group[c, "revenue_share", y]["value"]) for y in years
-                  if (c, "revenue_share", y) in group
-                  and NUMBER.fullmatch(group[c, "revenue_share", y]["value"])]
-              for c in commodities}
+    # The same in one line: shares = {c: [float(group[c, "revenue_share", y]["value"]) for y in years if (c, "revenue_share", y) in group and NUMBER.fullmatch(group[c, "revenue_share", y]["value"])] for c in commodities}
+    shares = {}  # an empty box for each commodity and its shares of revenue, like iron ore: 47.1, 45.9, 40
+    for c in commodities:  # like copper
+        shares[c] = []  # an empty list for this commodity
+        for y in years:  # each of the 5 years
+            if (c, "revenue_share", y) in group:  # there is a row for it
+                value = group[c, "revenue_share", y]["value"]
+                if NUMBER.fullmatch(value):  # and it has a number. Years the company didn't publish are left out
+                    shares[c].append(float(value))  # "24.6" is text, 24.6 is a number, so now we can add and compare them
+
     main = {c for c, m, _ in group if m == "unit_cost"}
     if any(shares.values()):
         main.add(max(sorted(shares), key=lambda c: sum(shares[c])))
