@@ -39,23 +39,23 @@ FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "market
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 354, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
-def text(number):
+def text(number):  # puts every number in the same format: up to 4 decimals, no extra zeros, like 1534.5029877 -> 1534.503
     return f"{round(number, 4):.15g}"
 
 
 def standardise(row):
     """Return (number, std_unit, basis) for a row that has a value."""
-    commodity, metric, unit = row["commodity"], row["metric"], row["unit"]
-    value = float(row["value"])
-    if metric in FINANCIAL:
-        if unit not in SCALE or not unit:
+    commodity, metric, unit = row["commodity"], row["metric"], row["unit"]  # short names, so we can write unit instead of row["unit"]
+    value = float(row["value"])  # text to a number
+    if metric in FINANCIAL:  # money, like revenue: standardise it to millions
+        if unit not in SCALE or not unit:  # has to be thousand, million or billion, and not blank
             raise Unsafe(f"unknown money unit '{unit}'")
-        basis = leases(row["notes"]) if metric == "net_debt" else ""
-        return value * SCALE[unit] / 1e6, f"{row['currency']} million", basis
+        basis = leases(row["notes"]) if metric == "net_debt" else ""  # for net debt, what the notes say about leases, like leases excluded. Blank for other money
+        return value * SCALE[unit] / 1e6, f"{row['currency']} million", basis  # the number, unit and basis, like 1176006 thousand -> 1176.006, USD million, blank. The currency is never converted
     if metric == "revenue_share":
         if unit != "%":
             raise Unsafe(f"unknown share unit '{unit}'")
