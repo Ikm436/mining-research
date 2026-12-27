@@ -10,36 +10,36 @@ import csv
 import re
 import sys
 from collections import Counter
-from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 300
-from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 332 to check each pair covers the same thing
+from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 304
+from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 336 to check each pair covers the same thing
 from pathlib import Path  # finds files and folders. Used on line 17
 
 ROOT = Path(__file__).resolve().parent.parent  # the mining-research folder: this file's full address, then up twice. Used on lines 18 and 22
 sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19 can find mining_data in it
-from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 159-165
+from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 163-169
 from validate import COLUMNS, COMPANIES, FINANCIAL, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 370
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 302, 344 and 371
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 374
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 306, 348 and 375
 
 LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 27, 28 and 68
-SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 55, 58 and 84
-TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 84 and 99
+SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 55, 58 and 88
+TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 88 and 103
           "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
-METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 63, 79 and 81
+METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 63, 83 and 85
          "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
-BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 63, 81, 82, 115 and 277
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 63, 85, 86, 119 and 281
         "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}
-PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 96
+PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 100
        "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # anything not listed is per t
 GRADE = {"gold": "g/t", "silver": "g/t", "uranium": "kg/t"}  # the unit for grades, like gold in g/t. Anything not listed is in %. Used on line 66
 QUANTITY = re.compile(r"(?:(thousand|million|billion) )?(wmt|dmt|kt|Mt|t|lb|koz|Moz|oz)\b(.*)")  # splits an amount's unit: million lb recoverable -> million, lb, recoverable. Used on line 73
-MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")  # splits a price or cost unit: per lb copper -> lb, copper. Used on line 91
-FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",  # the describing words allowed after a unit, like payable. Any other word leaves std_value blank with a reason. Used on line 107
+MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")  # splits a price or cost unit: per lb copper -> lb, copper. Used on line 95
+FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",  # the describing words allowed after a unit, like payable. Any other word leaves std_value blank with a reason. Used on line 111
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 354, which saves the reason in std_note
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 358, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
@@ -69,20 +69,24 @@ def standardise(row):
         if unit != target:  # any other unit that isn't the one we want
             raise Unsafe(f"grade in '{unit}', not {target}")  # stop, because we can't convert it safely
         return value, target, ""  # already in the right unit, so give it back unchanged
-    if metric in ("production", "reserves"):
-        match = QUANTITY.fullmatch(unit)
-        if not match:
-            raise Unsafe(f"unknown quantity unit '{unit}'")
-        scale, size, tail = match.groups()
-        forms = known_forms(tail, commodity, unit)
-        rock = [f for f in forms if f in ("ore", "bauxite", "concentrate")]
-        if commodity in METAL and rock:
-            raise Unsafe(f"tonnes of {rock[0]}, not {commodity}")
-        target = (METAL | BULK)[commodity]
-        if commodity in BULK and metric == "reserves":
-            target = "Mt"
-        return (value * SCALE[scale or ""] * TONNES[size] / TONNES[target], target,
-                basis_of(forms, size, tail, row))
+    if metric in ("production", "reserves"):  # amounts, like 3383 million lb recoverable. Both are converted the same way
+        match = QUANTITY.fullmatch(unit)  # does the unit fit the pattern on line 36?
+        if not match:  # it doesn't fit
+            raise Unsafe(f"unknown quantity unit '{unit}'")  # stop, because we can't read the unit
+        scale, size, tail = match.groups()  # the three pieces: million, lb, recoverable
+        forms = known_forms(tail, commodity, unit)  # the describing words, like ["recoverable"]. Stops if there is a word we don't know
+        # The same in one line: rock = [word for word in forms if word in ("ore", "bauxite", "concentrate")]
+        rock = []  # empty box for words that mean rock, not metal
+        for word in forms:  # each describing word, like recoverable
+            if word in ("ore", "bauxite", "concentrate"):  # does it mean rock?
+                rock.append(word)  # yes, so keep it. Vale's nickel reserves are Mt ore (dry) -> ["ore"]
+        if commodity in METAL and rock:  # a metal, but measured in rock
+            raise Unsafe(f"tonnes of {rock[0]}, not {commodity}")  # stop, because tonnes of ore is not tonnes of nickel
+        target = (METAL | BULK)[commodity]  # join the two lists and look up the unit we want, like kt for copper
+        if commodity in BULK and metric == "reserves":  # reserves of things like iron ore are very big
+            target = "Mt"  # so they are always in Mt
+        return (value * SCALE[scale or ""] * TONNES[size] / TONNES[target], target,  # 3383 x 1,000,000 x 0.00045359 / 1,000 = 1534.503 kt. No number word, like kt payable, counts as 1
+                basis_of(forms, size, tail, row))  # the basis, like recoverable
     # unit_cost and realised_price
     if "ore processed" in unit:
         raise Unsafe(f"cost per tonne of ore, not per unit of {commodity}")
