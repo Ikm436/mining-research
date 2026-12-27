@@ -6,12 +6,12 @@ Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 # These tools all come with Python, so there is nothing to install.
 import csv  # reads data.csv and turns each line into a dictionary. Used on line 43
 import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 33
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 207
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 223
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 51
 from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on line 81
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 190, 195 and 197
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 206, 211 and 213
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 44
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
@@ -31,9 +31,9 @@ FLAGS = {
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
 NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 87 and 177
-YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 119, 128, 183 and 184
-MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 183 and 184
-KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 185
+YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 119, 128, 199 and 200
+MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 199 and 200
+KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 201
 NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 161
 
 
@@ -155,11 +155,11 @@ def validate(path, ticker):
 
         # If a main commodity's grade or unit cost is blank, the mines must have it, or the notes must say they don't
         for (c, m, y), row in sorted(group.items()):  # one company-wide row at a time
-            needs_checking = c in main and m in ("grade", "unit_cost")
-            is_blank = not row["value"]
+            needs_checking = c in main and m in ("grade", "unit_cost")  # True or False: is it a main commodity's grade or unit cost?
+            is_blank = not row["value"]  # True if there is no company-wide number
             mines_have_it = (c, m, y) in mine_values  # like BHP's copper: Escondida and the other mines have a grade
             notes_explain = NO_MINE_FIGURES in (row["notes"] or "").lower()  # like BHP's iron ore. lower() so capitals don't matter
-            if needs_checking and is_blank and not mines_have_it and not notes_explain:
+            if needs_checking and is_blank and not mines_have_it and not notes_explain:  # blank, and nobody has said why
                 errors.append(f"{c} / {m} / {y}: group value is blank, so add mine rows "
                               f"or say '{NO_MINE_FIGURES}' in notes")
     return errors
@@ -177,9 +177,25 @@ def main_commodities(commodities, group, years):
                 if NUMBER.fullmatch(value):  # and it has a number. Years the company didn't publish are left out
                     shares[c].append(float(value))  # "24.6" is text, 24.6 is a number, so now we can add and compare them
 
-    main = {c for c, m, _ in group if m == "unit_cost"}
-    if any(shares.values()):
-        main.add(max(sorted(shares), key=lambda c: sum(shares[c])))
+    # Main commodities, rule 1: it has unit_cost rows
+    # The same in one line: main = {c for c, m, _ in group if m == "unit_cost"}
+    main = set()  # an empty box for the main commodities
+    for c, m, y in group:  # each company-wide row: commodity, metric, year
+        if m == "unit_cost":
+            main.add(c)
+
+    # Main commodities, rule 2: it's the biggest seller, even if someone forgot its unit_cost rows
+    # The same in one line: main.add(max(sorted(shares), key=lambda c: sum(shares[c])))
+    if any(shares.values()):  # at least one share was published, so we can tell which is biggest
+        biggest = ""
+        biggest_total = -1  # lower than any real total, so the first one always beats it
+        for c in sorted(shares):
+            total = sum(shares[c])  # BHP's iron ore: 47.1 + 45.9 + 40 = 133
+            if total > biggest_total:  # bigger than the best so far, so remember this one instead
+                biggest = c
+                biggest_total = total
+        main.add(biggest)
+
     errors = [f"{c}: under {MIN_SHARE}% of revenue in all {YEARS} years, leave it out or note '{KEEP}'"
               for c, s in sorted(shares.items()) if len(s) == YEARS and max(s) < MIN_SHARE
               and not any(KEEP in group[c, "revenue_share", y]["notes"] for y in years)]
