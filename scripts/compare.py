@@ -56,19 +56,19 @@ def standardise(row):
             raise Unsafe(f"unknown money unit '{unit}'")
         basis = leases(row["notes"]) if metric == "net_debt" else ""  # for net debt, what the notes say about leases, like leases excluded. Blank for other money
         return value * SCALE[unit] / 1e6, f"{row['currency']} million", basis  # the number, unit and basis, like 1176006 thousand -> 1176.006, USD million, blank. The currency is never converted
-    if metric == "revenue_share":
-        if unit != "%":
-            raise Unsafe(f"unknown share unit '{unit}'")
-        return value, "%", ""
-    if commodity not in METAL and commodity not in BULK:
-        raise Unsafe(f"no standard unit is set for {commodity}")
-    if metric == "grade":
-        target = GRADE.get(commodity, "%")
-        if unit == "oz per tonne" and target == "g/t":
-            return value * OZ * 1e6, target, ""
-        if unit != target:
-            raise Unsafe(f"grade in '{unit}', not {target}")
-        return value, target, ""
+    if metric == "revenue_share":  # how much of revenue a commodity brings in, like gold is 74% of Evolution's
+        if unit != "%":  # it has to be in %
+            raise Unsafe(f"unknown share unit '{unit}'")  # if not, stop. The reason goes in std_note
+        return value, "%", ""  # already right, so give it back unchanged. Nothing to say for basis
+    if commodity not in METAL and commodity not in BULK:  # a commodity in neither list, like tin
+        raise Unsafe(f"no standard unit is set for {commodity}")  # stop, because we don't know which unit to use. Adding it to METAL or BULK fixes this
+    if metric == "grade":  # how rich the ore is, like 0.64% copper
+        target = GRADE.get(commodity, "%")  # the unit we want: g/t for gold and silver, kg/t for uranium, % for the rest
+        if unit == "oz per tonne" and target == "g/t":  # only Southern Copper's silver is reported in ounces, but we want grams
+            return value * OZ * 1e6, target, ""  # ounces to grams, like 2.05 oz per tonne -> 63.7621 g/t
+        if unit != target:  # any other unit that isn't the one we want
+            raise Unsafe(f"grade in '{unit}', not {target}")  # stop, because we can't convert it safely
+        return value, target, ""  # already in the right unit, so give it back unchanged
     if metric in ("production", "reserves"):
         match = QUANTITY.fullmatch(unit)
         if not match:
