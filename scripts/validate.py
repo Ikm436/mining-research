@@ -6,19 +6,19 @@ Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 # These tools all come with Python, so there is nothing to install.
 import csv  # reads data.csv and turns each line into a dictionary. Used on line 43
 import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 33
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 171
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 201
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 51
 from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on line 81
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 154, 159 and 161
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 184, 189 and 191
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 44
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
-# Money figures for the whole company. Every company needs a row for each of these, for all 5 years. Used on lines 25, 72, 76, 78 and 122
+# Money figures for the whole company. Every company needs a row for each of these, for all 5 years. Used on lines 25, 72, 76, 78 and 135
 FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex", "net_debt",
              "interest_paid", "net_profit"}
-# Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost. Used on lines 76 and 122
+# Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost. Used on lines 76, 137 and 139
 OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
              "revenue_share"}
 # Metrics that must have a currency: all of FINANCIAL plus these two. The rest are tonnes, ounces or %. Checked on line 93
@@ -30,11 +30,11 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 87 and 142
-YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 115, 118, 147 and 148
-MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 147 and 148
-KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 149
-NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 132
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 87 and 172
+YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 119, 128, 177 and 178
+MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 177 and 178
+KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 179
+NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 161
 
 
 def validate(path, ticker):
@@ -43,14 +43,14 @@ def validate(path, ticker):
         reader = csv.DictReader(f)  # gets ready to read f, but reads no rows yet
         if reader.fieldnames != COLUMNS:  # reads only the headers: are they exactly the same as COLUMNS?
             return [f"columns are {reader.fieldnames}, expected {COLUMNS}"]  # no: stop here and say what's wrong
-        rows = list(reader)  # yes: now read every row, each as a dictionary. Used on lines 54, 110 and 128
+        rows = list(reader)  # yes: now read every row, each as a dictionary. Used on lines 54, 110 and 152
     if not rows:  # the headers were right, but there is nothing under them
         return ["no data rows"]  # stop here, there is nothing to check
 
-    errors = []  # every mistake found goes in here. Still empty at the end = the file passes. Handed back on line 135
+    errors = []  # every mistake found goes in here. Still empty at the end = the file passes. Handed back on line 165
     seen = Counter()  # counts each row, to spot the same one entered twice. Added to on line 98, checked on line 104
-    commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group". Added to on line 99, used on lines 119 and 121
-    group = {}  # the company-wide rows, to check no years are missing. Filled on line 101, used on lines 119, 124 and 129
+    commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group". Added to on line 99, used on lines 130 and 132
+    group = {}  # the company-wide rows, to check no years are missing. Filled on line 101, used on lines 130, 145 and 157
     for n, row in enumerate(rows, 2):  # n is the line number in data.csv: files count from 1, not 0, and line 1 is the headers
         def err(msg):  # a shortcut for the checks: adds the message to errors, with its row number in front. Used on lines 59 to 96
             errors.append(f"row {n}: {msg}")
@@ -96,9 +96,9 @@ def validate(path, ticker):
             err("blank value needs an explanation in notes")
         # Not checks: these keep notes on each row, to use after the loop
         seen[commodity, asset, metric, year] += 1  # count this row. Entered twice = 2, reported as a duplicate on line 104
-        commodities.add(commodity)  # remember the commodity, like copper. A set only keeps it once. Used on lines 119 and 121
+        commodities.add(commodity)  # remember the commodity, like copper. A set only keeps it once. Used on lines 130 and 132
         if asset == "group":  # company-wide rows only. Mines are skipped, so they don't need all 5 years
-            group[commodity, metric, year] = row  # save the row, to look for missing years on line 124, and blank grades or unit costs on line 129
+            group[commodity, metric, year] = row  # save the row, to look for missing years on line 145, and blank grades or unit costs on line 157
 
     # The same in one line: errors += [f"duplicate: {' / '.join(k)} appears {c} times" for k, c in seen.items() if c > 1]
     for k, c in seen.items():  # k is the row's details, c is how many times it was seen
@@ -111,25 +111,55 @@ def validate(path, ticker):
         text = r["fiscal_year"] or ""  # a row that is too short has None here, so use "" instead
         if text.isdigit():  # only digits, like "2025". A typo like "FY25" is skipped, because int("FY25") would crash
             years.append(int(text))  # "2025" is text, 2025 is a number, so now we can count back from it
-    if years:
-        expected = {str(max(years) - i) for i in range(YEARS)}
-        extra = {str(y) for y in years} - expected
-        if extra:
+    if years:  # at least one year was found. If not, skip to line 165, because max() crashes on an empty list
+        
+        # The same in one line: expected = {str(max(years) - i) for i in range(YEARS)}
+        newest = max(years)  # the latest year in the file, like 2026
+        expected = set()  # an empty box for the 5 years there should be. A set, not a list, so line 126 can use - on it
+        for i in range(YEARS):  # i goes 0, 1, 2, 3, 4
+            expected.add(str(newest - i))  # 2026 - 0 = 2026, 2026 - 1 = 2025... down to 2022
+        
+        # The same in one line: extra = {str(y) for y in years} - expected
+        found_years = set()  # the years in the file. A set only keeps each one once
+        for y in years:
+            found_years.add(str(y))  # back to text, because the years in expected are text too
+        extra = found_years - expected  # in the file, but not one of the 5, like 2020
+        if extra:  # something was left over
             errors.append(f"years outside the last {YEARS}: {sorted(extra)}")
+
         main, share_errors = main_commodities(commodities - {"group"}, group, expected)
         errors += share_errors
-        for c in sorted(commodities):
-            required = FINANCIAL if c == "group" else OPERATING if c in main else OPERATING - {"unit_cost"}
-            for m in sorted(required):
-                missing = sorted(y for y in expected if (c, m, y) not in group)
-                if missing:
+        for c in sorted(commodities):  # one commodity at a time, like copper. "group" is the whole company
+            # The same in one line: required = FINANCIAL if c == "group" else OPERATING if c in main else OPERATING - {"unit_cost"}
+            if c == "group":  # the whole company needs all 8, like revenue and capex
+                required = FINANCIAL
+            elif c in main:  # a main commodity, like BHP's copper, needs all 6
+                required = OPERATING
+            else:  # a smaller one, like BHP's gold, doesn't need unit_cost
+                required = OPERATING - {"unit_cost"}
+
+            for m in sorted(required):  # one metric at a time, like production
+                # The same in one line: missing = sorted(y for y in expected if (c, m, y) not in group)
+                missing = []  # an empty box for the years with no row
+                for y in sorted(expected):  # each of the 5 years
+                    if (c, m, y) not in group:  # like copper, production, 2024. A row with a blank value still counts as there
+                        missing.append(y)
+                if missing:  # like: missing years: copper / group / production: 2024
                     errors.append(f"missing years: {c} / group / {m}: {', '.join(missing)}")
-        mine_values = {(r["commodity"], r["metric"], r["fiscal_year"])
-                       for r in rows if r["asset"] != "group" and r["value"]}
-        for (c, m, y), row in sorted(group.items()):
-            if (c in main and m in ("grade", "unit_cost") and not row["value"]
-                    and (c, m, y) not in mine_values
-                    and NO_MINE_FIGURES not in (row["notes"] or "").lower()):
+                    
+        # The same in one line: mine_values = {(r["commodity"], r["metric"], r["fiscal_year"]) for r in rows if r["asset"] != "group" and r["value"]}
+        mine_values = set()  # what the mines have a number for, like copper, grade, 2025
+        for r in rows:  # r is one row of the file
+            if r["asset"] != "group" and r["value"]:  # it's a mine, and it has a number
+                mine_values.add((r["commodity"], r["metric"], r["fiscal_year"]))
+
+        # If a main commodity's grade or unit cost is blank, the mines must have it, or the notes must say they don't
+        for (c, m, y), row in sorted(group.items()):  # one company-wide row at a time
+            needs_checking = c in main and m in ("grade", "unit_cost")
+            is_blank = not row["value"]
+            mines_have_it = (c, m, y) in mine_values  # like BHP's copper: Escondida and the other mines have a grade
+            notes_explain = NO_MINE_FIGURES in (row["notes"] or "").lower()  # like BHP's iron ore. lower() so capitals don't matter
+            if needs_checking and is_blank and not mines_have_it and not notes_explain:
                 errors.append(f"{c} / {m} / {y}: group value is blank, so add mine rows "
                               f"or say '{NO_MINE_FIGURES}' in notes")
     return errors
