@@ -10,31 +10,32 @@ import csv
 import re
 import sys
 from collections import Counter
-from inspect import signature
-from itertools import combinations
-from pathlib import Path
+from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 300
+from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 332 to check each pair covers the same thing
+from pathlib import Path  # finds files and folders. Used on line 17
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mining_data import formulas
-from validate import COLUMNS, COMPANIES, FINANCIAL, validate
+ROOT = Path(__file__).resolve().parent.parent  # the mining-research folder: this file's full address, then up twice. Used on lines 18 and 22
+sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19 can find mining_data in it
+from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 159-165
+from validate import COLUMNS, COMPANIES, FINANCIAL, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = COMPANIES.parent / "mining_data" / "comparable.csv"
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 370
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 302, 344 and 371
 
-LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in a pound and in a troy ounce
-SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}
-TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,
+LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 27, 28 and 68
+SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 55, 58 and 84
+TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 84 and 99
           "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
-METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",
+METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 63, 79 and 81
          "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
-BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",
-        "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}  # sold as ore, coal or concentrate
-PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",
-       "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # all others per t
-GRADE = {"gold": "g/t", "silver": "g/t", "uranium": "kg/t"}  # all others %
-QUANTITY = re.compile(r"(?:(thousand|million|billion) )?(wmt|dmt|kt|Mt|t|lb|koz|Moz|oz)\b(.*)")
-MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")
-FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 63, 81, 82, 115 and 277
+        "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}
+PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 96
+       "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # anything not listed is per t
+GRADE = {"gold": "g/t", "silver": "g/t", "uranium": "kg/t"}  # the unit for grades, like gold in g/t. Anything not listed is in %. Used on line 66
+QUANTITY = re.compile(r"(?:(thousand|million|billion) )?(wmt|dmt|kt|Mt|t|lb|koz|Moz|oz)\b(.*)")  # splits an amount's unit: million lb recoverable -> million, lb, recoverable. Used on line 73
+MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")  # splits a price or cost unit: per lb copper -> lb, copper. Used on line 91
+FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",  # the describing words allowed after a unit, like payable. Any other word leaves std_value blank with a reason. Used on line 107
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
