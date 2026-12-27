@@ -196,28 +196,28 @@ def main_commodities(commodities, group, years):
                 biggest_total = total
         main.add(biggest)
 
-    errors = [f"{c}: under {MIN_SHARE}% of revenue in all {YEARS} years, leave it out or note '{KEEP}'"
+    errors = [f"{c}: under {MIN_SHARE}% of revenue in all {YEARS} years, leave it out or note '{KEEP}'"  # too small to include: all 5 years published, even the highest is under 5%, and no KEEP note
               for c, s in sorted(shares.items()) if len(s) == YEARS and max(s) < MIN_SHARE
               and not any(KEEP in group[c, "revenue_share", y]["notes"] for y in years)]
-    return main, errors
+    return main, errors  # the main commodities, and any that are too small. Both go back to line 130
 
 
-def main(tickers):
-    tickers = tickers or sorted(p.name for p in COMPANIES.glob("*") if p.is_dir())
-    failed = not tickers
+def main(tickers):  # starts the script. Nothing to do with the main commodities above, it is just the usual name
+    tickers = tickers or sorted(p.name for p in COMPANIES.glob("*") if p.is_dir())  # the ones you typed, like BHP. If you typed none, every folder in companies
+    failed = not tickers  # True if there are no companies at all
     if failed:
         print("no companies found")
-    for ticker in tickers:
+    for ticker in tickers:  # one company at a time
         path = COMPANIES / ticker / "data.csv"
-        errors = validate(path, ticker) if path.is_file() else [f"{path} not found"]
-        if not (COMPANIES / ticker / "profile.md").is_file():
+        errors = validate(path, ticker) if path.is_file() else [f"{path} not found"]  # check its data.csv. If there is no file, that is the error
+        if not (COMPANIES / ticker / "profile.md").is_file():  # every company needs a profile.md too
             errors.append("profile.md not found")
-        for e in errors:
+        for e in errors:  # print each mistake, like: BHP: row 9: value has no unit
             print(f"{ticker}: {e}")
-        print(f"{ticker}: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
-        failed = failed or bool(errors)
-    return 1 if failed else 0
+        print(f"{ticker}: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")  # like: BHP: OK, or BHP: FAIL, 2 problem(s)
+        failed = failed or bool(errors)  # once one company fails, this stays True
+    return 1 if failed else 0  # 0 tells the terminal it all passed, 1 means something failed
 
 
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+if __name__ == "__main__":  # only when run from the terminal, not when compare.py borrows validate from this file
+    sys.exit(main(sys.argv[1:]))  # sys.argv is what you typed. [1:] skips the first one, the script's own name
