@@ -156,24 +156,24 @@ def first(patterns, notes):  # which phrase comes first in the notes? Used by co
     return earliest[1]  # just the name: AISC. [0] would be the position
 
 
-def cost_basis(notes):
+def cost_basis(notes):  # reads a unit cost's notes to say which kind of cost it is and if by-products are taken off, like AISC, net of by-product credits. 3.20 AISC and 3.20 C1 don't mean the same thing
     """Cost measure, then how by-products are treated, from the words used in the notes."""
-    own = re.sub(r"(?i)\(not C1 or AISC\)|not C1 or AISC|neither C1 nor AISC", "", notes)
-    measure = first({"AISC": r"\bAISC\b", "C1": r"\bC1\b", "all-in cost": r"\ball-in cost",
-                     "FOB cost": r"\bFOB cost", "operating unit cost": r"\boperating unit cost",
-                     "operating cash cost": r"\boperating cash cost",
-                     "net cash cost": r"\bnet cash cost", "unit cash cost": r"\bunit cash cost",
-                     "cash cost": r"(?<!net )(?<!unit )(?<!operating )\bcash cost",
-                     "company unit cost": r"'unit cost'"}, own)
-    by_product = first({
-        "co-product": r"\bco-product basis",
-        "gross of by-product credits": r"\bnot net of by-product|no credit is taken off",
-        "net of by-product credits": r"(?<!not )\bnet of (small )?by-product",
-        "no by-products": r"\bno by-products\b",
-        "no by-product credits": r"\bno by-product credits?\b(?! (is |are )?mentioned)"}, notes)
-    if not measure and not by_product:
-        return "unclear"
-    return f"{measure or 'measure unclear'}, {by_product or 'net or gross unclear'}"
+    own = re.sub(r"(?i)\(not C1 or AISC\)|not C1 or AISC|neither C1 nor AISC", "", notes)  # take out "not C1 or AISC", like in BHP's notes, so it isn't mistaken for C1 or AISC
+    measure = first({"AISC": r"\bAISC\b", "C1": r"\bC1\b", "all-in cost": r"\ball-in cost",  # which kind of cost? Name: words to look for. \b is the edge of a word, so AISC but not AISCBA. r keeps \b as it is
+                     "FOB cost": r"\bFOB cost", "operating unit cost": r"\boperating unit cost",  # like MinRes: the cost up to loading the ship. Then South32's operating unit cost
+                     "operating cash cost": r"\boperating cash cost",  # like Southern Copper
+                     "net cash cost": r"\bnet cash cost", "unit cash cost": r"\bunit cash cost",  # like Freeport. Then Rio's unit cash cost
+                     "cash cost": r"(?<!net )(?<!unit )(?<!operating )\bcash cost",  # like Antofagasta's Antucoya. (?<!net ) means not if net comes just before, so net cash cost doesn't count here
+                     "company unit cost": r"'unit cost'"}, own)  # BHP's own name for it, in quote marks in the notes
+    by_product = first({  # are by-products, like the gold in a copper mine, taken off the cost?
+        "co-product": r"\bco-product basis",  # costs are shared between the metals, like Newmont's gold
+        "gross of by-product credits": r"\bnot net of by-product|no credit is taken off",  # not taken off, like South32's copper. | means or
+        "net of by-product credits": r"(?<!not )\bnet of (small )?by-product",  # taken off, like Barrick's copper. (small )? means small can be there or not
+        "no by-products": r"\bno by-products\b",  # there aren't any, like Antofagasta's Antucoya
+        "no by-product credits": r"\bno by-product credits?\b(?! (is |are )?mentioned)"}, notes)  # nothing is taken off, like BHP's iron ore. Not if it says "are mentioned", like Rio, because then we don't know
+    if not measure and not by_product:  # the notes don't answer either question
+        return "unclear"  # say so, don't guess
+    return f"{measure or 'measure unclear'}, {by_product or 'net or gross unclear'}"  # join the two answers: AISC, net of by-product credits. or is the backup if one is missing
 
 
 # --- formulas -------------------------------------------------------------------------------
