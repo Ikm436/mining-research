@@ -132,7 +132,7 @@ def basis_of(forms, size, tail, row):
             parts.append("wet")
         elif size in ("dmt", "dmtu") or "(dry)" in tail:
             parts.append("dry")
-        elif re.search(r"dry tonnes", notes) and "moisture" in notes:
+        elif "mixes wet and dry" in notes or ("dry tonnes" in notes and "moisture" in notes):
             parts.append("mixed wet and dry")
         elif re.search(r"(?i)\bwet tonnes?\b", notes):
             parts.append("partly wet, rest not stated" if "(wet tonnes) +" in notes else "wet")

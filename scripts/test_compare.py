@@ -37,6 +37,8 @@ expect(std("silver", "production", "koz payable", "2500"), "2.5", "Moz", "payabl
 expect(std("silver", "reserves", "thousand oz contained", "2500"), "2.5", "Moz", "contained", "")
 expect(std("iron ore", "production", "wmt concentrate", "2500000"), "2.5", "Mt", "concentrate, wet", "")
 expect(std("iron ore", "production", "kt", "2500", notes="Wet tonnes."), "2.5", "Mt", "wet", "")
+expect(std("iron ore", "production", "kt", "2500", notes="WAIO in wet tonnes. The total mixes wet and dry tonnes."),
+       "2.5", "Mt", "mixed wet and dry", "")
 expect(std("iron ore", "production", "kt", "2500"), "2.5", "Mt", "wet or dry not stated", "")
 expect(std("iron ore", "reserves", "Mt ore (dry)", "7"), "7", "Mt", "ore, dry", "")
 expect(std("silver", "grade", "oz per tonne", "1"), "31.1035", "g/t", "", "")
