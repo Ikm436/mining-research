@@ -125,20 +125,20 @@ def known_forms(tail, commodity, unit):  # checks the words after the unit, like
     return words  # all the words are known, so give them back
 
 
-def basis_of(forms, size, tail, row):
-    notes, parts = row["notes"], list(forms)
-    if row["commodity"] in BULK:
-        if size == "wmt" or "(wet)" in tail:
-            parts.append("wet")
-        elif size in ("dmt", "dmtu") or "(dry)" in tail:
-            parts.append("dry")
-        elif "mixes wet and dry" in notes or ("dry tonnes" in notes and "moisture" in notes):
-            parts.append("mixed wet and dry")
-        elif re.search(r"(?i)\bwet tonnes?\b", notes):
-            parts.append("partly wet, rest not stated" if "(wet tonnes) +" in notes else "wet")
-        else:
-            parts.append("wet or dry not stated")
-    return ", ".join(parts) or "not stated"
+def basis_of(forms, size, tail, row):  # builds the text for the basis column, like sold, dry
+    notes, parts = row["notes"], list(forms)  # the row's notes, and a copy of the describing words, like ["sold"]
+    if row["commodity"] in BULK:  # only ore and coal: they hold water, so wet tonnes weigh more than dry ones
+        if size == "wmt" or "(wet)" in tail:  # the unit says wet, like BHP's iron ore price: per wmt
+            parts.append("wet")  # add it to the describing words
+        elif size in ("dmt", "dmtu") or "(dry)" in tail:  # the unit says dry, like Champion's iron ore cost: per dmt sold
+            parts.append("dry")  # ["sold"] -> ["sold", "dry"]
+        elif "mixes wet and dry" in notes or ("dry tonnes" in notes and "moisture" in notes):  # the notes say it's a mix, like BHP's iron ore: Western Australia is wet, Samarco is dry
+            parts.append("mixed wet and dry")  # so it can't be called wet or dry
+        elif re.search(r"(?i)\bwet tonnes?\b", notes):  # the notes say wet tonnes. (?i) means capital letters don't matter
+            parts.append("partly wet, rest not stated" if "(wet tonnes) +" in notes else "wet")  # Rio's iron ore: Pilbara 280277 (wet tonnes) + Canada, which doesn't say. So only part of it is wet
+        else:  # nothing says wet or dry
+            parts.append("wet or dry not stated")  # say so, don't guess
+    return ", ".join(parts) or "not stated"  # join them with commas: sold, dry. If there are none, not stated
 
 
 def first(patterns, notes):
