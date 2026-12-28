@@ -10,17 +10,17 @@ import csv
 import re
 import sys
 from collections import Counter
-from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 315
-from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 347 to check each pair covers the same thing
+from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 324
+from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 356 to check each pair covers the same thing
 from pathlib import Path  # finds files and folders. Used on line 17
 
 ROOT = Path(__file__).resolve().parent.parent  # the mining-research folder: this file's full address, then up twice. Used on lines 18 and 22
 sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19 can find mining_data in it
-from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 174-180
+from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 183-189
 from validate import COLUMNS, COMPANIES, FINANCIAL, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 385
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 317, 359 and 386
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 394
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 326, 368 and 395
 
 LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 27, 28 and 68
 SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 55, 58 and 88
@@ -28,7 +28,7 @@ TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes 
           "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
 METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 63, 83 and 85
          "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
-BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 63, 85, 86, 130 and 292
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 63, 85, 86, 130 and 301
         "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}
 PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 100
        "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # anything not listed is per t
@@ -39,7 +39,7 @@ FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "market
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 369, which saves the reason in std_note
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 378, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
@@ -141,10 +141,19 @@ def basis_of(forms, size, tail, row):  # builds the text for the basis column, l
     return ", ".join(parts) or "not stated"  # join them with commas: sold, dry. If there are none, not stated
 
 
-def first(patterns, notes):
+def first(patterns, notes):  # which phrase comes first in the notes? Used by cost_basis below
     """Name of the pattern that appears earliest in the notes, or None."""
-    found = [(m.start(), name) for name, p in patterns.items() if (m := re.search(p, notes, re.I))]
-    return min(found)[1] if found else None
+    # The same in one line: found = [(m.start(), name) for name, p in patterns.items() if (m := re.search(p, notes, re.I))]
+    found = []  # empty box for the phrases that are in the notes
+    for name, pattern in patterns.items():  # each name and the phrase to look for, like AISC
+        match = re.search(pattern, notes, re.I)  # look for it. re.I means capital letters don't matter
+        if match:  # is it there?
+            found.append((match.start(), name))  # keep where it starts and its name. Barrick's copper: (0, "AISC"), (77, "C1"), (80, "cash cost")
+    # The same in one line: return min(found)[1] if found else None
+    if not found:  # none of the phrases are in the notes
+        return None
+    earliest = min(found)  # the smallest position: (0, "AISC"). The notes say what the number is first, and mention other costs after
+    return earliest[1]  # just the name: AISC. [0] would be the position
 
 
 def cost_basis(notes):
