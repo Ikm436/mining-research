@@ -16,6 +16,7 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 - **Unit costs** for Iron Ore Company of Canada and for aluminium, alumina and bauxite.
 - **Copper C1 cost by mine**, and the size of the by-product credit.
 - **Revenue share as a percentage**, except copper in 2024 (9%, AR2025 p85). Revenue in US dollars is in `notes`.
+- **Aluminium, alumina and bauxite sales for 2021 and 2022, one by one.** Only the three together are published (12,439 and 13,790 million, AR2023 p185), so `commodity_revenue` starts in 2023 for them.
 - **Aluminium, alumina and bauxite revenue separately for 2021 and 2022.** Only the combined figure is given.
 
 ## Where Rio Tinto does not fit the schema

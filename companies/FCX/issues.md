@@ -7,3 +7,12 @@
 - **Interest paid is net of capitalized interest.** The gross amount paid is not given in the same line.
 - **Net debt for FY2022 and FY2023 is in billions**, to one decimal, because the filings give it that way. Other years are in millions.
 - **Leach grades** are for ore placed on stockpiles. They are included next to mill grades because much US copper comes from leaching.
+- **`commodity_revenue` is left out for 2022, 2023 and 2024.** Freeport publishes sales by product before treatment charges, royalties and export duties, but group revenue is after them. Copper, gold and molybdenum would add up to 104.4%, 101.9% and 101.4% of revenue. 2021 and 2025 are included because they stay under 100%, but their shares are high for the same reason. The sales, in USD million:
+
+  | Year | Copper | Gold | Molybdenum | Source |
+  |---|---|---|---|---|
+  | 2022 | 18,964 | 3,397 | 1,416 | 2024 10-K p170 |
+  | 2023 | 17,831 | 3,472 | 1,991 | 2025 10-K p172 |
+  | 2024 | 19,586 | 4,446 | 1,786 | 2025 10-K p172 |
+
+- **Freeport's copper sales include copper it buys** and resells through its rod and refining business.

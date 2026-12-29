@@ -39,7 +39,7 @@ No script reads the PDFs. Each number is found in a filing and entered in `data.
 
 4. **Explain anything unusual in `notes`.** If a number isn't published, leave `value` blank and say why. If the company later restated it, use the latest version and set `flag` to `restated`.
 5. **Write up the company.** `profile.md` covers the business and how it defines unit cost. `issues.md` lists gaps and judgement calls.
-6. **Check it.** `validate.py` looks for missing years, missing sources, duplicates and badly formatted values. It can't tell whether a number matches the filing, so check that against the cited page.
+6. **Check it.** `validate.py` looks for missing years, missing sources, duplicates, badly formatted values and commodity sales that add up to more than total revenue. It can't tell whether a number matches the filing, so check that against the cited page.
 7. **Build the finished file.** `compare.py` puts every company on common units, runs the formulas and saves `mining_data/comparable.csv`.
 
 To correct a number, change it in the company's `data.csv` and repeat steps 6 and 7. Never edit `comparable.csv`, because `compare.py` overwrites it.
@@ -83,10 +83,13 @@ All are in `mining_data/formulas.py`. These are already worked out, so load them
 | net_debt_to_ebitda | net debt / EBITDA |
 | ebitda_to_interest_paid, ebit_to_interest_paid | each / interest paid |
 | capex_to_operating_cash_flow | capex / operating cash flow |
+| revenue_share_calculated | commodity_revenue / revenue, %, for each commodity |
 | unit_margin | realised price - unit cost, per lb, oz or tonne |
 | unit_margin_percent | unit margin / realised price, % |
 
 `growth(current, previous)` and `reserves_to_production_ratio(reserves, production)` are functions only. Whether they are fair depends on the notes of the two rows: a mine may have been sold between the years, and reserves are often at 100% while production is the company's share.
+
+`revenue_share` is the % a company published itself, and is often blank. `revenue_share_calculated` is worked out from its sales in money (`commodity_revenue`), so it covers more companies and years. South32 has none, and BHP, Evolution, Freeport, Lundin and Rio Tinto have gaps: see their `issues.md`. Sandfire has none either, because it publishes its sales by metal only as percentages. The commodities rarely reach 100%, because small by-products, freight and services aren't listed.
 
 EBIT follows each company's headline EBITDA, so it is usually underlying, before impairments. It can differ from the EBIT a company publishes.
 

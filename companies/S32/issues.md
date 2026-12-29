@@ -11,6 +11,7 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 ## Where South32 does not fit the schema
 
 - **Revenue share is blank except copper in FY2026.** Other years give shares of EBITDA only. The FY2026 report gives 15% for copper, 68% for alumina and aluminium together, and 11% for zinc, lead and silver together (AR2026 p97). Revenue by operation is in `notes`.
+- **`commodity_revenue` is left out, so there is no calculated revenue share.** South32's sales by operation include its share of equity accounted mines, such as Sierra Gorda and the manganese mines. Its statutory revenue leaves those out, so the sales don't match it and a share would be wrong.
 - **Unit costs are by operation.** Group rows are filled only where one operation is the whole commodity: copper, nickel and coal.
 - **Sierra Gorda and Cannington costs are per tonne of ore**, for all their metals together. Cannington's is listed under silver as a mine row; that is a choice, not a silver cost.
 - **Reserves of copper, nickel, silver and lead are blank.** South32 publishes ore tonnes and grade, not contained metal. Both are in `notes`.

@@ -15,7 +15,7 @@ Call them directly for your own numbers. Money inputs must be in the same curren
 #
 # The examples below are all one made-up company, in millions:
 #   revenue 2000, ebitda 1000, depreciation 400, net profit 200, operating cash flow 600,
-#   capex 300, net debt 500, interest paid 50
+#   capex 300, net debt 500, interest paid 50, copper sales 1200
 
 
 # ---------- PROFIT AND CASH (an amount of money) ----------
@@ -52,6 +52,13 @@ def net_profit_margin(net_profit, revenue):  # net profit margin = net profit / 
 def free_cash_flow_margin(free_cash_flow, revenue):  # free cash flow margin = free cash flow / total revenue x 100
     """What's left as spare cash."""
     return free_cash_flow / revenue * 100  # 300 / 2000 = 15%
+
+
+# ---------- REVENUE SPLIT (how much of the sales comes from one commodity) ----------
+
+def revenue_share_calculated(commodity_revenue, revenue):  # revenue share = one commodity's sales / total revenue x 100
+    """% of revenue from one commodity, like copper. The revenue_share metric is the % the company published itself."""
+    return commodity_revenue / revenue * 100  # 1200 / 2000 = 60%
 
 
 # ---------- CASH QUALITY (is profit turning into cash, and where does it go?) ----------

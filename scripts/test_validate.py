@@ -89,6 +89,26 @@ check(lambda r: edit(r, "silver", "revenue_share", value="4.9", notes="KEEP: maj
 check(lambda r: (edit(r, "silver", "revenue_share", value="4.9"),
                  edit(r, "silver", "grade", notes="KEEP: major producer")), "silver: under 5%")
 
+# commodity_revenue: optional, needs a currency, and one year can't add up to more than total revenue
+def sales(copper, silver, unit="million"):
+    """Revenue of 100 million every year, plus one year of copper and silver sales."""
+    def change(rows):
+        edit(rows, "group", "revenue", value="100", unit="million")
+        for commodity, value in (("copper", copper), ("silver", silver)):
+            rows.append(row(commodity, "group", 2026, "commodity_revenue", value) | {"unit": unit})
+    return change
+
+
+check(sales("80", "20"), None)  # exactly 100%, and the other 4 years aren't required
+check(sales("80", "20.04"), None)  # 100.04 is only rounding
+check(sales("80", "21"), "commodity_revenue / 2026: shares add up to 101.0%")
+check(sales("80000", "20000", "thousand"), None)  # different units are put on the same one first
+check(sales("80000", "21000", "thousand"), "shares add up to 101.0%")
+check(sales("80", "20", "t"), "must be in thousand, million or billion")
+check(lambda r: (sales("80", "20")(r), edit(r, "copper", "commodity_revenue", currency="")), "currency is required")
+check(lambda r: r.append(row("group", "group", 2026, "commodity_revenue")), "not allowed for commodity 'group'")
+check(lambda r: r.append(row("copper", "Mine A", 2026, "commodity_revenue")), "only allowed for asset 'group'")
+
 # flag
 for flag in ("stale", "partial_year", "restated"):
     check(lambda r: r[0].update(flag=flag), None)

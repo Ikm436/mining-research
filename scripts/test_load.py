@@ -22,6 +22,7 @@ assert formulas.reserves_to_production_ratio(100, 20) == 5 and formulas.reserves
 
 assert get("S32", "ebit", 2026) == 1717
 assert get("ABX", "unit_margin", 2025, commodity="gold") == 3501 - 1637
+assert get("SCCO", "revenue_share_calculated", 2025, commodity="copper") == 74.7675  # Southern Copper publishes 74.8
 assert get("CIA", "net_debt", 2026) is None  # not published
 keys = [(r["ticker"], r["metric"], r["fiscal_year"], r["commodity"], r["asset"]) for r in rows]
 assert len(keys) == len(set(keys))  # get() relies on one row per combination

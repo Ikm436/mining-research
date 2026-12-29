@@ -6,3 +6,12 @@
 4. **The June 2022 quarterly was blocked for download,** so the FY2022 by-product credit per ounce is not recorded.
 5. **The FY2023 by-product credit (931 per oz)** in the notes comes from a copy of the company's June 2023 quarterly on minedocs.com. No `value` uses that copy.
 6. **Six filings are linked through yourir.info,** the service behind Evolution's own investor page: the FY2022, FY2023 and FY2024 annual reports and the June 2024, 2025 and 2026 quarterlies. That site does not allow automated downloads, so the files were downloaded by hand and the links were not tested.
+7. **`commodity_revenue` is left out for FY2023, FY2024 and FY2025.** Evolution publishes sales by metal before treatment, refining and freight deductions, but group revenue is after them. Gold and copper alone would add up to 101.8%, 101.6% and 100.6% of revenue. The sales, in AUD thousand:
+
+   | Year | Gold | Copper | Source |
+   |---|---|---|---|
+   | FY2023 | 1,679,669 | 588,121 | AR2023 p116 |
+   | FY2024 | 2,325,443 | 942,574 | AR2024 p178 |
+   | FY2025 | 3,283,865 | 1,095,533 | AR2025 p73 |
+
+   FY2026 is included because it stays under 100%, but its shares are slightly high for the same reason. FY2022 had no deductions.

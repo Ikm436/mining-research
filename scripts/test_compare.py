@@ -188,6 +188,28 @@ assert unit_margins("gold", "per oz", "per oz", "AUD")[0][::2] == ("", "inputs a
 assert len(compare.compare([row("realised_price", "1", "per oz", "gold")])) == 1  # no cost, so no margin
 
 
+# one commodity's sales as a % of the company's revenue
+def share(notes="", revenue_notes="", currency="USD", **revenue):
+    out = compare.compare([row("commodity_revenue", "1200000", "thousand", "copper", notes, currency),
+                           row("revenue", "2000", notes=revenue_notes) | revenue])
+    [r] = [r for r in out if r["metric"] == "revenue_share_calculated"]
+    return r["commodity"], r["std_value"], r["std_unit"], r["std_note"], r["ratio_warning"]
+
+
+expect(std("copper", "commodity_revenue", "thousand", "2500", "AUD"), "2.5", "AUD million", "", "")
+expect(share(), "copper", "60", "%", "", "")
+assert share(value="")[1:4:2] == ("", "missing revenue")
+assert share(value="0")[1:4:2] == ("", "revenue is zero")
+assert share(currency="AUD")[1:4:2] == ("", "inputs are in different currencies")
+assert share(fiscal_year="2024")[1:4:2] == ("", "missing revenue")  # never another year's revenue
+for notes, wanted in {"Gross sales, BEFORE treatment and refining deductions.": "so the share looks high",
+                      "LEAVES OUT PRICE ADJUSTMENTS.": "leaves out price adjustments",
+                      "INCLUDES BY-PRODUCTS of the nickel mines.": "includes by-products",
+                      "EXCLUDES copper from the nickel mines.": "leaves out copper"}.items():
+    assert share(notes)[1] == "60" and wanted in share(notes)[4], share(notes)
+assert "revenue includes sold" in share("Restated to exclude a mine.", "Covers businesses sold.")[4]
+
+
 # whole run: picks up a new company, leaves out an unfinished one, never touches the company files
 def add_company(folder, ticker, rows):
     (folder / ticker).mkdir()

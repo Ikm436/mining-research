@@ -10,36 +10,35 @@ import csv
 import re
 import sys
 from collections import Counter
-from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 324
-from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 356 to check each pair covers the same thing
+from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 340
+from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 374 to check each pair covers the same thing
 from pathlib import Path  # finds files and folders. Used on line 17
 
 ROOT = Path(__file__).resolve().parent.parent  # the mining-research folder: this file's full address, then up twice. Used on lines 18 and 22
 sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19 can find mining_data in it
-from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 183-189
-from validate import COLUMNS, COMPANIES, FINANCIAL, validate  # the rules and the check from validate.py, so they are only written once
+from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 182-189
+from validate import COLUMNS, COMPANIES, FINANCIAL, OPTIONAL, SCALE, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 394
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 326, 368 and 395
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 410
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 342, 384 and 411
 
-LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 27, 28 and 68
-SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 55, 58 and 88
-TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 88 and 107
+LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 26, 27 and 67
+TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 87 and 106
           "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
-METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 63, 83 and 85
+METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 62, 82 and 84
          "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
-BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 63, 85, 86, 130 and 301
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 62, 84, 85, 129 and 311
         "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}
-PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 100
+PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 99
        "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # anything not listed is per t
-GRADE = {"gold": "g/t", "silver": "g/t", "uranium": "kg/t"}  # the unit for grades, like gold in g/t. Anything not listed is in %. Used on line 66
-QUANTITY = re.compile(r"(?:(thousand|million|billion) )?(wmt|dmt|kt|Mt|t|lb|koz|Moz|oz)\b(.*)")  # splits an amount's unit: million lb recoverable -> million, lb, recoverable. Used on line 73
-MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")  # splits a price or cost unit: per lb copper -> lb, copper. Used on line 95
-FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",  # the describing words allowed after a unit, like payable. Any other word leaves std_value blank with a reason. Used on line 121
+GRADE = {"gold": "g/t", "silver": "g/t", "uranium": "kg/t"}  # the unit for grades, like gold in g/t. Anything not listed is in %. Used on line 65
+QUANTITY = re.compile(r"(?:(thousand|million|billion) )?(wmt|dmt|kt|Mt|t|lb|koz|Moz|oz)\b(.*)")  # splits an amount's unit: million lb recoverable -> million, lb, recoverable. Used on line 72
+MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")  # splits a price or cost unit: per lb copper -> lb, copper. Used on line 94
+FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",  # the describing words allowed after a unit, like payable. Any other word leaves std_value blank with a reason. Used on line 120
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 378, which saves the reason in std_note
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 394, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
@@ -51,7 +50,7 @@ def standardise(row):
     """Return (number, std_unit, basis) for a row that has a value."""
     commodity, metric, unit = row["commodity"], row["metric"], row["unit"]  # short names, so we can write unit instead of row["unit"]
     value = float(row["value"])  # text to a number
-    if metric in FINANCIAL:  # money, like revenue: standardise it to millions
+    if metric in FINANCIAL | OPTIONAL:  # money, like revenue or one commodity's sales: standardise it to millions
         if unit not in SCALE or not unit:  # has to be thousand, million or billion, and not blank
             raise Unsafe(f"unknown money unit '{unit}'")
         basis = leases(row["notes"]) if metric == "net_debt" else ""  # for net debt, what the notes say about leases, like leases excluded. Blank for other money
@@ -70,7 +69,7 @@ def standardise(row):
             raise Unsafe(f"grade in '{unit}', not {target}")  # stop, because we can't convert it safely
         return value, target, ""  # already in the right unit, so give it back unchanged
     if metric in ("production", "reserves"):  # amounts, like 3383 million lb recoverable. Both are converted the same way
-        match = QUANTITY.fullmatch(unit)  # does the unit fit the pattern on line 36?
+        match = QUANTITY.fullmatch(unit)  # does the unit fit the pattern on line 35?
         if not match:  # it doesn't fit
             raise Unsafe(f"unknown quantity unit '{unit}'")  # stop, because we can't read the unit
         scale, size, tail = match.groups()  # the three pieces: million, lb, recoverable
@@ -92,7 +91,7 @@ def standardise(row):
         raise Unsafe(f"cost per tonne of ore, not per unit of {commodity}")  # stop, because a tonne of ore is not a pound of copper
     if "gold equivalent" in unit:  # like Newmont's copper: 1098 per gold equivalent oz
         raise Unsafe(f"per gold equivalent ounce, not per unit of {commodity}")  # stop, because the copper has been counted as ounces of gold
-    match = MONEY_PER.fullmatch(unit)  # does the unit fit the pattern on line 37?
+    match = MONEY_PER.fullmatch(unit)  # does the unit fit the pattern on line 36?
     if not match:  # it doesn't fit
         raise Unsafe(f"unknown price or cost unit '{unit}'")  # stop, because we can't read the unit
     cents, wet, per, tail = match.groups()  # the four pieces: US cents per lb -> US cents, None, lb, blank. None means it isn't there
@@ -118,7 +117,7 @@ def known_forms(tail, commodity, unit):  # checks the words after the unit, like
     # The same in one line: unknown = [word for word in words if word not in FORMS]
     unknown = []  # empty box for words we don't know
     for word in words:  # each word, like payable
-        if word not in FORMS:  # is it missing from the list on line 38?
+        if word not in FORMS:  # is it missing from the list on line 37?
             unknown.append(word)  # yes, so keep it. Something like smelted would end up here
     if unknown:  # is there anything in the box?
         raise Unsafe(f"unknown wording in unit '{unit}': {' '.join(unknown)}")  # stop, because a word we don't know could change what the number means
@@ -187,7 +186,8 @@ FINANCIAL_FORMULAS = {
     formulas.ebit_to_interest_paid: "x", formulas.capex_to_operating_cash_flow: "x",
 }
 UNIT_FORMULAS = {formulas.unit_margin: "", formulas.unit_margin_percent: "%"}
-CALCULATED = {f.__name__ for f in FINANCIAL_FORMULAS | UNIT_FORMULAS}
+SHARE_FORMULAS = {formulas.revenue_share_calculated: "%"}  # one commodity's sales against the whole company's revenue
+CALCULATED = {f.__name__ for f in FINANCIAL_FORMULAS | UNIT_FORMULAS | SHARE_FORMULAS}
 # Some formulas return None when the answer would mislead. This is the reason saved in std_note for each one.
 NO_ANSWER = {
     "net_debt_to_ebitda": "EBITDA is zero or negative, so the result would mislead",
@@ -201,7 +201,7 @@ LABEL = {"ebitda": "EBITDA", "revenue": "revenue", "net_debt": "net debt", "cape
          "interest_paid": "interest paid", "operating_cash_flow": "operating cash flow",
          "depreciation": "depreciation", "net_profit": "net profit", "ebit": "EBIT",
          "free_cash_flow": "free cash flow", "realised_price": "realised price",
-         "unit_cost": "unit cost", "unit_margin": "unit margin"}
+         "unit_cost": "unit cost", "unit_margin": "unit margin", "commodity_revenue": "commodity revenue"}
 
 
 def leases(notes, issues=""):
@@ -293,6 +293,16 @@ def warnings(name, top, bottom, issues):
                     "capex excludes advance payments or deposits"}.items():
             if re.search(pattern, note["capex"], re.I):
                 out.append(message)
+    if "commodity_revenue" in note:  # reasons a commodity's sales and total revenue aren't counted the same way
+        for pattern, message in {
+                r"before treatment": "commodity revenue is before charges that revenue takes off, "
+                                     "so the share looks high",
+                r"leaves out price adjustments": "commodity revenue leaves out price adjustments that revenue includes",
+                r"includes by-products": "commodity revenue includes by-products sold with it",
+                r"excludes copper from the nickel mines": "commodity revenue leaves out copper from the nickel mines"
+                }.items():
+            if re.search(pattern, note["commodity_revenue"], re.I):
+                out.append(message)
     return out
 
 
@@ -307,7 +317,7 @@ def unit_warnings(price, cost):
 
 
 def formula_rows(rows, issues):
-    """One row per formula: every year for group money, and wherever a product has a price and a cost.
+    """One row per formula: every year for group money, and wherever a product has a price and a cost, or its sales.
 
     std_value is blank if an input is missing.
     """
@@ -316,11 +326,17 @@ def formula_rows(rows, issues):
         tables.setdefault((r["commodity"], r["asset"], r["fiscal_year"]), {})[r["metric"]] = r
     out = []
     for key, table in sorted(tables.items(), key=lambda t: (t[0][0] != "group", t[0])):
-        financial = key[0] == "group"
-        if not financial and not {"realised_price", "unit_cost"} <= table.keys():
-            continue
-        some, sources = next(iter(table.values())), {m: [m] for m in table}
-        for formula, unit in (FINANCIAL_FORMULAS if financial else UNIT_FORMULAS).items():
+        chosen = {}  # the formulas this table has the numbers for
+        if key[0] == "group":  # the whole company
+            chosen |= FINANCIAL_FORMULAS
+        if {"realised_price", "unit_cost"} <= table.keys():  # a product with a price and a cost
+            chosen |= UNIT_FORMULAS
+        some = next(iter(table.values()))
+        if "commodity_revenue" in table:  # a product with its sales, so borrow the company's revenue for the same year
+            chosen |= SHARE_FORMULAS
+            table |= {m: r for m, r in tables.get(("group", "group", key[2]), {}).items() if m == "revenue"}
+        sources = {m: [m] for m in table}
+        for formula, unit in chosen.items():
             name, needs = formula.__name__, list(signature(formula).parameters)
             inputs = [table.get(m) for m in needs]
             row = dict.fromkeys(COLUMNS + ADDED, "") | {
@@ -331,7 +347,7 @@ def formula_rows(rows, issues):
             table[name] = row
             if name == "net_debt_to_ebitda" and inputs[0]:
                 row["basis"] = inputs[0]["basis"]
-            if not financial:
+            if formula in UNIT_FORMULAS:
                 row["cost_basis"] = table["unit_cost"]["cost_basis"]
             missing = [LABEL[m] for m, r in zip(needs, inputs) if not r or not r["std_value"]]
             if missing:
@@ -352,12 +368,12 @@ def formula_rows(rows, issues):
             row["std_unit"] = unit or inputs[0]["std_unit"]
             parts = [f"{LABEL[m]} {text(n)}" for m, n in zip(needs, numbers)]
             row["notes"] = f"Calculated: {(' / ' if unit else ' - ').join(parts)}, {inputs[0]['std_unit']}."
-            if financial:
+            if formula in UNIT_FORMULAS:
+                row["ratio_warning"] = unit_warnings(table["realised_price"], table["unit_cost"])
+            else:
                 found = [w for a, b in combinations(sources[name], 2)
                          for w in warnings(name, table[a], table[b], issues)]
                 row["ratio_warning"] = "; ".join(dict.fromkeys(found))
-            else:
-                row["ratio_warning"] = unit_warnings(table["realised_price"], table["unit_cost"])
     return out
 
 
