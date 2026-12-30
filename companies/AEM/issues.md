@@ -8,3 +8,4 @@
 4. **Canadian Malartic grades for FY2021 and FY2022 are for the whole mine,** although the company owned half.
 5. **Revenue share is blank in every year.** No percentage is published for gold alone, only for gold and silver together (99.0% to 99.6%).
 6. **`partial_year` could not be shown on some FY2021 rows,** because `restated` takes priority. The notes explain both.
+7. **No revenue by customer location is published.** The geographic table (annual report 2025, p140) is by where the mines are. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.

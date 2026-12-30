@@ -1,0 +1,118 @@
+ticker,fiscal_year,location,value,unit,currency,source_url,page
+BHP,2026,China,34206,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,Japan,5810,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,India,3660,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,Rest of Asia,3632,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,South Korea,3218,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,Australia,2855,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,North America,2707,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,Europe,2183,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+BHP,2026,South America,489,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf,137
+NEM,2025,United Kingdom,13068,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,South Korea,3196,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,Japan,2002,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,China,1411,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,Australia,803,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,Mexico,639,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,Switzerland,89,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,Philippines,82,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,United States,0,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+NEM,2025,Other,1379,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,158
+RIO,2025,Greater China,33038,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,United States,9657,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,Europe (excluding UK),3364,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,Japan,3266,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,"Asia (excluding Greater China, Japan and South Korea)",2007,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,South Korea,1958,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,Canada,1722,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,Australia,909,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,United Kingdom,92,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+RIO,2025,Other countries,1625,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,182
+FMG,2026,China,15112,million,USD,https://content.fortescue.com/fortescue17114-fortescueeb60-productionbbdb-8be5/media/project/fortescueportal/shared/documents/regulatory/asx-announcements/fy26-annual-report_-app4e_updated.pdf,196
+FMG,2026,Other,1854,million,USD,https://content.fortescue.com/fortescue17114-fortescueeb60-productionbbdb-8be5/media/project/fortescueportal/shared/documents/regulatory/asx-announcements/fy26-annual-report_-app4e_updated.pdf,196
+S32,2026,Netherlands,812,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Rest of Europe,634,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Rest of Asia,561,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,South Africa,523,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Australia,479,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,China,459,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Japan,442,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,United States,421,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Brazil,335,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Italy,311,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Mozambique,270,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Rest of North America,241,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Bahrain,131,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Rest of Middle East,99,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Rest of Oceania,88,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Rest of Africa,10,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+S32,2026,Rest of South America,0,million,USD,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,195
+KIO,2025,China,39501,million,ZAR,https://www.angloamericankumba.com/~/media/Files/A/Anglo-American-Group-v9/Kumba/investors/annual-reporting/annual-financial-statements-2025.pdf,54
+KIO,2025,Rest of Asia,17011,million,ZAR,https://www.angloamericankumba.com/~/media/Files/A/Anglo-American-Group-v9/Kumba/investors/annual-reporting/annual-financial-statements-2025.pdf,54
+KIO,2025,Europe,13457,million,ZAR,https://www.angloamericankumba.com/~/media/Files/A/Anglo-American-Group-v9/Kumba/investors/annual-reporting/annual-financial-statements-2025.pdf,54
+KIO,2025,Rest of Africa and Americas,108,million,ZAR,https://www.angloamericankumba.com/~/media/Files/A/Anglo-American-Group-v9/Kumba/investors/annual-reporting/annual-financial-statements-2025.pdf,54
+KIO,2025,South Africa,0,million,ZAR,https://www.angloamericankumba.com/~/media/Files/A/Anglo-American-Group-v9/Kumba/investors/annual-reporting/annual-financial-statements-2025.pdf,54
+MIN,2026,China,4899,million,AUD,https://clients3.weblink.com.au/clients/mineralresources/v2/headline.aspx?headlineid=61340516,119
+MIN,2026,Australia,1264,million,AUD,https://clients3.weblink.com.au/clients/mineralresources/v2/headline.aspx?headlineid=61340516,119
+MIN,2026,Other,28,million,AUD,https://clients3.weblink.com.au/clients/mineralresources/v2/headline.aspx?headlineid=61340516,119
+LUN,2025,Japan,1222.0,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+LUN,2025,China,1143.4,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+LUN,2025,Spain,679.7,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+LUN,2025,United States,265.5,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+LUN,2025,Germany,184.7,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+LUN,2025,Finland,125.2,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+LUN,2025,Chile,0,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+LUN,2025,Other,120.9,million,USD,https://lundinmining.com/_resources/financials/2025-q4.pdf,109
+SCCO,2025,Mexico,3251.9,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,United States,1866.6,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Switzerland,1852.5,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,China,1276.9,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Japan,985.0,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Peru,864.3,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Other European countries,696.0,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Spain,665.5,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Brazil,558.1,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Chile,548.4,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Italy,394.8,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Singapore,271.5,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Other Asian countries,104.7,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+SCCO,2025,Other American countries,83.7,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,185
+FCX,2025,United States,9034,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Switzerland,5334,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Japan,2850,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Indonesia,2180,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Singapore,1246,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,United Kingdom,1136,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Spain,723,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,China,636,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Chile,471,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Germany,332,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,France,315,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Egypt,261,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,South Korea,193,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,India,163,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Philippines,3,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+FCX,2025,Other,1038,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,173
+VALE,2025,China,19405,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,"Asia, except Japan and China",3873,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,"Europe, except Germany",3871,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,Brazil,3135,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,Japan,2425,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,"Middle East, Africa, and Oceania",1970,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,Germany,1853,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,United States,1108,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+VALE,2025,"Americas, except United States and Brazil",763,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f256dafd-bd6d-783c-e0af-805cbeeb99fc?origin=2,12
+ANTO,2025,Japan,1765.8,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,China,1715.7,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Switzerland,979.3,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,United States,793.2,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Singapore,533.5,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Germany,498.3,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Rest of Asia,495.0,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,South Korea,467.8,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Rest of Latin America,444.6,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Chile,440.8,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Hong Kong,302.3,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Rest of Europe,113.9,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,United Kingdom,39.1,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198
+ANTO,2025,Spain,31.0,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198

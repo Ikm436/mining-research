@@ -15,3 +15,4 @@
    | FY2025 | 3,283,865 | 1,095,533 | AR2025 p73 |
 
    FY2026 is included because it stays under 100%, but its shares are slightly high for the same reason. FY2022 had no deductions.
+8. **No revenue by customer location is published.** Revenue is split by metal and by mine only. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.

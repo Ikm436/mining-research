@@ -3,7 +3,8 @@ import csv
 import tempfile
 from pathlib import Path
 
-from validate import COLUMNS, FINANCIAL, OPERATING, MONEY, validate
+from validate import (ABOUT_COLUMNS, COLUMNS, FIELDS, FINANCIAL, GAP, LOCATION_COLUMNS, MONEY, OPERATING, validate,
+                      validate_about)
 
 
 def good_rows():
@@ -113,4 +114,70 @@ check(lambda r: r.append(row("copper", "Mine A", 2026, "commodity_revenue")), "o
 for flag in ("stale", "partial_year", "restated"):
     check(lambda r: r[0].update(flag=flag), None)
 check(lambda r: r[0].update(flag="old"), "unknown flag")
+
+
+# company descriptions: company X has revenue of 100 million, and customers in 4 countries and a region
+def write(path, columns, rows):
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, columns)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def check_about(change, expected):
+    about = {f: dict(zip(ABOUT_COLUMNS, ["X", f, "Text", "stated", "2026-08-18", "https://e.com/a.pdf", "1", ""]))
+             for f in FIELDS}
+    about["markets"]["text"] = "China, Japan, India"
+    places = {name: dict(zip(LOCATION_COLUMNS, ["X", "2026", name, value, "million", "USD", "https://e.com/a.pdf", "1"]))
+              for name, value in (("Chile", "5"), ("India", "10"), ("Rest of Asia", "30"), ("Japan", "15"), ("China", "40"))}
+    change(about, places)
+    data = good_rows()
+    edit(data, "group", "revenue", value="100", unit="million")
+    with tempfile.TemporaryDirectory() as d:
+        folder = Path(d)
+        (folder / "companies" / "X").mkdir(parents=True)
+        write(folder / "companies" / "X" / "data.csv", COLUMNS, data)
+        write(folder / "about.csv", ABOUT_COLUMNS, about.values())
+        write(folder / "customer_locations.csv", LOCATION_COLUMNS, places.values())
+        errors = validate_about(folder, folder / "companies")
+    ok = any(expected in e for e in errors) if expected else not errors
+    assert ok, f"expected {expected!r}, got {errors}"
+
+
+check_about(lambda a, p: None, None)  # Rest of Asia is second biggest, but it's a region, so markets skips it
+check_about(lambda a, p: p.clear(), None)  # locations not published
+check_about(lambda a, p: (p["China"].update(value="55"), p["Japan"].update(value="0"),
+                          a["markets"].update(text="China, India, Chile")), None)  # no sales in Japan, so it isn't a market
+check_about(lambda a, p: (p.pop("Chile"), p.pop("India"), p["China"].update(value="70"), p["Japan"].update(value="0"),
+                          a["markets"].update(text="China, Japan")), "top three locations are 'China'")
+check_about(lambda a, p: a["customers"].update(ticker="Y"), "Y / customers: unknown ticker")
+check_about(lambda a, p: a.update(extra=a["customers"] | {"field": "ceo"}), "unknown field")
+check_about(lambda a, p: a.update(extra=a["customers"]), "X / customers: duplicate")
+check_about(lambda a, p: a.pop("customers"), "X: missing customers")
+check_about(lambda a, p: a.clear(), "missing customers")  # locations but no description
+check_about(lambda a, p: a["customers"].update(source_url=""), "no source_url or page")
+check_about(lambda a, p: a["customers"].update(page=""), "no source_url or page")
+check_about(lambda a, p: a["customers"].update(as_of="18 August 2026"), "is not YYYY-MM-DD")
+check_about(lambda a, p: a["customers"].update(basis="guess"), "basis must be")
+check_about(lambda a, p: a["customers"].update(basis="inferred"), "needs an explanation")
+check_about(lambda a, p: a["customers"].update(basis="inferred", notes="It sells concentrate."), None)
+check_about(lambda a, p: a["customers"].update(text="", basis="", page=""), "needs an explanation")
+check_about(lambda a, p: a["customers"].update(text="", basis="", page="", notes="Not published."), None)
+
+check_about(lambda a, p: p["China"].update(ticker="Y"), "Y / China: unknown ticker")
+check_about(lambda a, p: p["China"].update(page=""), "X / China: no source_url or page")
+check_about(lambda a, p: p["China"].update(value="4,0"), "needs a location, a plain number")
+check_about(lambda a, p: p["China"].update(unit="t"), "needs a location, a plain number")
+check_about(lambda a, p: p["Chile"].update(location="China"), "X / China: duplicate")
+check_about(lambda a, p: p["China"].update(currency="AUD"), "not in USD")
+check_about(lambda a, p: p["China"].update(fiscal_year="2025"), "newest year, 2026")
+check_about(lambda a, p: p["China"].update(value="50"), "+10.0 million from revenue")
+check_about(lambda a, p: p["China"].update(value="41"), None)  # 5 rounded numbers can be 2.5 out
+check_about(lambda a, p: (p["China"].update(value="50"), a["markets"].update(notes=GAP + " includes freight.")), None)
+check_about(lambda a, p: (p["China"].update(value="40000", unit="thousand")), None)  # units can differ
+check_about(lambda a, p: a["markets"].update(text="China, Rest of Asia, Japan"), "top three locations are 'China, Japan, India'")
+check_about(lambda a, p: (a["markets"].update(text="Asia, Europe"), p.clear(),
+                          p.update(a=dict(zip(LOCATION_COLUMNS, ["X", "2026", "Europe", "40", "million", "USD", "https://e.com", "1"])),
+                                   b=dict(zip(LOCATION_COLUMNS, ["X", "2026", "Asia", "60", "million", "USD", "https://e.com", "1"])))),
+            None)  # only regions published, so markets uses them
 print("all tests passed")

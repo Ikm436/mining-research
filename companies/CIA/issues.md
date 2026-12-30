@@ -6,3 +6,4 @@
 - **Revenue share is blank.** The company sells one product but doesn't publish a percentage.
 - **Capex leaves out advance payments** for rail and port capacity, which are a separate cash flow line. They are in `notes`.
 - **Rana Gruber is not included.** It was bought after the March 2026 year-end.
+- **No revenue by customer location is published.** The filings only list places it has delivered to, with no amounts or order. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.

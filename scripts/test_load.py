@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mining_data import formulas, get, load
+from mining_data import about, customer_locations, formulas, get, load
 
 rows = load()
 assert len({r["ticker"] for r in rows}) == 18
@@ -32,6 +32,20 @@ except ValueError:
     pass
 else:
     raise AssertionError("get() should refuse a combination that isn't there")
+
+assert about("BHP")["headquarters"] == "Melbourne, Australia"
+for ticker in {r["ticker"] for r in rows}:
+    assert set(about(ticker)) == {"customers", "revenue_model", "headquarters", "markets", "leadership"}, ticker
+assert about("CIA")["markets"] == "" and customer_locations("CIA") == []  # Champion doesn't publish where its customers are
+places = customer_locations("BHP")
+assert (places[0]["location"], places[0]["value"], places[0]["fiscal_year"]) == ("China", 34206.0, 2026)
+assert sum(p["value"] for p in places) == get("BHP", "revenue", 2026)
+for function in (about, customer_locations):
+    try:
+        function("BPH")
+    except ValueError:
+        continue
+    raise AssertionError(f"{function.__name__} should refuse a ticker that isn't there")
 
 for typo in ({"ticker": "BPH"}, {"tickers": "BHP"}, {"fiscal_year": "2026"}):
     try:

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Check companies/<ticker>/data.csv against SCHEMA.md.
+"""Check companies/<ticker>/data.csv against SCHEMA.md, and the company descriptions in mining_data/.
 
 Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 """
 # These tools all come with Python, so there is nothing to install.
-import csv  # reads data.csv and turns each line into a dictionary. Used on line 46
+import csv  # reads data.csv and turns each line into a dictionary. Used on lines 46 and 252
 import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 36
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 250
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 377
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 54
-from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on line 84
+from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 84 and 286
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 233, 238 and 240
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 355, 360, 362 and 368
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 47
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
@@ -25,7 +25,7 @@ OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
 OPTIONAL = {"commodity_revenue"}
 # Metrics that must have a currency: all of FINANCIAL and OPTIONAL, plus these two. The rest are tonnes, ounces or %. Checked on line 96
 MONEY = FINANCIAL | OPTIONAL | {"unit_cost", "realised_price"}
-SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 220, 225 and 226, and in compare.py
+SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 220, 225, 226, 302, 334 to 336 and 347, and in compare.py
 # Warning labels for the flag column. It must be one of these 4. They don't change the number. Checked on line 77
 FLAGS = {
     "",              # nothing special
@@ -33,7 +33,7 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 90, 181, 215 and 218
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 90, 181, 215, 218 and 302
 YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 122, 131, 203 and 204
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 203 and 204
 KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 205
@@ -229,6 +229,128 @@ def shares_over_100(group, years):  # catches a wrong commodity_revenue: one par
     return errors  # goes back to line 135
 
 
+# ---------- company descriptions: about.csv and customer_locations.csv ----------
+
+ABOUT_COLUMNS = ["ticker", "field", "text", "basis", "as_of", "source_url", "page", "notes"]
+LOCATION_COLUMNS = ["ticker", "fiscal_year", "location", "value", "unit", "currency", "source_url", "page"]
+FIELDS = {"customers", "revenue_model", "headquarters", "markets", "leadership"}  # every company in about.csv needs all 5
+# Groups of countries, so markets skips them. Add a new one here when a filing uses it
+REGIONS = {"Africa", "Asia", "Europe", "Middle East", "North America", "South America", "Other", "Other countries",
+           "Rest of Africa", "Rest of Asia", "Rest of Europe", "Rest of Latin America", "Rest of Middle East",
+           "Rest of North America", "Rest of Oceania", "Rest of South America", "Rest of Africa and Americas",
+           "Other American countries", "Other Asian countries", "Other European countries", "Europe (excluding UK)",
+           "Asia (excluding Greater China, Japan and South Korea)", "Asia, except Japan and China",
+           "Europe, except Germany", "Americas, except United States and Brazil", "Middle East, Africa, and Oceania"}
+GAP = "GAP TO REVENUE:"  # typed by hand in the notes of the markets row, to explain locations that don't add up to revenue
+
+
+def read(path, columns):
+    """Return a file's rows and any error that stops them being checked."""
+    if not path.is_file():
+        return [], [f"{path.name} not found"]
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != columns:
+            return [], [f"{path.name}: columns are {reader.fieldnames}, expected {columns}"]
+        rows = list(reader)
+    for n, row in enumerate(rows, 2):
+        if None in row or None in row.values():  # a comma that isn't in quotes splits a cell in two
+            return [], [f"{path.name}: row {n}: wrong number of columns"]
+    return rows, []
+
+
+def validate_about(folder, companies):
+    """Return the mistakes in the two description files in folder. companies is where the data.csv files are."""
+    about, errors = read(folder / "about.csv", ABOUT_COLUMNS)
+    locations, more = read(folder / "customer_locations.csv", LOCATION_COLUMNS)
+    errors += more
+    if errors:
+        return errors
+
+    tickers = {p.name for p in companies.glob("*") if p.is_dir()}  # the real ones: the folder names
+    fields = {}  # each about.csv row by company and field, like BHP, markets
+    for row in about:
+        name = f"{row['ticker']} / {row['field']}"
+        if row["ticker"] not in tickers:
+            errors.append(f"{name}: unknown ticker")
+        if row["field"] not in FIELDS:
+            errors.append(f"{name}: unknown field")
+        if (row["ticker"], row["field"]) in fields:
+            errors.append(f"{name}: duplicate")
+        fields[row["ticker"], row["field"]] = row
+        if row["text"]:
+            errors += source_errors(name, row)
+            if row["basis"] not in ("stated", "inferred"):
+                errors.append(f"{name}: basis must be stated or inferred")
+            try:
+                date.fromisoformat(row["as_of"])
+            except ValueError:
+                errors.append(f"{name}: as_of {row['as_of']!r} is not YYYY-MM-DD")
+        if (not row["text"] or row["basis"] == "inferred") and not row["notes"]:  # why is it blank, or how was it worked out?
+            errors.append(f"{name}: blank or inferred text needs an explanation in notes")
+    for ticker in sorted({r["ticker"] for r in about + locations}):  # each company in either file
+        missing = sorted(f for f in FIELDS if (ticker, f) not in fields)
+        if missing:
+            errors.append(f"{ticker}: missing {', '.join(missing)} in about.csv")
+
+    by_company = {}  # each company's locations, like BHP: China, Japan...
+    for row in locations:
+        name = f"{row['ticker']} / {row['location']}"
+        errors += source_errors(name, row)
+        if row["ticker"] not in tickers:
+            errors.append(f"{name}: unknown ticker")
+        elif not row["location"] or not NUMBER.fullmatch(row["value"]) or row["unit"] not in SCALE or not row["unit"]:
+            errors.append(f"{name}: needs a location, a plain number, and a unit of thousand, million or billion")
+        else:
+            by_company.setdefault(row["ticker"], []).append(row)
+    for ticker, rows in sorted(by_company.items()):
+        errors += location_errors(ticker, rows, fields.get((ticker, "markets")), companies / ticker / "data.csv")
+    return errors
+
+
+def source_errors(name, row):
+    """A link and a page, like the numbers in data.csv."""
+    if row["source_url"].startswith(("https://", "http://")) and row["page"]:
+        return []
+    return [f"{name}: no source_url or page"]
+
+
+def location_errors(ticker, rows, markets, path):
+    """Check one company's locations: no repeats, they add up to its newest revenue, and markets is the top three."""
+    errors = []
+    names = [r["location"] for r in rows]
+    for name in sorted({n for n in names if names.count(n) > 1}):
+        errors.append(f"{ticker} / {name}: duplicate")
+
+    # Do they add up to the company's revenue?
+    data, problems = read(path, COLUMNS)
+    if problems:
+        return errors + [f"{ticker}: {p}" for p in problems]
+    newest = max((r["fiscal_year"] for r in data), default="")
+    revenue = next((r for r in data if r["metric"] == "revenue" and r["fiscal_year"] == newest and r["value"]), None)
+    if {r["fiscal_year"] for r in rows} != {newest}:
+        errors.append(f"{ticker}: customer locations must all be for the newest year, {newest}")
+    elif revenue:
+        total = sum(float(r["value"]) * SCALE[r["unit"]] for r in rows)  # BHP: 58760 million
+        gap = total - float(revenue["value"]) * SCALE[revenue["unit"]]
+        rounding = sum(SCALE[r["unit"]] for r in rows) / 2  # each published number can be half a unit out
+        explained = markets and GAP in markets["notes"]
+        if {r["currency"] for r in rows} != {revenue["currency"]}:
+            errors.append(f"{ticker}: customer locations are not in {revenue['currency']}, like revenue")
+        elif abs(gap) > rounding and not explained:
+            errors.append(f"{ticker}: customer locations are {gap / 1e6:+.1f} million from revenue, "
+                          f"so explain it in the markets notes after '{GAP}'")
+
+    # Is markets the top three countries? If only regions are given, the top three regions
+    # A country with no sales can't be a market: Kumba lists South Africa, but sold nothing there in 2025
+    countries = [r for r in rows if r["location"] not in REGIONS and float(r["value"]) > 0]
+    biggest = sorted(countries or rows, key=lambda r: float(r["value"]) * SCALE[r["unit"]], reverse=True)
+    top = ", ".join(r["location"] for r in biggest[:3])  # BHP: China, Japan, India
+    if markets and markets["text"] != top:
+        errors.append(f"{ticker}: markets is {markets['text']!r}, but the top three locations are {top!r}")
+    return errors
+
+
 def main(tickers):  # starts the script. Nothing to do with the main commodities above, it is just the usual name
     tickers = tickers or sorted(p.name for p in COMPANIES.glob("*") if p.is_dir())  # the ones you typed, like BHP. If you typed none, every folder in companies
     failed = not tickers  # True if there are no companies at all
@@ -243,6 +365,11 @@ def main(tickers):  # starts the script. Nothing to do with the main commodities
             print(f"{ticker}: {e}")
         print(f"{ticker}: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")  # like: BHP: OK, or BHP: FAIL, 2 problem(s)
         failed = failed or bool(errors)  # once one company fails, this stays True
+    errors = validate_about(COMPANIES.parent / "mining_data", COMPANIES)  # the two description files, for every company in them
+    for e in errors:
+        print(f"descriptions: {e}")
+    print(f"descriptions: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
+    failed = failed or bool(errors)
     return 1 if failed else 0  # 0 tells the terminal it all passed, 1 means something failed
 
 

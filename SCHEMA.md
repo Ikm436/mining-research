@@ -68,3 +68,40 @@ A row takes one flag. If two apply, use the first in this list and explain the o
 | reserves | Metal contained in total Ore Reserves (proved + probable) in that year's annual statement, as stated: no roll-forward to year-end. Give the statement dates and ownership basis (100% or attributable) in `notes` |
 | revenue_share | The commodity's share of revenue, in %, as published. State the basis in `notes`. Leave it blank if no % is published, even if `commodity_revenue` is filled in |
 | commodity_revenue | Optional. Sales of the commodity in money, as published, for asset `group` only. Sales to outside customers, on the same basis as `revenue`. Say in `notes` if charges, by-products or price adjustments are treated differently |
+
+# Company descriptions
+
+Two files in `mining_data/`, one for all companies. They come from company filings only, like `data.csv`.
+
+## about.csv: one row per company per field
+
+| Column | Meaning |
+|---|---|
+| ticker | Same as the folder name |
+| field | One of the fields below. A company needs all 5 |
+| text | A short phrase: no full stop, under 60 characters where possible, capitals on the first word and names only. Blank if the filing doesn't say |
+| basis | `stated` if the filing says it, `inferred` if it only follows from what the filing says. Blank if `text` is blank |
+| as_of | Date of the filing, `YYYY-MM-DD` |
+| source_url | Direct link to the filing |
+| page | PDF page. Separate several with a semicolon: `4; 12` |
+| notes | Needed if the text is inferred or blank |
+
+| Field | What it holds |
+|---|---|
+| customers | Types of buyer, not company names, biggest first |
+| revenue_model | What is sold, then how it is priced |
+| headquarters | City, country |
+| markets | The top three named countries by revenue, biggest first. Groups such as "Rest of Asia" are skipped. If only regions are published, the top three regions |
+| leadership | "Name, CEO; Name, Chair", with the real title if it differs. Check for a later announcement |
+
+## customer_locations.csv: one row per location
+
+Revenue by location of customer, for the newest year only, with every location the filing lists. Columns: ticker, fiscal_year, location, value, unit, currency, source_url, page.
+
+- The locations must add up to the company's `revenue` for that year. If they don't, explain why in the notes of its `markets` row, after "GAP TO REVENUE:".
+- If a filing doesn't publish this, add no rows and say so in the company's `issues.md`.
+- `location` is worded as in the filing, except that the US and UK are always "United States" and "United Kingdom". "Greater China" stays as filed.
+- A location the filing lists with no sales is kept as 0. `markets` skips it.
+- Some companies go by where the customer is, others by where the product is sent. The notes of the `markets` row say which.
+- A new group of countries, such as "Rest of Europe", must be added to `REGIONS` in `validate.py`, so that `markets` skips it.
+- If only tonnes or percentages are published, don't turn them into money. Add no rows, but use them for `markets` and say so in its notes.

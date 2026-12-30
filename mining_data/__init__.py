@@ -6,6 +6,12 @@ from pathlib import Path
 NUMBERS = {"fiscal_year": int, "value": float, "std_value": float}
 
 
+def _read(name):  # opens one of the data files, like about.csv. Used by load, about and customer_locations. The _ means it's only for this file
+    # Open the data file that sits next to this one
+    with open(Path(__file__).with_name(name), newline="", encoding="utf-8") as f:  # f is the open file
+        return list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
+
+
 def load(**filters):  # ** collects what you type into a dictionary, e.g. {"ticker": "BHP", "fiscal_year": 2025}
     """Rows of comparable.csv as dicts. Unpublished numbers are None, other blanks are "".
 
@@ -13,9 +19,7 @@ def load(**filters):  # ** collects what you type into a dictionary, e.g. {"tick
         load(ticker=["BHP", "RIO"], metric="revenue", fiscal_year=2025)
     A column or value that isn't in the data raises ValueError, so a typo can't look like missing data.
     """
-    # Open the data file that sits next to this one
-    with open(Path(__file__).with_name("comparable.csv"), newline="", encoding="utf-8") as f:  # f is the open file
-        rows = list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
+    rows = _read("comparable.csv")  # every line of the data file, each as a dictionary
     # Turn number columns into real numbers; empty cells become None
     for row in rows:  # row is one whole dictionary (one CSV line)
         for column, convert in NUMBERS.items():  # column = "fiscal_year", convert = int, then the next pair
@@ -60,3 +64,29 @@ def get(ticker, metric, fiscal_year, commodity="group", asset="group"):  # "grou
         raise ValueError(f"no {metric} for {ticker} in {fiscal_year} (commodity {commodity!r}, asset {asset!r})")  # just the error message: stop and say what wasn't found
     row = rows[0]  # load() always gives a list, even for one match, so [0] picks the dictionary out of it
     return row["std_value"]  # just its number, on common units (compare.py already worked it out)
+
+
+def about(ticker):
+    """A company's short description, e.g. about("BHP")["headquarters"]. "" if the filing doesn't say.
+
+    You only get the text. Whether it is stated or inferred, and its source, are in about.csv.
+    """
+    found = {}  # an empty box for this company's fields
+    for row in _read("about.csv"):  # one line per company per field
+        if row["ticker"] == ticker:
+            found[row["field"]] = row["text"]  # like found["headquarters"] = "Melbourne, Australia"
+    if not found:  # a typo like "BPH", or a company that hasn't been written up yet
+        raise ValueError(f"no description for {ticker!r}")
+    return found
+
+
+def customer_locations(ticker):
+    """Revenue by customer location for the newest year, one dict per location. [] if it isn't published."""
+    about(ticker)  # stops here with an error if the ticker is wrong, so a typo can't look like "not published"
+    found = []
+    for row in _read("customer_locations.csv"):
+        if row["ticker"] == ticker:
+            row["fiscal_year"] = int(row["fiscal_year"])  # text to numbers, like "34206" to 34206.0
+            row["value"] = float(row["value"])
+            found.append(row)
+    return found
