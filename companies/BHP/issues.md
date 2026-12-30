@@ -33,3 +33,19 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 - Uranium grade FY2023: 0.58 kg/t first, now 0.57.
 - Copper South Australia production is lower in the annual reports (322.0 kt FY2024, 315.9 kt FY2025, 320.7 kt FY2026) than its total in the operational reviews (334.6, 327.9 and 330.6). The annual report figure adds up to the group total and is used here. The filings read did not explain the gap.
 - Copper revenue was reclassified in AR2025: FY2023 from 14,902 to 14,226 million and FY2024 from 17,229 to 16,107 million, with more shown as by-products.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (AR2026 p214, and p9 of the FY2026 operational review):
+
+| Mine | Share | FY2026 production, BHP share |
+|---|---|---|
+| Carrapateena, South Australia | 100% | 64.8 kt of copper |
+| Peak Downs, Queensland | 50% | 4.8 Mt of coal |
+| Saraji, Queensland | 50% | 4.0 Mt of coal |
+| Caval Ridge, Queensland | 50% | 3.6 Mt of coal |
+| Prominent Hill, South Australia | 100% | 44.5 kt of copper |
+
+- **The last place was a close call.** Carrapateena's output was worth roughly US$1,100 million, Samarco's 1,050 and Peak Downs' 1,000. They are within about 10% of each other, so Samarco was chosen because Brazil wasn't on the list. These are rough figures used only to choose the mines. Samarco's uses Vale's pellet price, because BHP doesn't publish one.
+- **Broadmeadow, Queensland**, has no row because BHP counts its coal under Goonyella Riverside.
+- **Not producing, so not counted:** Cerro Colorado, Saraji South and the Western Australia Nickel mines are suspended, and Jansen is still being built.

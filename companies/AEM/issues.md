@@ -9,3 +9,14 @@
 5. **Revenue share is blank in every year.** No percentage is published for gold alone, only for gold and silver together (99.0% to 99.6%).
 6. **`partial_year` could not be shown on some FY2021 rows,** because `restated` takes priority. The notes explain both.
 7. **No revenue by customer location is published.** The geographic table (annual report 2025, p140) is by where the mines are. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has up to 8 mines per company, the biggest by production. These also produce, but are smaller (AR2025 p84-88):
+
+| Mine | Share | 2025 production |
+|---|---|---|
+| Goldex, Quebec | 100% | 125,501 oz of gold |
+| Pinos Altos, Mexico | 100% | 81,734 oz of gold |
+
+- **The last place wasn't close.** Fosterville made 160,522 oz, 28% more than Goldex. So Mexico isn't on the map.

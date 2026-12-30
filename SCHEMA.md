@@ -69,9 +69,9 @@ A row takes one flag. If two apply, use the first in this list and explain the o
 | revenue_share | The commodity's share of revenue, in %, as published. State the basis in `notes`. Leave it blank if no % is published, even if `commodity_revenue` is filled in |
 | commodity_revenue | Optional. Sales of the commodity in money, as published, for asset `group` only. Sales to outside customers, on the same basis as `revenue`. Say in `notes` if charges, by-products or price adjustments are treated differently |
 
-# Company descriptions
+# Company descriptions and mines
 
-Two files in `mining_data/`, one for all companies. They come from company filings only, like `data.csv`.
+Three files in `mining_data/`, one for all companies. They come from company filings only, like `data.csv`, except for the coordinates in `mines.csv`.
 
 ## about.csv: one row per company per field
 
@@ -105,3 +105,35 @@ Revenue by location of customer, for the newest year only, with every location t
 - Some companies go by where the customer is, others by where the product is sent. The notes of the `markets` row say which.
 - A new group of countries, such as "Rest of Europe", must be added to `REGIONS` in `validate.py`, so that `markets` skips it.
 - If only tonnes or percentages are published, don't turn them into money. Add no rows, but use them for `markets` and say so in its notes.
+
+## mines.csv: one row per mine
+
+The main mines each company owns, for a map. Every company needs 1 to 8.
+
+| Column | Meaning |
+|---|---|
+| ticker | Same as the folder name |
+| mine | A short name people would recognise, under 30 characters |
+| region | State or area, such as `Pilbara`. Blank if there isn't a useful one |
+| country | Full name, with "United States" and "United Kingdom" |
+| commodity | The main one it digs up, named as in `data.csv`. If it digs up several, the one worth the most |
+| share | The company's ownership, in %, as a plain number such as `57.5` |
+| latitude, longitude | Decimal degrees, 2 decimal places. South and west are negative. Both blank if not found |
+| coordinate_source | Link to where the coordinates come from |
+| source_url | The filing that gives the ownership and status |
+| page | PDF page. Separate several with a semicolon |
+| notes | Anything unusual, the name to look up in the coordinate source, and why coordinates are blank |
+
+**Which mines**
+
+- Only mines the company still owns that are producing. Leave out projects, and anything sold, closed or suspended. Smelters, refineries and ports aren't mines.
+- Rank them by the rough value of the company's share of their output, because tonnes of different metals can't be compared. If mines are within about 10% of each other for the last place, choose the one in a country not already on the list. Explain it in `issues.md`.
+- List any producing mines left out in the company's `issues.md`.
+- If a filing groups mines, such as "U.S. copper mines", list the biggest ones separately. If it reports only the group, use one row, placed at its largest mine, and say so in `notes`.
+- Order: the company's biggest commodity first, then the biggest mine first.
+
+**Coordinates**
+
+- Use a company filing or technical report if it gives them, then a government source, then another public source such as OpenStreetMap. Never estimate them or fill them in from memory.
+- Some links open only a dataset's main page, such as those of the US Geological Survey (USGS) and the US mine register (MSHA). Put the record name in `notes`, so someone can find it.
+- `validate.py` can't tell whether a point is in the right country. Check new ones on a map: a missing minus sign puts a mine on the wrong side of the world.

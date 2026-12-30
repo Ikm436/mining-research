@@ -11,3 +11,9 @@
 - **2021 copper, 2021 gold and 2022 gold reserves are sums** of the mine lines. The company published only its attributable totals for those.
 - **Units change.** Gold production is in thousand ounces to 2023 and in ounces from 2024. Interest paid is in thousands to 2023 and in millions from 2024.
 - **Unit cost is per pound sold**, not produced.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has every mine the company still owns that is producing.
+
+- **Sold, so left out:** Eagle (United States, sold in January 2026), Neves-Corvo (Portugal) and Zinkgruvan (Sweden).

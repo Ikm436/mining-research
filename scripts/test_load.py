@@ -3,7 +3,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mining_data import about, customer_locations, formulas, get, load
+import mining_data
+from mining_data import about, customer_locations, formulas, get, load, mines
 
 rows = load()
 assert len({r["ticker"] for r in rows}) == 18
@@ -40,7 +41,14 @@ assert about("CIA")["markets"] == "" and customer_locations("CIA") == []  # Cham
 places = customer_locations("BHP")
 assert (places[0]["location"], places[0]["value"], places[0]["fiscal_year"]) == ("China", 34206.0, 2026)
 assert sum(p["value"] for p in places) == get("BHP", "revenue", 2026)
-for function in (about, customer_locations):
+[escondida] = [m for m in mines("BHP") if m["mine"] == "Escondida"]
+assert (escondida["share"], escondida["latitude"], escondida["longitude"]) == (57.5, -24.27, -69.07)  # numbers, not text
+assert all(1 <= len(mines(ticker)) <= 8 for ticker in {r["ticker"] for r in rows})
+real_read = mining_data._read
+mining_data._read = lambda name: [row | {"latitude": "", "longitude": ""} for row in real_read(name)]
+assert mines("BHP")[0]["latitude"] is None and mines("BHP")[0]["longitude"] is None  # blank is None, never 0
+mining_data._read = real_read
+for function in (about, customer_locations, mines):
     try:
         function("BPH")
     except ValueError:

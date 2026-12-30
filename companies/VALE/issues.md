@@ -11,3 +11,22 @@
 - **EBITDA for 2021 is on an older definition.** No restated figure was found.
 - **Production in 2024 and 2025 still counts nickel from PTVI ore at 100%**, although Vale holds only a minority stake.
 - **EBIT is slightly overstated from 2022.** EBITDA includes associates and joint ventures, but the depreciation published leaves them out.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (2025 20-F p40, p63, p74, p85):
+
+| Mine | Share | 2025 production, at 100% |
+|---|---|---|
+| Paraopeba, Minas Gerais | 100% | 15.0 Mt of iron ore |
+| Serra Leste, Pará | 100% | 6.0 Mt of iron ore |
+| Samarco, Minas Gerais | 50% | 15.1 Mt of iron ore pellets |
+| Sossego, Pará | 90% | 74.4 kt of copper |
+| Voisey's Bay, Canada | 90% | 33.1 kt of nickel and 18.6 kt of copper |
+| Onça Puma, Pará | 90% | 26.1 kt of nickel |
+| Thompson, Canada | 90% | 12.0 kt of nickel |
+| Sorowako, Indonesia | 30.5% | 54.7 kt of nickel |
+
+- **The last place was a close call.** Vale's share of Sudbury's output was worth roughly US$1,370 million, and Paraopeba's 1,380. They are within about 10%, so Sudbury was chosen because Canada wasn't on the list. These are rough figures used only to choose the mines, at prices from the 20-F (p67, p117).
+- **Sudbury is one row for six mines.** Vale publishes ore and grades for each, but finished metal only for Sudbury as a whole. Paraopeba is also a group, of five mines, so the two were compared as groups.
+- **The USGS dataset has a record called "Serra Norte Mine" that sits at Serra Sul.** It isn't used. Serra Norte uses the "Carajas Mine" record instead.

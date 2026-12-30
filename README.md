@@ -42,7 +42,7 @@ No script reads the PDFs. Each number is found in a filing and entered in `data.
 6. **Check it.** `validate.py` looks for missing years, missing sources, duplicates, badly formatted values and commodity sales that add up to more than total revenue. It can't tell whether a number matches the filing, so check that against the cited page.
 7. **Build the finished file.** `compare.py` puts every company on common units, runs the formulas and saves `mining_data/comparable.csv`.
 
-Company descriptions are entered by hand in `mining_data/about.csv` and `mining_data/customer_locations.csv`. `validate.py` checks them every time it runs.
+Company descriptions and mines are entered by hand in `mining_data/about.csv`, `mining_data/customer_locations.csv` and `mining_data/mines.csv`. `validate.py` checks them every time it runs.
 
 To correct a number, change it in the company's `data.csv` and repeat steps 6 and 7. Never edit `comparable.csv`, because `compare.py` overwrites it.
 
@@ -55,7 +55,7 @@ python3 -m pip install git+https://github.com/Ikm436/mining-research.git
 ```
 
 ```python
-from mining_data import about, customer_locations, formulas, get, load
+from mining_data import about, customer_locations, formulas, get, load, mines
 
 get("BHP", "ebit", 2025)  # one number for one company
 
@@ -66,6 +66,7 @@ formulas.ebit(ebitda=1000, depreciation=400)  # the same formula on your own num
 
 about("BHP")["headquarters"]  # "Melbourne, Australia"
 customer_locations("BHP")  # revenue by customer country, one dict per location
+mines("BHP")[0]["latitude"]  # -24.27, one dict per mine
 ```
 
 - `get()` returns only the number (`std_value`). Use `load()` when you also need its currency, notes or warning, or many figures at once: each call reads the whole file.
@@ -74,6 +75,7 @@ customer_locations("BHP")  # revenue by customer country, one dict per location
 - A number that isn't published is `None`, not 0. If `value` is there but `std_value` is `None`, `std_note` says why.
 - `about()` gives a short text for each of `customers`, `revenue_model`, `headquarters`, `markets` and `leadership`. Whether each is stated or inferred, and its page, are in `mining_data/about.csv`. A text is `""` if the filing doesn't say. Leaders are as of the filing date in `as_of`, so check older ones.
 - `customer_locations()` covers the newest year only. It returns an empty list if the company doesn't publish it: Agnico, Barrick, Champion, Evolution, Northern Star and Sandfire.
+- `mines()` gives each company's main mines, up to 8, with `share`, `latitude` and `longitude` as numbers. They are for a map, not a full list: mines left out are in each company's `issues.md`. Ownership and status are as of the filing in `source_url`.
 - For pandas: `pd.DataFrame(load())`.
 - Read [Before you compare companies](#before-you-compare-companies) first.
 

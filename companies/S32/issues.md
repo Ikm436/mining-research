@@ -35,3 +35,9 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 - **Revenue FY2024:** 5,479 first, now 4,923, to exclude Cerro Matoso.
 - **Revenue FY2022 was never restated**, so it still includes both.
 - **Sierra Gorda reserves at 30 June 2026** (627 Mt plus stockpile) were replaced on 25 August 2026 by an estimate about 61% higher, roughly 1,100 Mt (AR2026 p25, p243).
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has every mine that is producing. None were left out.
+
+- **The order is partly a judgement.** South32 doesn't publish output for Mamatwan and Wessels separately, and doesn't sell its bauxite, so bauxite has no published value and comes last.

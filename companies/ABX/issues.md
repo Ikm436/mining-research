@@ -7,3 +7,20 @@
 5. **Capex includes capitalised interest** (15 to 55 million a year). It is inside the published cash flow line, so it is not taken out.
 6. **EBIT is understated.** Depreciation is published only at 100% of the mines, while the headline EBITDA leaves out partners' share. For a matching pair, use the adjusted EBITDA including partners in the `ebitda` notes.
 7. **No revenue by customer location is published.** The geographic table (annual report 2025, p103) is by where the mines are. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (2025 Annual Information Form p23, p24):
+
+| Mine | Share | 2025 production, Barrick share |
+|---|---|---|
+| Bulyanhulu, Tanzania | 84% | 153 koz of gold |
+| Phoenix, Nevada | 61.5% | 109 koz of gold |
+| Porgera, Papua New Guinea | 24.5% | 92 koz of gold |
+| Zaldívar, Chile | 50% | 37 kt of copper |
+| Jabal Sayid, Saudi Arabia | 50% | 32 kt of copper |
+| Loulo-Gounkoto, Mali | 80% | 29 koz of gold |
+
+- **Loulo-Gounkoto would normally be on the list.** It was suspended for most of 2025. Barrick expects 260 to 290 koz in 2026, which would put it ahead of Veladero.
+- **The last place wasn't close.** Veladero made 230 koz and the next gold mine 153 koz.
+- **Barrick's record for Goldstrike in the US mine register is in the wrong place,** at Carlin town. The point for Carlin uses El Nino, an underground mine that is part of Goldstrike.

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Check companies/<ticker>/data.csv against SCHEMA.md, and the company descriptions in mining_data/.
+"""Check companies/<ticker>/data.csv against SCHEMA.md, and the company descriptions and mines in mining_data/.
 
 Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 """
 # These tools all come with Python, so there is nothing to install.
 import csv  # reads data.csv and turns each line into a dictionary. Used on lines 46 and 252
 import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 36
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 377
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 431
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 54
 from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 84 and 286
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 355, 360, 362 and 368
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 408, 413, 415 and 421
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 47
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
@@ -33,7 +33,7 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 90, 181, 215, 218 and 302
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 90, 181, 215, 218, 302, 387 and 395
 YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 122, 131, 203 and 204
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 203 and 204
 KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 205
@@ -351,6 +351,59 @@ def location_errors(ticker, rows, markets, path):
     return errors
 
 
+# ---------- the map: mines.csv ----------
+
+MINE_COLUMNS = ["ticker", "mine", "region", "country", "commodity", "share", "latitude", "longitude",
+                "coordinate_source", "source_url", "page", "notes"]
+MAX_MINES = 8  # per company
+
+
+def validate_mines(folder, companies):
+    """Return the mistakes in mines.csv in folder. companies is where the data.csv files are."""
+    rows, errors = read(folder / "mines.csv", MINE_COLUMNS)
+    if errors:
+        return errors
+
+    commodities = set()  # every commodity in use, like copper or iron ore
+    for path in companies.glob("*/data.csv"):
+        data, problems = read(path, COLUMNS)  # its problems are already reported by validate()
+        for row in data:
+            commodities.add(row["commodity"])
+    commodities.discard("group")  # the whole company, not a commodity
+
+    mines = {p.name: [] for p in companies.glob("*") if p.is_dir()}  # each company's mines, like BHP: Escondida, Olympic Dam...
+    for row in rows:
+        name = f"{row['ticker']} / {row['mine']}"
+        if row["ticker"] not in mines:
+            errors.append(f"{name}: unknown ticker")
+        else:
+            if row["mine"] in mines[row["ticker"]]:
+                errors.append(f"{name}: duplicate")
+            mines[row["ticker"]].append(row["mine"])
+        if not row["mine"] or not row["country"]:
+            errors.append(f"{name}: needs a mine and a country")
+        if row["commodity"] not in commodities:
+            errors.append(f"{name}: commodity {row['commodity']!r} isn't in any data.csv")
+        if not NUMBER.fullmatch(row["share"]) or not 0 < float(row["share"]) <= 100:
+            errors.append(f"{name}: share {row['share']!r} must be above 0 and up to 100")
+        errors += source_errors(name, row)
+        if not row["latitude"] and not row["longitude"]:  # not found: say why
+            if not row["notes"]:
+                errors.append(f"{name}: blank coordinates need an explanation in notes")
+            continue
+        for column, limit in (("latitude", 90), ("longitude", 180)):
+            if not NUMBER.fullmatch(row[column]) or abs(float(row[column])) > limit:
+                errors.append(f"{name}: {column} {row[column]!r} must be between -{limit} and {limit}")
+        if not row["coordinate_source"].startswith(("https://", "http://")):
+            errors.append(f"{name}: no coordinate_source")
+    for ticker, names in sorted(mines.items()):
+        if not names:
+            errors.append(f"{ticker}: no mines in mines.csv")
+        elif len(names) > MAX_MINES:
+            errors.append(f"{ticker}: {len(names)} mines, more than {MAX_MINES}")
+    return errors
+
+
 def main(tickers):  # starts the script. Nothing to do with the main commodities above, it is just the usual name
     tickers = tickers or sorted(p.name for p in COMPANIES.glob("*") if p.is_dir())  # the ones you typed, like BHP. If you typed none, every folder in companies
     failed = not tickers  # True if there are no companies at all
@@ -365,10 +418,11 @@ def main(tickers):  # starts the script. Nothing to do with the main commodities
             print(f"{ticker}: {e}")
         print(f"{ticker}: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")  # like: BHP: OK, or BHP: FAIL, 2 problem(s)
         failed = failed or bool(errors)  # once one company fails, this stays True
-    errors = validate_about(COMPANIES.parent / "mining_data", COMPANIES)  # the two description files, for every company in them
+    folder = COMPANIES.parent / "mining_data"
+    errors = validate_about(folder, COMPANIES) + validate_mines(folder, COMPANIES)  # the descriptions and the mines, for every company
     for e in errors:
-        print(f"descriptions: {e}")
-    print(f"descriptions: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
+        print(f"descriptions and mines: {e}")
+    print(f"descriptions and mines: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
     failed = failed or bool(errors)
     return 1 if failed else 0  # 0 tells the terminal it all passed, 1 means something failed
 

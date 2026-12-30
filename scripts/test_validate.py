@@ -3,8 +3,8 @@ import csv
 import tempfile
 from pathlib import Path
 
-from validate import (ABOUT_COLUMNS, COLUMNS, FIELDS, FINANCIAL, GAP, LOCATION_COLUMNS, MONEY, OPERATING, validate,
-                      validate_about)
+from validate import (ABOUT_COLUMNS, COLUMNS, FIELDS, FINANCIAL, GAP, LOCATION_COLUMNS, MINE_COLUMNS, MONEY, OPERATING,
+                      validate, validate_about, validate_mines)
 
 
 def good_rows():
@@ -180,4 +180,50 @@ check_about(lambda a, p: (a["markets"].update(text="Asia, Europe"), p.clear(),
                           p.update(a=dict(zip(LOCATION_COLUMNS, ["X", "2026", "Europe", "40", "million", "USD", "https://e.com", "1"])),
                                    b=dict(zip(LOCATION_COLUMNS, ["X", "2026", "Asia", "60", "million", "USD", "https://e.com", "1"])))),
             None)  # only regions published, so markets uses them
+
+
+# mines: company X has 2 mines
+def check_mines(change, expected):
+    rows = [dict(zip(MINE_COLUMNS, ["X", mine, "", "Chile", commodity, "57.5", "-24.27", "-69.07",
+                                    "https://e.com/map", "https://e.com/a.pdf", "1", ""]))
+            for mine, commodity in (("A", "copper"), ("B", "silver"))]
+    change(rows)
+    with tempfile.TemporaryDirectory() as d:
+        folder = Path(d)
+        (folder / "companies" / "X").mkdir(parents=True)
+        write(folder / "companies" / "X" / "data.csv", COLUMNS, good_rows())
+        write(folder / "mines.csv", MINE_COLUMNS, rows)
+        errors = validate_mines(folder, folder / "companies")
+    ok = any(expected in e for e in errors) if expected else not errors
+    assert ok, f"expected {expected!r}, got {errors}"
+
+
+def more(rows, total):
+    """Add mines until there are this many."""
+    rows.extend(rows[0] | {"mine": f"M{n}"} for n in range(total - len(rows)))
+
+
+check_mines(lambda r: None, None)
+check_mines(lambda r: r.clear(), "X: no mines")
+check_mines(lambda r: more(r, 8), None)
+check_mines(lambda r: more(r, 9), "X: 9 mines, more than 8")
+check_mines(lambda r: r[1].update(mine="A"), "X / A: duplicate")
+check_mines(lambda r: r[0].update(ticker="Y"), "Y / A: unknown ticker")
+check_mines(lambda r: r[0].update(country=""), "needs a mine and a country")
+check_mines(lambda r: r[0].update(commodity="cooper"), "commodity 'cooper' isn't in any")
+check_mines(lambda r: r[0].update(commodity="group"), "commodity 'group' isn't in any")
+for share in ("0", "-5", "100.1", "57%", ""):
+    check_mines(lambda r: r[0].update(share=share), "must be above 0 and up to 100")
+check_mines(lambda r: r[0].update(share="100"), None)
+for latitude in ("90.01", "-90.01", "24S", ""):
+    check_mines(lambda r: r[0].update(latitude=latitude), "must be between -90 and 90")
+for longitude in ("180.01", "-180.01", ""):
+    check_mines(lambda r: r[0].update(longitude=longitude), "must be between -180 and 180")
+check_mines(lambda r: r[0].update(latitude="-90", longitude="180"), None)
+check_mines(lambda r: r[0].update(coordinate_source=""), "no coordinate_source")
+check_mines(lambda r: r[0].update(source_url=""), "no source_url or page")
+check_mines(lambda r: r[0].update(page=""), "no source_url or page")
+blank = dict(latitude="", longitude="", coordinate_source="")
+check_mines(lambda r: r[0].update(blank), "blank coordinates need an explanation")
+check_mines(lambda r: r[0].update(blank, notes="No source gives them."), None)
 print("all tests passed")

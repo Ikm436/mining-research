@@ -6,7 +6,7 @@ from pathlib import Path
 NUMBERS = {"fiscal_year": int, "value": float, "std_value": float}
 
 
-def _read(name):  # opens one of the data files, like about.csv. Used by load, about and customer_locations. The _ means it's only for this file
+def _read(name):  # opens one of the data files, like about.csv. Used by load, about, customer_locations and mines. The _ means it's only for this file
     # Open the data file that sits next to this one
     with open(Path(__file__).with_name(name), newline="", encoding="utf-8") as f:  # f is the open file
         return list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
@@ -88,5 +88,20 @@ def customer_locations(ticker):
         if row["ticker"] == ticker:
             row["fiscal_year"] = int(row["fiscal_year"])  # text to numbers, like "34206" to 34206.0
             row["value"] = float(row["value"])
+            found.append(row)
+    return found
+
+
+def mines(ticker):
+    """A company's main mines, one dict per mine, e.g. mines("BHP")[0]["mine"]. For a map: latitude and longitude."""
+    about(ticker)  # stops here with an error if the ticker is wrong
+    found = []
+    for row in _read("mines.csv"):
+        if row["ticker"] == ticker:
+            for column in ("share", "latitude", "longitude"):
+                if row[column]:
+                    row[column] = float(row[column])  # text to numbers, like "-24.27" to -24.27
+                else:
+                    row[column] = None  # not found, which isn't the same as 0
             found.append(row)
     return found

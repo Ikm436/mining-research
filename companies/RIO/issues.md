@@ -43,3 +43,19 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 - **Net profit 2021:** 22,575 first, now 22,597. **2022:** 13,076 first, now 13,048. Both for a change to the tax accounting rules (AR2023 p170).
 - **Pilbara unit cost 2022:** 21.3 without COVID-19 costs. AR2023 p35 compares 2023 with a figure that seems to include them.
 - **Product groups were reorganised in 2025.** Iron Ore Company of Canada moved into Iron Ore, so segment totals differ between reports. Group figures are not affected.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (Q4 2025 production report p25, p30):
+
+| Mine | Share | 2025 production, Rio Tinto share |
+|---|---|---|
+| Pannawonica (Mesas A and J), Pilbara | 53% | 15.2 Mt of iron ore |
+| Sangaredi, Guinea | 22.95%, but takes 45% of output | 17.0 Mt of bauxite |
+| Gove, Australia | 100% | 12.7 Mt of bauxite |
+| Porto Trombetas, Brazil | 22% | 2.5 Mt of bauxite |
+| Simandou, Guinea | 45% | 1.0 Mt of iron ore, just starting |
+
+- **The last place was a close call.** Pannawonica's output was worth roughly US$1,260 million and Rio's share of Iron Ore Company of Canada's 1,210. They are within about 10%, so Iron Ore Company of Canada was chosen because Canada wasn't on the list. Sangaredi came to about 1,060. These are rough figures used only to choose the mines.
+- **Hamersley is one row for 12 mines.** Rio publishes output for the group and for only one mine in it, Yandicoogina (42.8 Mt).
+- **Not considered:** borates, titanium, lithium brines, salt and diamonds. They aren't commodities in `data.csv`.

@@ -13,3 +13,10 @@
 - **Revenue share is blank.** Dollar figures are published, percentages are not.
 - **Capex for FY2025 was regrouped** in the FY2026 report to include equipment later financed. FY2024 was not, so the two years differ in scope.
 - **Sources use Weblink**, the document host that MinRes' own announcements page links to. The links redirect to the filing.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has every mine that is producing.
+
+- **Wonmunna, Pilbara, is left out.** The Pilbara Hub moved from it to Lamb Creek during FY2026 (AR2026 p21).
+- **The order of Iron Valley and Lamb Creek:** MinRes reports only the Pilbara Hub, but says Iron Valley was 74% of what it shipped in the June 2026 quarter (Q4 FY26 p5).

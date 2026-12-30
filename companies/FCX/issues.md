@@ -16,3 +16,17 @@
   | 2024 | 19,586 | 4,446 | 1,786 | 2025 10-K p172 |
 
 - **Freeport's copper sales include copper it buys** and resells through its rod and refining business.
+
+## Mines left out of the map
+
+`mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (2025 10-K p36):
+
+| Mine | Share | 2025 production |
+|---|---|---|
+| Climax, Colorado | 100% | 24 million lb of molybdenum |
+| Tyrone, New Mexico | 100% | 32 million lb of copper |
+| Henderson, Colorado | 100% | 13 million lb of molybdenum |
+| Miami, Arizona | 100% | 9 million lb of copper |
+
+- **The last place was a close call.** Climax's output was worth roughly US$543 million and Freeport's share of El Abra's 487. They are about 10% apart, so El Abra was chosen because Chile wasn't on the list. These are rough figures used only to choose the mines.
+- **Grasberg is only partly running.** See its note in `mines.csv`.
