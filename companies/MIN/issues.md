@@ -13,6 +13,9 @@
 - **Revenue share is blank.** Dollar figures are published, percentages are not.
 - **Capex for FY2025 was regrouped** in the FY2026 report to include equipment later financed. FY2024 was not, so the two years differ in scope.
 - **Sources use Weblink**, the document host that MinRes' own announcements page links to. The links redirect to the filing.
+- **Equipment on hire purchase moved.** It counts as leases in FY2022 and FY2023, and as debt from FY2024. So `total_debt` jumps and `lease_liabilities` drops in FY2024, but net debt isn't affected.
+- **The FY2022 table of when debt falls due looks incomplete.** The filing says it includes interest, but the figures match the amount borrowed.
+- **A customer prepayment is not in debt.** It was 600 in FY2024 and 613 in FY2025, was held in payables, and was repaid in FY2026.
 
 ## Mines left out of the map
 
