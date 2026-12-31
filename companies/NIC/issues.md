@@ -12,7 +12,7 @@
 - **Cobalt is left out.** It is sold inside HNC's mixed hydroxide, and no cobalt sales figure is given. All mixed hydroxide, nickel and cobalt together, was 7% of revenue in 2025. Cobalt was worth about US$1,900 per tonne of nickel, against US$14,990 for the nickel (2025 report, PDF p8), so it is well under 5%.
 - **Money is in millions here, whole dollars in the filings.** The decimal point was moved. Nothing was rounded.
 - **Leases, net debt and most undrawn loans are not published**, so those rows are blank.
-- **Lending terms are not in `lending_terms.csv` yet.** Only Champion Iron has them.
+- **Lending terms are newer than the debt figures.** The bank loans were replaced in April 2026, so `lending_terms.csv` uses the June 2026 half-year report. The debt figures stop at December 2025.
 
 ## Mines on the map
 
