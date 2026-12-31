@@ -20,6 +20,8 @@
 ## Gold production by mine
 
 - **The mines add up to the company total,** to within 1 oz. In FY2026 the gap is 67 oz, because Mt Rawdon is published only as 22 koz.
+- **When debt falls due: FY2024 is on a newer basis than FY2022 and FY2023.** The FY2025 report revised how the table counts repayments and interest, but only back to FY2024.
+- **US dollar notes are at the year-end exchange rate** in `total_debt`. Currency swaps fix the cost in Australian dollars at about 1,329 million, against 1,383 million on the balance sheet at the end of FY2026 (AR2026 p97).
 
 ## Mines left out of the map
 
