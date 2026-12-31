@@ -94,7 +94,7 @@ load_services(ticker="NWH", metric="work_in_hand")  # NRW's contracts still to d
 - A number that isn't published is `None`, not 0. If `value` is there but `std_value` is `None`, `std_note` says why.
 - `about()` gives a short text for each of `customers`, `revenue_model`, `headquarters`, `markets` and `leadership`. Whether each is stated or inferred, and its page, are in `mining_data/about.csv`. A text is `""` if the filing doesn't say. Leaders are as of the filing date in `as_of`, so check older ones.
 - `customer_locations()` covers the newest year only. It returns an empty list if the company doesn't publish it: Aeris, Agnico, Barrick, Champion, Evolution, Genesis, Northern Star, Ramelius and Sandfire.
-- `lending_terms()` gives a short text for each of `covenants`, `security`, `hedging` and `refinancing`, for the newest year. Details and pages are in `mining_data/lending_terms.csv`. Not every company has them yet: the rest are being added.
+- `lending_terms()` gives a short text for each of `covenants`, `security`, `hedging` and `refinancing`, for the newest year. Details and pages are in `mining_data/lending_terms.csv`.
 - `mines()` gives each company's main mines, up to 8, with `share`, `latitude` and `longitude` as numbers. They are for a map, not a full list: mines left out are in each company's `issues.md`. Ownership and status are as of the filing in `source_url`.
 - `load_services()` works like `load()`, for the mining contractors. Work in hand isn't fully comparable: some companies count repeat business or optional extensions. The `notes` say what each one counts.
 - For pandas: `pd.DataFrame(load())`.
@@ -121,7 +121,7 @@ All are in `mining_data/formulas.py`. These are already worked out, so load them
 
 `growth(current, previous)` and `reserves_to_production_ratio(reserves, production)` are functions only. Whether they are fair depends on the notes of the two rows: a mine may have been sold between the years, and reserves are often at 100% while production is the company's share.
 
-`net_debt` is the figure a company published itself, and is sometimes blank. `net_debt_calculated` is worked out the same way for every company, so the two can differ. `net_debt_to_ebitda` uses the company's own `net_debt`. `net_debt_calculated` is blank for a company whose debt figures aren't entered yet. If a company doesn't publish its leases, it is worked out without them and `ratio_warning` says so.
+`net_debt` is the figure a company published itself, and is sometimes blank. `net_debt_calculated` is worked out the same way for every company, so the two can differ. `net_debt_to_ebitda` uses the company's own `net_debt`. If a company doesn't publish its leases, `net_debt_calculated` is worked out without them and `ratio_warning` says so.
 
 `revenue_share` is the % a company published itself, and is often blank. `revenue_share_calculated` is worked out from its sales in money (`commodity_revenue`), so it covers more companies and years. South32 has none, and BHP, Evolution, Freeport, Lundin and Rio Tinto have gaps: see their `issues.md`. Sandfire has none either, because it publishes its sales by metal only as percentages. The commodities rarely reach 100%, because small by-products, freight and services aren't listed.
 
