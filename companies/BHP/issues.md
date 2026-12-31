@@ -17,6 +17,8 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 - **`commodity_revenue` has no gold, and no uranium for FY2025 or FY2026.** BHP groups them with other copper by-products. Copper for FY2022 was never reclassified, so it is on an older basis than FY2023 onwards.
 - **Unit costs exist only by mine.** Group rows are filled only where one business is the whole commodity: BMA from FY2023 and NSWEC in FY2023.
 - **Gold and uranium realised prices are not published.**
+- **BHP sold Antamina's future silver for US$4.3 billion in the 2026 year.** The 4,273 owed on it at June 2026 (AR2026 p172) is not in `total_debt`, because it is repaid as silver is mined. BHP leaves it out of its net debt too.
+- **Our net debt is higher than BHP's.** BHP takes off the value of its currency and interest rate swaps and leaves out some freight leases.
 
 ## Judgement calls to check
 
