@@ -74,3 +74,33 @@ NST,gold,group,2023,2023-06-30,commodity_revenue,4124.2,million,AUD,https://www.
 NST,gold,group,2024,2024-06-30,commodity_revenue,4911.4,million,AUD,https://www.nsrltd.com/media/kmlbwkzn/2-2024-annual-report-double-page-22-08-2024.pdf,63,,Sale of gold.
 NST,gold,group,2025,2025-06-30,commodity_revenue,6402.9,million,AUD,https://www.nsrltd.com/media/vemd3ef5/2-2025-annual-report-double-page-21-08-2025.pdf,80,,Sale of gold.
 NST,gold,group,2026,2026-06-30,commodity_revenue,7591.8,million,AUD,https://www.nsrltd.com/media/w5tnojjr/2-2026-annual-report-double-page-20-08-2026.pdf,76,,Sale of gold.
+NST,gold,KCGM,2022,2022-06-30,production,486001,oz recovered,,https://www.nsrltd.com/media/qihjght5/2022-annual-report.pdf,9,,Owned 100%. The Super Pit at Kalgoorlie.
+NST,gold,KCGM,2023,2023-06-30,production,432152,oz recovered,,https://www.nsrltd.com/media/3gxb2ock/quarterly-activities-report-june-2023.pdf,12,,Owned 100%. The Super Pit at Kalgoorlie.
+NST,gold,KCGM,2024,2024-06-30,production,449031,oz recovered,,https://www.nsrltd.com/media/iqnk0i33/june-2024-quarterly-activities-report-25-07-2024.pdf,13,,Owned 100%. The Super Pit at Kalgoorlie.
+NST,gold,KCGM,2025,2025-06-30,production,405415,oz recovered,,https://www.nsrltd.com/media/iijpppz4/june-2025-quarterly-activities-report-24-07-2025.pdf,13,,Owned 100%. The Super Pit at Kalgoorlie.
+NST,gold,KCGM,2026,2026-06-30,production,480429,oz recovered,,https://www.nsrltd.com/media/4mslqry1/june-2026-quarterly-activities-report-29-07-2026.pdf,12,,Owned 100%. The Super Pit at Kalgoorlie.
+NST,gold,Carosue Dam,2022,2022-06-30,production,237625,oz recovered,,https://www.nsrltd.com/media/qihjght5/2022-annual-report.pdf,9,,Owned 100%.
+NST,gold,Carosue Dam,2023,2023-06-30,production,243246,oz recovered,,https://www.nsrltd.com/media/3gxb2ock/quarterly-activities-report-june-2023.pdf,13,,Owned 100%.
+NST,gold,Carosue Dam,2024,2024-06-30,production,249997,oz recovered,,https://www.nsrltd.com/media/iqnk0i33/june-2024-quarterly-activities-report-25-07-2024.pdf,14,,Owned 100%.
+NST,gold,Carosue Dam,2025,2025-06-30,production,239671,oz recovered,,https://www.nsrltd.com/media/iijpppz4/june-2025-quarterly-activities-report-24-07-2025.pdf,14,,Owned 100%.
+NST,gold,Carosue Dam,2026,2026-06-30,production,212384,oz recovered,,https://www.nsrltd.com/media/4mslqry1/june-2026-quarterly-activities-report-29-07-2026.pdf,13,,Owned 100%.
+NST,gold,Kalgoorlie Operations,2022,2022-06-30,production,171027,oz recovered,,https://www.nsrltd.com/media/qihjght5/2022-annual-report.pdf,9,partial_year,"Kanowna Belle and South Kalgoorlie, both 100%, plus Kundana, Carbine and a 51% share of East Kundana until they were sold to Evolution on 18 August 2021."
+NST,gold,Kalgoorlie Operations,2023,2023-06-30,production,161196,oz recovered,,https://www.nsrltd.com/media/3gxb2ock/quarterly-activities-report-june-2023.pdf,14,,Owned 100%. Kanowna Belle and South Kalgoorlie together. The company doesn't split them.
+NST,gold,Kalgoorlie Operations,2024,2024-06-30,production,168831,oz recovered,,https://www.nsrltd.com/media/iqnk0i33/june-2024-quarterly-activities-report-25-07-2024.pdf,15,,Owned 100%. Kanowna Belle and South Kalgoorlie together. The company doesn't split them.
+NST,gold,Kalgoorlie Operations,2025,2025-06-30,production,184486,oz recovered,,https://www.nsrltd.com/media/iijpppz4/june-2025-quarterly-activities-report-24-07-2025.pdf,15,,Owned 100%. Kanowna Belle and South Kalgoorlie together. The company doesn't split them.
+NST,gold,Kalgoorlie Operations,2026,2026-06-30,production,155200,oz recovered,,https://www.nsrltd.com/media/4mslqry1/june-2026-quarterly-activities-report-29-07-2026.pdf,14,,Owned 100%. Kanowna Belle and South Kalgoorlie together. The company doesn't split them.
+NST,gold,Jundee,2022,2022-06-30,production,310225,oz recovered,,https://www.nsrltd.com/media/qihjght5/2022-annual-report.pdf,9,,Owned 100%.
+NST,gold,Jundee,2023,2023-06-30,production,320201,oz recovered,,https://www.nsrltd.com/media/3gxb2ock/quarterly-activities-report-june-2023.pdf,15,,Owned 100%.
+NST,gold,Jundee,2024,2024-06-30,production,280963,oz recovered,,https://www.nsrltd.com/media/iqnk0i33/june-2024-quarterly-activities-report-25-07-2024.pdf,16,,Owned 100%.
+NST,gold,Jundee,2025,2025-06-30,production,275541,oz recovered,,https://www.nsrltd.com/media/iijpppz4/june-2025-quarterly-activities-report-24-07-2025.pdf,16,,Owned 100%.
+NST,gold,Jundee,2026,2026-06-30,production,202355,oz recovered,,https://www.nsrltd.com/media/4mslqry1/june-2026-quarterly-activities-report-29-07-2026.pdf,15,,Owned 100%.
+NST,gold,Thunderbox and Bronzewing,2022,2022-06-30,production,132502,oz recovered,,https://www.nsrltd.com/media/qihjght5/2022-annual-report.pdf,9,,Owned 100%. The company doesn't split the two mines.
+NST,gold,Thunderbox and Bronzewing,2023,2023-06-30,production,159782,oz recovered,,https://www.nsrltd.com/media/3gxb2ock/quarterly-activities-report-june-2023.pdf,16,,Owned 100%. The company doesn't split the two mines.
+NST,gold,Thunderbox and Bronzewing,2024,2024-06-30,production,216705,oz recovered,,https://www.nsrltd.com/media/iqnk0i33/june-2024-quarterly-activities-report-25-07-2024.pdf,17,,Owned 100%. The company doesn't split the two mines.
+NST,gold,Thunderbox and Bronzewing,2025,2025-06-30,production,232610,oz recovered,,https://www.nsrltd.com/media/iijpppz4/june-2025-quarterly-activities-report-24-07-2025.pdf,17,,Owned 100%. The company doesn't split the two mines.
+NST,gold,Thunderbox and Bronzewing,2026,2026-06-30,production,233755,oz recovered,,https://www.nsrltd.com/media/4mslqry1/june-2026-quarterly-activities-report-29-07-2026.pdf,16,,Owned 100%. The company doesn't split the two mines.
+NST,gold,Pogo,2022,2022-06-30,production,215671,oz recovered,,https://www.nsrltd.com/media/qihjght5/2022-annual-report.pdf,9,,Owned 100%.
+NST,gold,Pogo,2023,2023-06-30,production,239011,oz recovered,,https://www.nsrltd.com/media/3gxb2ock/quarterly-activities-report-june-2023.pdf,17,,Owned 100%.
+NST,gold,Pogo,2024,2024-06-30,production,278982,oz recovered,,https://www.nsrltd.com/media/iqnk0i33/june-2024-quarterly-activities-report-25-07-2024.pdf,18,,Owned 100%.
+NST,gold,Pogo,2025,2025-06-30,production,280772,oz recovered,,https://www.nsrltd.com/media/iijpppz4/june-2025-quarterly-activities-report-24-07-2025.pdf,18,,Owned 100%.
+NST,gold,Pogo,2026,2026-06-30,production,267761,oz recovered,,https://www.nsrltd.com/media/4mslqry1/june-2026-quarterly-activities-report-29-07-2026.pdf,17,,Owned 100%.

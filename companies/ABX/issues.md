@@ -8,6 +8,11 @@
 6. **EBIT is understated.** Depreciation is published only at 100% of the mines, while the headline EBITDA leaves out partners' share. For a matching pair, use the adjusted EBITDA including partners in the `ebitda` notes.
 7. **No revenue by customer location is published.** The geographic table (annual report 2025, p103) is by where the mines are. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.
 
+## Gold production by mine
+
+- **All figures are Barrick's share.** They add up to the company total in every year.
+- **Nevada Gold Mines is split into its mines here.** Newmont, which owns the other 38.5%, reports it only as a whole.
+
 ## Mines left out of the map
 
 `mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (2025 Annual Information Form p23, p24):

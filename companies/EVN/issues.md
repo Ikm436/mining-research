@@ -17,6 +17,10 @@
    FY2026 is included because it stays under 100%, but its shares are slightly high for the same reason. FY2022 had no deductions.
 8. **No revenue by customer location is published.** Revenue is split by metal and by mine only. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.
 
+## Gold production by mine
+
+- **The mines add up to the company total,** to within 1 oz. In FY2026 the gap is 67 oz, because Mt Rawdon is published only as 22 koz.
+
 ## Mines left out of the map
 
 `mining_data/mines.csv` has every mine that is still being mined.

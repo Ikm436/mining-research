@@ -116,3 +116,59 @@ AEM,gold,group,2022,2022-12-31,commodity_revenue,5656201,thousand,USD,https://ww
 AEM,gold,group,2023,2023-12-31,commodity_revenue,6540077,thousand,USD,https://www.sec.gov/Archives/edgar/data/2809/000110465924037982/aem-20231231xex99d3.htm,26,partial_year,Revenue from gold. Canadian Malartic went from 50% to 100% on 31 Mar 2023.
 AEM,gold,group,2024,2024-12-31,commodity_revenue,8174102,thousand,USD,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,30,,Revenue from gold.
 AEM,gold,group,2025,2025-12-31,commodity_revenue,11741876,thousand,USD,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,30,,Revenue from gold.
+AEM,gold,LaRonde,2021,2021-12-31,production,379734,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,25,,Owned 100%.
+AEM,gold,LaRonde,2022,2022-12-31,production,356337,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,,Owned 100%.
+AEM,gold,LaRonde,2023,2023-12-31,production,306648,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,LaRonde,2024,2024-12-31,production,306750,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,LaRonde,2025,2025-12-31,production,344555,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Canadian Malartic,2021,2021-12-31,production,357392,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,32,,Agnico's 50% share.
+AEM,gold,Canadian Malartic,2022,2022-12-31,production,329396,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,,Agnico's 50% share.
+AEM,gold,Canadian Malartic,2023,2023-12-31,production,603955,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,partial_year,"Agnico's 50% share until 31 March 2023, when it bought the rest, then 100%."
+AEM,gold,Canadian Malartic,2024,2024-12-31,production,655654,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Canadian Malartic,2025,2025-12-31,production,642612,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Goldex,2021,2021-12-31,production,134053,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,29,,Owned 100%.
+AEM,gold,Goldex,2022,2022-12-31,production,141502,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,,Owned 100%.
+AEM,gold,Goldex,2023,2023-12-31,production,140983,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Goldex,2024,2024-12-31,production,130813,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Goldex,2025,2025-12-31,production,125501,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Detour Lake,2022,2022-12-31,production,651182,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,partial_year,"Bought on 8 February 2022, in the Kirkland Lake merger. Counted from then. Owned 100%."
+AEM,gold,Detour Lake,2023,2023-12-31,production,677446,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Detour Lake,2024,2024-12-31,production,671950,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Detour Lake,2025,2025-12-31,production,692675,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Macassa,2022,2022-12-31,production,180833,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,partial_year,"Bought on 8 February 2022, in the Kirkland Lake merger. Counted from then. Owned 100%."
+AEM,gold,Macassa,2023,2023-12-31,production,228535,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Macassa,2024,2024-12-31,production,279384,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Macassa,2025,2025-12-31,production,312729,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Meliadine,2021,2021-12-31,production,391687,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,13; 56,,Owned 100%. 367630 + 24057 from before commercial production at the Tiriganiaq pit.
+AEM,gold,Meliadine,2022,2022-12-31,production,372874,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,,Owned 100%.
+AEM,gold,Meliadine,2023,2023-12-31,production,364141,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Meliadine,2024,2024-12-31,production,378886,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Meliadine,2025,2025-12-31,production,376346,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Meadowbank,2021,2021-12-31,production,324808,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,50,,Owned 100%.
+AEM,gold,Meadowbank,2022,2022-12-31,production,373785,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,,Owned 100%.
+AEM,gold,Meadowbank,2023,2023-12-31,production,431666,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Meadowbank,2024,2024-12-31,production,504719,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Meadowbank,2025,2025-12-31,production,493314,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Fosterville,2022,2022-12-31,production,338327,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,partial_year,"Bought on 8 February 2022, in the Kirkland Lake merger. Counted from then. Owned 100%."
+AEM,gold,Fosterville,2023,2023-12-31,production,277694,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Fosterville,2024,2024-12-31,production,225203,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Fosterville,2025,2025-12-31,production,160522,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Kittila,2021,2021-12-31,production,239240,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,43,,Owned 100%.
+AEM,gold,Kittila,2022,2022-12-31,production,216947,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,,Owned 100%.
+AEM,gold,Kittila,2023,2023-12-31,production,234402,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Kittila,2024,2024-12-31,production,218860,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Kittila,2025,2025-12-31,production,217379,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Pinos Altos,2021,2021-12-31,production,126932,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,67,,Owned 100%.
+AEM,gold,Pinos Altos,2022,2022-12-31,production,96522,oz payable,,https://www.sec.gov/Archives/edgar/data/2809/000110465923037010/aem-20221231xex99d1.htm,82,,Owned 100%.
+AEM,gold,Pinos Altos,2023,2023-12-31,production,97642,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,Pinos Altos,2024,2024-12-31,production,88433,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%.
+AEM,gold,Pinos Altos,2025,2025-12-31,production,81734,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,66,,Owned 100%.
+AEM,gold,Creston Mascota,2021,2021-12-31,production,12801,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,67,,Owned 100%. Mining ended in 2020. This is gold still coming out of old leach pads.
+AEM,gold,Creston Mascota,2022,2022-12-31,production,2630,oz payable,,https://www.sec.gov/Archives/edgar/data/2809/000110465923037010/aem-20221231xex99d1.htm,82,,Owned 100%. Mining ended in 2020. This is gold still coming out of old leach pads.
+AEM,gold,Creston Mascota,2023,2023-12-31,production,638,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%. Mining ended in 2020. This is gold still coming out of old leach pads.
+AEM,gold,Creston Mascota,2024,2024-12-31,production,104,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,Owned 100%. Mining ended in 2020. This is gold still coming out of old leach pads.
+AEM,gold,La India,2021,2021-12-31,production,63529,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,68,,Owned 100%.
+AEM,gold,La India,2022,2022-12-31,production,74672,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2022/q4/2022-Q4_AEM-Results-2023-02-16-FINAL.pdf,19,,Owned 100%.
+AEM,gold,La India,2023,2023-12-31,production,75904,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,68,,Owned 100%.
+AEM,gold,La India,2024,2024-12-31,production,24580,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,67,,"Owned 100%. The company's 2025 total leaves out 4539 oz more, so there is no 2025 row."
+AEM,gold,Hope Bay,2021,2021-12-31,production,56229,oz payable,,https://s205.q4cdn.com/243646470/files/doc_financials/2021/ar/22-AIF-ENG.pdf,13,partial_year,Bought on 2 February 2021. Counted from then. Production was suspended in February 2022. Owned 100%.

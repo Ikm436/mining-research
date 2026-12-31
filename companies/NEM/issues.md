@@ -5,6 +5,11 @@
 3. **The amended 2021 annual filing (10-K/A, July 2022) was not read.** The SEC site refused the download. FY2021 values come from the FY2022 and FY2023 annual reports, which are later, so they should already include any change. Whether they differ from the first-published 2021 figures was not checked, so none are flagged `restated`.
 4. **The FY2021 annual report PDF can't be searched** (its text is garbled), so it is not used as a source.
 
+## Gold production by mine
+
+- **The mines add up to more than the company total,** by 59 to 238 koz a year. Merian (75% owned) and Yanacocha (51.35% owned until 2022) are at 100%, and the total counts only Newmont's share. The gap is exactly the other owners' part. Newmont's own share is in the notes where it is published.
+- **Nevada Gold Mines is one row.** Newmont doesn't split it by mine. Barrick does, for its own 61.5%.
+
 ## Mines left out of the map
 
 `mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (2025 10-K p55-62, p65):

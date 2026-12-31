@@ -28,6 +28,7 @@ One row per number, in `companies/<ticker>/data.csv`.
 - **Main commodities** need `unit_cost`; by-products don't. A commodity is main if it has a unit cost of its own, or is the biggest by revenue. The validator treats any commodity with group `unit_cost` rows as main, so add them for every main commodity.
 - **Small commodities** are left out if under 5% of revenue in all 5 years. If a year's share isn't published, leave the commodity out only if the filing still shows it was under 5%. Exception: keep a small commodity if the company is a major producer of it, and put "KEEP: major producer" in the notes of its group `revenue_share` rows.
 - **Mine rows** are optional. But if a main commodity's group `grade` or `unit_cost` is blank, add mine rows for that year, or write "no mine figures published" in the group row's notes.
+- **Mine rows can't always be added up.** Some are at 100% of the mine and some at the company's share, so say which in `notes`. Also say if the mine was bought, sold or part-owned that year.
 
 ## Flags
 

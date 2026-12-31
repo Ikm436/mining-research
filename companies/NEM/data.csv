@@ -151,6 +151,93 @@ NEM,gold,group,2022,2022-12-31,commodity_revenue,10416,million,USD,https://s24.q
 NEM,gold,group,2023,2023-12-31,commodity_revenue,10593,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,4,partial_year,"Consolidated sales, after treatment and refining charges. Includes the former Newcrest mines from 6 Nov 2023 only."
 NEM,gold,group,2024,2024-12-31,commodity_revenue,15746,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,4,partial_year,"Consolidated sales, after treatment and refining charges. Includes Telfer until its sale in the fourth quarter of 2024."
 NEM,gold,group,2025,2025-12-31,commodity_revenue,19304,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,4,partial_year,"Consolidated sales, after treatment and refining charges. Includes CC&V, Musselwhite, Eleonore, Porcupine and Akyem until their sale in the first half of 2025."
+NEM,gold,Nevada Gold Mines,2021,2021-12-31,production,1272,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,95,,Newmont's 38.5% share. Barrick runs it and owns the rest. Newmont doesn't split it by mine.
+NEM,gold,Nevada Gold Mines,2022,2022-12-31,production,1169,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,95,,Newmont's 38.5% share. Barrick runs it and owns the rest. Newmont doesn't split it by mine.
+NEM,gold,Nevada Gold Mines,2023,2023-12-31,production,1170,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Newmont's 38.5% share. Barrick runs it and owns the rest. Newmont doesn't split it by mine.
+NEM,gold,Nevada Gold Mines,2024,2024-12-31,production,1039,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Newmont's 38.5% share. Barrick runs it and owns the rest. Newmont doesn't split it by mine.
+NEM,gold,Nevada Gold Mines,2025,2025-12-31,production,999,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Newmont's 38.5% share. Barrick runs it and owns the rest. Newmont doesn't split it by mine.
+NEM,gold,Boddington,2021,2021-12-31,production,696,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,94,,Owned 100%.
+NEM,gold,Boddington,2022,2022-12-31,production,798,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,94,,Owned 100%.
+NEM,gold,Boddington,2023,2023-12-31,production,745,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Boddington,2024,2024-12-31,production,590,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Boddington,2025,2025-12-31,production,565,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Tanami,2021,2021-12-31,production,485,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,94,,Owned 100%.
+NEM,gold,Tanami,2022,2022-12-31,production,484,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,94,,Owned 100%.
+NEM,gold,Tanami,2023,2023-12-31,production,448,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Tanami,2024,2024-12-31,production,408,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Tanami,2025,2025-12-31,production,391,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Ahafo South,2021,2021-12-31,production,481,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,95,,Owned 100%. Reported then as Ahafo.
+NEM,gold,Ahafo South,2022,2022-12-31,production,574,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,95,,Owned 100%. Reported then as Ahafo.
+NEM,gold,Ahafo South,2023,2023-12-31,production,581,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%. Reported then as Ahafo.
+NEM,gold,Ahafo South,2024,2024-12-31,production,798,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Ahafo South,2025,2025-12-31,production,664,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Ahafo North,2025,2025-12-31,production,70,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%. First year of output. Includes 21 from before commercial production.
+NEM,gold,Akyem,2021,2021-12-31,production,381,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,95,,Owned 100%.
+NEM,gold,Akyem,2022,2022-12-31,production,420,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,95,,Owned 100%.
+NEM,gold,Akyem,2023,2023-12-31,production,295,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Akyem,2024,2024-12-31,production,204,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Akyem,2025,2025-12-31,production,43,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,partial_year,Owned 100% until it was sold on 15 April 2025.
+NEM,gold,Peñasquito,2021,2021-12-31,production,686,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Peñasquito,2022,2022-12-31,production,566,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Peñasquito,2023,2023-12-31,production,143,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Peñasquito,2024,2024-12-31,production,299,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Peñasquito,2025,2025-12-31,production,415,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Lihir,2023,2023-12-31,production,134,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,partial_year,Owned 100%. Bought with Newcrest on 6 November 2023. Counted from then.
+NEM,gold,Lihir,2024,2024-12-31,production,614,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Lihir,2025,2025-12-31,production,585,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Cadia,2023,2023-12-31,production,97,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,partial_year,Owned 100%. Bought with Newcrest on 6 November 2023. Counted from then.
+NEM,gold,Cadia,2024,2024-12-31,production,464,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Cadia,2025,2025-12-31,production,385,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Brucejack,2023,2023-12-31,production,29,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,partial_year,Owned 100%. Bought with Newcrest on 6 November 2023. Counted from then.
+NEM,gold,Brucejack,2024,2024-12-31,production,258,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Brucejack,2025,2025-12-31,production,231,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Red Chris,2023,2023-12-31,production,5,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,partial_year,Newmont owns 70%. Bought with Newcrest on 6 November 2023. Counted from then.
+NEM,gold,Red Chris,2024,2024-12-31,production,40,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Newmont owns 70%.
+NEM,gold,Red Chris,2025,2025-12-31,production,62,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Newmont owns 70%.
+NEM,gold,Telfer,2023,2023-12-31,production,43,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,partial_year,Owned 100%. Bought with Newcrest on 6 November 2023. Counted from then.
+NEM,gold,Telfer,2024,2024-12-31,production,83,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,partial_year,Owned 100%. Sold on 4 December 2024.
+NEM,gold,Yanacocha,2021,2021-12-31,production,264,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,"At 100%, though Newmont owned 51.35%."
+NEM,gold,Yanacocha,2022,2022-12-31,production,244,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,"At 100%. Newmont bought the other owners out during 2022, going from 51.35% to 100%. Its share for the year was 230 (PDF p52)."
+NEM,gold,Yanacocha,2023,2023-12-31,production,276,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Yanacocha,2024,2024-12-31,production,354,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Yanacocha,2025,2025-12-31,production,515,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Merian,2021,2021-12-31,production,437,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,"At 100%, though Newmont owns 75%."
+NEM,gold,Merian,2022,2022-12-31,production,403,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,"At 100%, though Newmont owns 75%. Its share was 302 (PDF p52)."
+NEM,gold,Merian,2023,2023-12-31,production,322,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,"At 100%, though Newmont owns 75%. Its share was 242."
+NEM,gold,Merian,2024,2024-12-31,production,274,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,"At 100%, though Newmont owns 75%. Its share was 205."
+NEM,gold,Merian,2025,2025-12-31,production,237,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,"At 100%, though Newmont owns 75%. Its share was 178."
+NEM,gold,Cerro Negro,2021,2021-12-31,production,270,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,Owned 100%.
+NEM,gold,Cerro Negro,2022,2022-12-31,production,278,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,Owned 100%.
+NEM,gold,Cerro Negro,2023,2023-12-31,production,269,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Cerro Negro,2024,2024-12-31,production,238,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Cerro Negro,2025,2025-12-31,production,202,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,,Owned 100%.
+NEM,gold,Porcupine,2021,2021-12-31,production,287,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Porcupine,2022,2022-12-31,production,280,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Porcupine,2023,2023-12-31,production,260,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Porcupine,2024,2024-12-31,production,284,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Porcupine,2025,2025-12-31,production,55,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,partial_year,Owned 100% until it was sold in the second quarter of 2025.
+NEM,gold,Éléonore,2021,2021-12-31,production,253,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Éléonore,2022,2022-12-31,production,215,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Éléonore,2023,2023-12-31,production,232,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Éléonore,2024,2024-12-31,production,240,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Éléonore,2025,2025-12-31,production,50,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,partial_year,Owned 100% until it was sold in the first quarter of 2025.
+NEM,gold,Musselwhite,2021,2021-12-31,production,152,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Musselwhite,2022,2022-12-31,production,173,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,Musselwhite,2023,2023-12-31,production,180,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,Musselwhite,2024,2024-12-31,production,212,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,Musselwhite,2025,2025-12-31,production,33,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,partial_year,Owned 100% until it was sold in the first quarter of 2025.
+NEM,gold,CC&V,2021,2021-12-31,production,220,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,CC&V,2022,2022-12-31,production,182,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,92,,Owned 100%.
+NEM,gold,CC&V,2023,2023-12-31,production,172,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2023/ar/newmont-2023-annual-report.pdf,72,,Owned 100%.
+NEM,gold,CC&V,2024,2024-12-31,production,146,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,67,,Owned 100%.
+NEM,gold,CC&V,2025,2025-12-31,production,28,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,65,partial_year,Owned 100% until it was sold on 28 February 2025.
+NEM,gold,Pueblo Viejo,2021,2021-12-31,production,325,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,Newmont's 40% share. Barrick runs it and owns the rest.
+NEM,gold,Pueblo Viejo,2022,2022-12-31,production,285,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,93,,Newmont's 40% share. Barrick runs it and owns the rest.
+NEM,gold,Pueblo Viejo,2023,2023-12-31,production,224,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,5,,Newmont's 40% share. Barrick runs it and owns the rest.
+NEM,gold,Pueblo Viejo,2024,2024-12-31,production,235,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,5,,Newmont's 40% share. Barrick runs it and owns the rest.
+NEM,gold,Pueblo Viejo,2025,2025-12-31,production,253,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,5,,Newmont's 40% share. Barrick runs it and owns the rest.
+NEM,gold,Fruta del Norte,2024,2024-12-31,production,138,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,5,partial_year,"Newmont's 32% share, through its stake in Lundin Gold, which owns the mine. Reported a quarter late, so first reported in 2024 and short of a full year."
+NEM,gold,Fruta del Norte,2025,2025-12-31,production,165,koz recovered,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,5,,"Newmont's 32% share, through its stake in Lundin Gold, which owns the mine. Reported a quarter late."
 NEM,copper,group,2021,2021-12-31,revenue_share,2,%,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,18,,"Published share of consolidated sales, rounded to a whole percent."
 NEM,copper,group,2022,2022-12-31,revenue_share,3,%,,https://s24.q4cdn.com/382246808/files/doc_financials/2022/ar/Newmont-2022-Annual-Report.pdf,18,,"Published share of consolidated sales, rounded to a whole percent."
 NEM,copper,group,2023,2023-12-31,revenue_share,5,%,,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,10,partial_year,"Published share of consolidated sales, rounded to a whole percent. Includes Cadia, Red Chris and Telfer from 6 Nov 2023 only."

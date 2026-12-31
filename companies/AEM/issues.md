@@ -10,6 +10,12 @@
 6. **`partial_year` could not be shown on some FY2021 rows,** because `restated` takes priority. The notes explain both.
 7. **No revenue by customer location is published.** The geographic table (annual report 2025, p140) is by where the mines are. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.
 
+## Gold production by mine
+
+- **The mines add up to the company total in every year.**
+- **La India has no 2025 row.** It made 4,539 oz from old leach pads, which the company left out of its own total (AR2025 p66).
+- **Detour Lake, Macassa and Fosterville start in February 2022,** when they were bought. What they made before that isn't Agnico's.
+
 ## Mines left out of the map
 
 `mining_data/mines.csv` has up to 8 mines per company, the biggest by production. These also produce, but are smaller (AR2025 p84-88):
