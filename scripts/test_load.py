@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import mining_data
-from mining_data import about, covenant_limits, customer_locations, formulas, get, lending_terms, load, load_services, mines
+from mining_data import about, covenant_limits, customer_locations, formulas, get, lending_terms, load, load_services, markets, mines
 
 rows = load()
 assert len({r["ticker"] for r in rows}) == 25
@@ -53,6 +53,16 @@ assert all(1 <= len(mines(ticker)) <= 8 for ticker in {r["ticker"] for r in rows
 real_read = mining_data._read
 mining_data._read = lambda name: [row | {"latitude": "", "longitude": ""} for row in real_read(name)]
 assert mines("BHP")[0]["latitude"] is None and mines("BHP")[0]["longitude"] is None  # blank is None, never 0
+mining_data._read = real_read
+metals = markets()
+assert len(metals) == 7
+assert [m["value"] for m in metals] == sorted((m["value"] for m in metals), reverse=True)  # biggest first
+known = {"commodity": "x", "year": "2025"}  # easy sums, one per output unit
+mining_data._read = lambda name: [known | {"output": "", "output_unit": "kt", "price": "9"}, known | {"output": "2", "output_unit": "koz", "price": "4000"},
+                                  known | {"output": "3", "output_unit": "Moz", "price": "50"}, known | {"output": "4", "output_unit": "kt", "price": "10000"},
+                                  known | {"output": "5", "output_unit": "Mt", "price": "100"}]
+assert [m["value"] for m in markets()] == [0.5, 0.15, 0.04, 0.008, None]  # USD billion; blank is None and goes last
+assert markets()[4]["output"] is None and markets()[4]["price"] == 9.0 and markets()[4]["year"] == 2025
 mining_data._read = real_read
 for function in (about, covenant_limits, customer_locations, lending_terms, mines):
     try:

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Check companies/<ticker>/data.csv against SCHEMA.md, and the hand-entered files in mining_data/: descriptions, lending terms and mines.
+"""Check companies/<ticker>/data.csv against SCHEMA.md, and the hand-entered files in mining_data/: descriptions, lending terms, mines and markets.
 
 Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 """
 # These tools all come with Python, so there is nothing to install.
-import csv  # reads data.csv and turns each line into a dictionary. Used on lines 49 and 259
-import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on lines 39 and 319
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 492
+import csv  # reads data.csv and turns each line into a dictionary. Used on lines 49 and 264
+import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on lines 39 and 324
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 529
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 57
-from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 87, 332 and 359
+from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 87, 337, 361, 362 and 396
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 468, 473, 475 and 481
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 505, 510, 512 and 518
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 50
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
@@ -28,7 +28,7 @@ DEBT = {"total_debt", "lease_liabilities", "cash", "debt_due_1y", "debt_due_1_to
         "undrawn_facilities"}
 # Metrics that must have a currency: all of FINANCIAL, OPTIONAL and DEBT, plus these two. The rest are tonnes, ounces or %. Checked on line 99
 MONEY = FINANCIAL | OPTIONAL | DEBT | {"unit_cost", "realised_price"}
-SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 225, 230, 231, 287, 394 to 396 and 407, and in compare.py
+SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 225, 230, 231, 292, 431 to 433 and 444, and in compare.py
 # Warning labels for the flag column. It must be one of these 4. They don't change the number. Checked on line 80
 FLAGS = {
     "",              # nothing special
@@ -36,7 +36,7 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 93, 186, 220, 223, 287, 317, 447 and 455
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 93, 186, 220, 223, 292, 322, 370, 484 and 492
 YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 125, 134, 208 and 209
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 208 and 209
 KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 210
@@ -240,6 +240,11 @@ ABOUT_COLUMNS = ["ticker", "field", "text", "basis", "as_of", "source_url", "pag
 LOCATION_COLUMNS = ["ticker", "fiscal_year", "location", "value", "unit", "currency", "source_url", "page"]
 FIELDS = {"customers", "revenue_model", "headquarters", "markets", "leadership"}  # every company in about.csv needs all 5
 LIMIT_COLUMNS = ["ticker", "measure", "limit", "unit", "direction", "applies_from", "applies_to", "status", "source_url", "page", "notes"]
+MARKET_COLUMNS = ["commodity", "year", "output", "output_unit", "price", "price_unit", "price_month",
+                  "output_source_url", "output_page", "price_source_url", "notes"]
+# The 7 metals in markets.csv, and the units for each one's output and price. The price must be per ounce if the output is in ounces
+MARKET_UNITS = {"gold": ("koz", "USD per oz"), "silver": ("Moz", "USD per oz"), "iron ore": ("Mt", "USD per t"),
+                "copper": ("kt", "USD per t"), "aluminium": ("kt", "USD per t"), "nickel": ("kt", "USD per t"), "zinc": ("kt", "USD per t")}
 LENDING_FIELDS = {"covenants", "security", "hedging", "refinancing"}  # every company in lending_terms.csv needs all 4
 # Groups of countries, so markets skips them. Add a new one here when a filing uses it
 REGIONS = {"Africa", "Asia", "Europe", "Middle East", "North America", "South America", "Other", "Other countries",
@@ -336,6 +341,38 @@ def validate_limits(folder, companies):
         if key in seen:
             errors.append(f"{name}: duplicate")
         seen.add(key)
+    return errors
+
+
+def validate_markets(folder):
+    """Return the mistakes in markets.csv in folder: the world output and price of 7 metals."""
+    rows, errors = read(folder / "markets.csv", MARKET_COLUMNS)
+    if errors:
+        return errors
+    if sorted(r["commodity"] for r in rows) != sorted(MARKET_UNITS):
+        errors.append(f"markets.csv: needs one row each for {', '.join(MARKET_UNITS)}")
+    if len({(r["year"], r["price_month"]) for r in rows}) > 1:  # copper in October next to gold in November isn't a fair comparison
+        errors.append("markets.csv: year and price_month must be the same in every row")
+    for row in rows:
+        name = f"markets.csv / {row['commodity']}"
+        if row["commodity"] in MARKET_UNITS and (row["output_unit"], row["price_unit"]) != MARKET_UNITS[row["commodity"]]:
+            errors.append(f"{name}: units must be {' and '.join(MARKET_UNITS[row['commodity']])}")
+        try:
+            date.fromisoformat(f"{row['year']}-01-01")  # only to check they are a real year and month
+            date.fromisoformat(f"{row['price_month']}-01")
+        except ValueError:
+            errors.append(f"{name}: year must be YYYY and price_month YYYY-MM")
+        for column in ("output", "price"):
+            if not row[column]:
+                if not row["notes"]:
+                    errors.append(f"{name}: blank {column} needs an explanation in notes")
+                continue
+            if not NUMBER.fullmatch(row[column]) or float(row[column]) <= 0:
+                errors.append(f"{name}: {column} {row[column]!r} must be a plain number above 0")
+            if not row[f"{column}_source_url"].startswith(("https://", "http://")):
+                errors.append(f"{name}: no {column}_source_url")
+        if row["output"] and not row["output_page"]:
+            errors.append(f"{name}: no output_page")
     return errors
 
 
@@ -480,10 +517,10 @@ def main(tickers):  # starts the script. Nothing to do with the main commodities
         failed = failed or bool(errors)  # once one company fails, this stays True
     folder = COMPANIES.parent / "mining_data"
     errors = validate_about(folder, COMPANIES) + validate_lending(folder, COMPANIES)  # the hand-entered files, for every company
-    errors += validate_limits(folder, COMPANIES) + validate_mines(folder, COMPANIES)
+    errors += validate_limits(folder, COMPANIES) + validate_mines(folder, COMPANIES) + validate_markets(folder)
     for e in errors:
-        print(f"descriptions, lending terms and mines: {e}")
-    print(f"descriptions, lending terms and mines: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
+        print(f"descriptions, lending terms, mines and markets: {e}")
+    print(f"descriptions, lending terms, mines and markets: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
     failed = failed or bool(errors)
     return 1 if failed else 0  # 0 tells the terminal it all passed, 1 means something failed
 

@@ -4,9 +4,11 @@ from pathlib import Path
 
 # The 3 columns to turn from text into numbers. int makes whole numbers, float makes decimals
 NUMBERS = {"fiscal_year": int, "value": float, "std_value": float}
+# How many ounces or tonnes are in each output unit, like 1 koz = 1,000 oz. Used by markets
+OUTPUT_UNITS = {"koz": 1e3, "Moz": 1e6, "kt": 1e3, "Mt": 1e6}
 
 
-def _read(name):  # opens one of the data files, like about.csv. Used by _filtered, _texts, covenant_limits, customer_locations and mines. The _ means it's only for this file
+def _read(name):  # opens one of the data files, like about.csv. Used by _filtered, _texts, covenant_limits, customer_locations, mines and markets. The _ means it's only for this file
     # Open the data file that sits next to this one
     with open(Path(__file__).with_name(name), newline="", encoding="utf-8") as f:  # f is the open file
         return list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
@@ -147,3 +149,26 @@ def mines(ticker):
                     row[column] = None  # not found, which isn't the same as 0
             found.append(row)
     return found
+
+
+def markets():
+    """The world market for 7 metals, one dict per metal, biggest first, e.g. markets()[0]["commodity"].
+
+    value is a year of world output x one month's average price, in USD billion. None if either isn't published.
+    The figures are from USGS and the World Bank, not company filings.
+    """
+    rows = _read("markets.csv")
+    for row in rows:
+        row["year"] = int(row["year"])
+        for column in ("output", "price"):
+            if row[column]:
+                row[column] = float(row[column])  # text to a number, like "90.6" to 90.6
+            else:
+                row[column] = None  # not found, which isn't the same as 0
+        if row["output"] is None or row["price"] is None:
+            row["value"] = None
+        else:
+            amount = row["output"] * OUTPUT_UNITS[row["output_unit"]]  # in ounces or tonnes: 2600 Mt is 2,600,000,000 t
+            row["value"] = amount * row["price"] / 1e9  # 2,600,000,000 t x 90.6 USD = 235.56 billion
+    rows.sort(key=lambda row: row["value"] or 0, reverse=True)  # biggest first; a None counts as 0, so it goes last
+    return rows

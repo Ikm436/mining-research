@@ -184,6 +184,27 @@ The main mines each company owns, for a map. Every company needs 1 to 8.
 - Some links open only a dataset's main page, such as those of the US Geological Survey (USGS) and the US mine register (MSHA). Put the record name in `notes`, so someone can find it.
 - `validate.py` can't tell whether a point is in the right country. Check new ones on a map: a missing minus sign puts a mine on the wrong side of the world.
 
+# World markets: markets.csv
+
+One row per metal: gold, copper, iron ore, aluminium, nickel, zinc and silver. This file uses the US Geological Survey (USGS) and the World Bank, because company filings don't give these figures.
+
+| Column | Meaning |
+|---|---|
+| commodity | Named as in `data.csv` |
+| year | The year of the output, such as `2025` |
+| output | World mine production, from USGS Mineral Commodity Summaries. Aluminium is smelter production. Iron ore is usable ore, not the iron in it |
+| output_unit | The same as `production` in `comparable.csv`: `koz` for gold, `Moz` for silver, `Mt` for iron ore, `kt` for the rest |
+| price | Average for one full month, from the World Bank commodity price data (the Pink Sheet). In USD, as published: iron ore's is per dry tonne |
+| price_unit | `USD per oz` for gold and silver, `USD per t` for the rest. Company prices in `comparable.csv` are per lb for copper, nickel and zinc |
+| price_month | The month of the price, `YYYY-MM`. The same for every metal, and the newest full month when the file was updated |
+| output_source_url, output_page | The USGS chapter for that metal, and its PDF page |
+| price_source_url | The World Bank price sheet. Its page is in `notes` |
+| notes | The figure as USGS gives it and how it was converted, what the price is for, and why a number is blank |
+
+- USGS marks the newest year as an estimate and rounds the world total. That is a published number, so it can be used, but don't add estimates of our own.
+- `value` isn't in the file. `markets()` works it out: output x price, in USD billion. It mixes a year of output with one month's price, so it shows the rough size of each market, not what was sold that year.
+- To update: take every price from the newest price sheet at once, so the months still match.
+
 # Mining contractors: services/<ticker>/
 
 Companies that dig, build or rent equipment for miners. They sell no metal, so they have their own folder and don't go in `comparable.csv`. Each folder has the same files as a miner's: `data.csv`, `profile.md`, `issues.md` and `pdfs/`.

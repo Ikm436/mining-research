@@ -4,7 +4,8 @@ import tempfile
 from pathlib import Path
 
 from validate import (ABOUT_COLUMNS, COLUMNS, DEBT, FIELDS, FINANCIAL, GAP, LENDING_FIELDS, LIMIT_COLUMNS, LOCATION_COLUMNS,
-                      MINE_COLUMNS, MONEY, OPERATING, validate, validate_about, validate_lending, validate_limits, validate_mines)
+                      MARKET_COLUMNS, MARKET_UNITS, MINE_COLUMNS, MONEY, OPERATING, validate, validate_about, validate_lending,
+                      validate_limits, validate_markets, validate_mines)
 
 
 def good_rows():
@@ -295,4 +296,35 @@ check_mines(lambda r: r[0].update(page=""), "no source_url or page")
 blank = dict(latitude="", longitude="", coordinate_source="")
 check_mines(lambda r: r[0].update(blank), "blank coordinates need an explanation")
 check_mines(lambda r: r[0].update(blank, notes="No source gives them."), None)
+
+
+# markets: the 7 metals. Gold is first
+def check_markets(change, expected):
+    rows = [dict(zip(MARKET_COLUMNS, [metal, "2025", "100", output_unit, "5.5", price_unit, "2026-11",
+                                      "https://e.com/a.pdf", "2", "https://e.com/b.pdf", ""]))
+            for metal, (output_unit, price_unit) in MARKET_UNITS.items()]
+    change(rows)
+    with tempfile.TemporaryDirectory() as d:
+        write(Path(d) / "markets.csv", MARKET_COLUMNS, rows)
+        errors = validate_markets(Path(d))
+    ok = any(expected in e for e in errors) if expected else not errors
+    assert ok, f"expected {expected!r}, got {errors}"
+
+
+check_markets(lambda r: None, None)
+check_markets(lambda r: r.pop(), "needs one row each")
+check_markets(lambda r: r.append(r[0]), "needs one row each")
+check_markets(lambda r: r[0].update(commodity="Gold"), "needs one row each")
+check_markets(lambda r: r[0].update(output_unit="Moz"), "units must be koz and USD per oz")
+check_markets(lambda r: r[0].update(price_unit="USD per t"), "units must be koz and USD per oz")
+check_markets(lambda r: r[0].update(price_month="2026-10"), "must be the same in every row")
+check_markets(lambda r: [row.update(price_month="2026-13") for row in r], "price_month YYYY-MM")
+check_markets(lambda r: [row.update(year="25") for row in r], "year must be YYYY")
+for column in ("output", "price"):
+    for wrong in ("3,300", "0", "-5"):
+        check_markets(lambda r: r[0].update({column: wrong}), "must be a plain number above 0")
+    check_markets(lambda r: r[0].update({column: ""}), f"blank {column} needs an explanation")
+    check_markets(lambda r: r[0].update({column: "", f"{column}_source_url": "", "notes": "Not published."}), None)
+    check_markets(lambda r: r[0].update({f"{column}_source_url": ""}), f"no {column}_source_url")
+check_markets(lambda r: r[0].update(output_page=""), "no output_page")
 print("all tests passed")
