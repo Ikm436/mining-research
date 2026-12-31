@@ -24,6 +24,7 @@ These dig, build or rent equipment for miners. They sell no metal, so they are k
 | Folder | Company |
 |---|---|
 | NWH | NRW Holdings |
+| PRN | Perenti |
 
 ## What each company folder holds
 
