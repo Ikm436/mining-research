@@ -10,8 +10,8 @@ import csv
 import re
 import sys
 from collections import Counter
-from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 341
-from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 379 to check each pair covers the same thing
+from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 345
+from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 383 to check each pair covers the same thing
 from pathlib import Path  # finds files and folders. Used on line 17
 
 ROOT = Path(__file__).resolve().parent.parent  # the mining-research folder: this file's full address, then up twice. Used on lines 18 and 22
@@ -19,15 +19,15 @@ sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19
 from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 182-189
 from validate import COLUMNS, COMPANIES, DEBT, FINANCIAL, OPTIONAL, SCALE, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 415
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 343, 389 and 416
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 419
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 347, 393 and 420
 
 LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 26, 27 and 67
 TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 87 and 106
           "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
 METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 62, 82 and 84
          "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
-BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 62, 84, 85, 129 and 312
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 62, 84, 85, 129 and 316
         "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}
 PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 99
        "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # anything not listed is per t
@@ -38,7 +38,7 @@ FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "market
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 399, which saves the reason in std_note
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 403, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
@@ -308,7 +308,11 @@ def warnings(name, top, bottom, issues):
 
 
 def unit_warnings(price, cost):
-    """Bulk products only: wet tonnes weigh more than dry ones, so price and cost must match."""
+    """Say when a price and a cost don't cover the same things, or aren't per the same kind of tonne."""
+    # A price that includes shipping minus a cost that leaves it out looks like a bigger margin, like Metro Mining's 2021
+    if "includes ocean freight" in price["notes"].lower() and "leaves out ocean freight" in cost["notes"].lower():
+        return "price includes ocean freight but cost doesn't, so the margin looks high"
+    # Bulk products only: wet tonnes weigh more than dry ones, so price and cost must match
     if price["commodity"] not in BULK:
         return ""
     a, b = (next((p for p in r["basis"].split(", ") if p in ("wet", "dry")), None) for r in (price, cost))

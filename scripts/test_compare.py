@@ -197,9 +197,9 @@ assert minres[CAPEX, "2026"]["std_value"]  # a normal year still gets a number
 
 
 # price less cost, per product
-def unit_margins(commodity, price, cost, price_currency="USD"):
-    out = compare.compare([row("realised_price", "100", price, commodity, currency=price_currency),
-                           row("unit_cost", "60", cost, commodity, "C1 cost.")])
+def unit_margins(commodity, price, cost, price_currency="USD", price_notes="", cost_notes="C1 cost."):
+    out = compare.compare([row("realised_price", "100", price, commodity, price_notes, currency=price_currency),
+                           row("unit_cost", "60", cost, commodity, cost_notes)])
     return [(r["std_value"], r["std_unit"], r["std_note"], r["ratio_warning"]) for r in out[2:]]
 
 
@@ -208,6 +208,10 @@ assert unit_margins("iron ore", "per wmt", "per wmt sold")[0][3] == ""
 assert unit_margins("iron ore", "per dmt", "per wmt")[0][3] == "price is per dry tonne, cost is per wet tonne"
 assert "don't say" in unit_margins("iron ore", "per t", "per wmt")[0][3]
 assert unit_margins("gold", "per oz", "per oz", "AUD")[0][::2] == ("", "inputs are in different currencies")
+# the price includes shipping but the cost doesn't, like Metro Mining's bauxite in 2021
+freight = "Includes ocean freight.", "LEAVES OUT ocean freight (30.54)."
+assert "margin looks high" in unit_margins("bauxite", "per wmt", "per wmt", "USD", *freight)[0][3]
+assert unit_margins("bauxite", "per wmt", "per wmt", "USD", freight[0], freight[0])[0][3] == ""
 assert len(compare.compare([row("realised_price", "1", "per oz", "gold")])) == 1  # no cost, so no margin
 
 

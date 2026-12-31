@@ -1,6 +1,6 @@
 # mining-research
 
-Compares 21 listed mining companies over their last 5 reported financial years, using figures taken from their own filings. Every number has a link and a PDF page. Anything not published is left blank, never estimated.
+Compares 22 listed mining companies over their last 5 reported financial years, using figures taken from their own filings. Every number has a link and a PDF page. Anything not published is left blank, never estimated.
 
 ## Companies
 
@@ -8,15 +8,15 @@ Compares 21 listed mining companies over their last 5 reported financial years, 
 |---|---|---|---|
 | 29M | 29Metals | LUN | Lundin Mining |
 | ABX | Barrick Mining | MIN | Mineral Resources |
-| AEM | Agnico Eagle Mines | NEM | Newmont |
-| ANTO | Antofagasta | NIC | Nickel Industries |
-| BHP | BHP | NST | Northern Star Resources |
-| CIA | Champion Iron | RIO | Rio Tinto |
-| EVN | Evolution Mining | S32 | South32 |
-| FCX | Freeport-McMoRan | SCCO | Southern Copper |
-| FM | First Quantum Minerals | SFR | Sandfire Resources |
-| FMG | Fortescue | VALE | Vale |
-| KIO | Kumba Iron Ore |  |  |
+| AEM | Agnico Eagle Mines | MMI | Metro Mining |
+| ANTO | Antofagasta | NEM | Newmont |
+| BHP | BHP | NIC | Nickel Industries |
+| CIA | Champion Iron | NST | Northern Star Resources |
+| EVN | Evolution Mining | RIO | Rio Tinto |
+| FCX | Freeport-McMoRan | S32 | South32 |
+| FM | First Quantum Minerals | SCCO | Southern Copper |
+| FMG | Fortescue | SFR | Sandfire Resources |
+| KIO | Kumba Iron Ore | VALE | Vale |
 
 ### Mining contractors
 
