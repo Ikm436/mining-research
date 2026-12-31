@@ -1,6 +1,6 @@
 # mining-research
 
-Compares 20 listed mining companies over their last 5 reported financial years, using figures taken from their own filings. Every number has a link and a PDF page. Anything not published is left blank, never estimated.
+Compares 21 listed mining companies over their last 5 reported financial years, using figures taken from their own filings. Every number has a link and a PDF page. Anything not published is left blank, never estimated.
 
 ## Companies
 
@@ -14,8 +14,9 @@ Compares 20 listed mining companies over their last 5 reported financial years, 
 | CIA | Champion Iron | RIO | Rio Tinto |
 | EVN | Evolution Mining | S32 | South32 |
 | FCX | Freeport-McMoRan | SCCO | Southern Copper |
-| FMG | Fortescue | SFR | Sandfire Resources |
-| KIO | Kumba Iron Ore | VALE | Vale |
+| FM | First Quantum Minerals | SFR | Sandfire Resources |
+| FMG | Fortescue | VALE | Vale |
+| KIO | Kumba Iron Ore |  |  |
 
 ### Mining contractors
 

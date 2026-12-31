@@ -7,7 +7,7 @@ import mining_data
 from mining_data import about, customer_locations, formulas, get, lending_terms, load, load_services, mines
 
 rows = load()
-assert len({r["ticker"] for r in rows}) == 20
+assert len({r["ticker"] for r in rows}) == 21
 assert all(isinstance(r["fiscal_year"], int) for r in rows)
 
 [bhp] = load(ticker="BHP", metric="revenue", fiscal_year=2026)

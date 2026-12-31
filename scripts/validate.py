@@ -246,7 +246,7 @@ REGIONS = {"Africa", "Asia", "Europe", "Middle East", "North America", "South Am
            "Rest of North America", "Rest of Oceania", "Rest of South America", "Rest of Africa and Americas",
            "Other American countries", "Other Asian countries", "Other European countries", "Europe (excluding UK)",
            "Asia (excluding Greater China, Japan and South Korea)", "Asia, except Japan and China",
-           "Europe, except Germany", "Americas, except United States and Brazil", "Middle East, Africa, and Oceania"}
+           "Europe, except Germany", "Asia & Oceania", "Americas, except United States and Brazil", "Middle East, Africa, and Oceania"}
 GAP = "GAP TO REVENUE:"  # typed by hand in the notes of the markets row, to explain locations that don't add up to revenue
 
 
