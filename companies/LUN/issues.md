@@ -11,6 +11,8 @@
 - **2021 copper, 2021 gold and 2022 gold reserves are sums** of the mine lines. The company published only its attributable totals for those.
 - **Units change.** Gold production is in thousand ounces to 2023 and in ounces from 2024. Interest paid is in thousands to 2023 and in millions from 2024.
 - **Unit cost is per pound sold**, not produced.
+- **Debt for 2022 and 2023 covers more mines than EBITDA.** The debt, leases and cash of the mines sold later were never shown separately for those years, so they are included. EBITDA leaves those mines out.
+- **The debt limits are not published.** The 2025 report (p55) says the bank facility has financial tests but does not name them.
 
 ## Mines left out of the map
 
