@@ -68,12 +68,12 @@ Optional. All are balances at year-end, and positive.
 | total_debt | Loans, bonds and other borrowings on the balance sheet, current + non-current, without leases. Give the face value in `notes` if it differs. If leases can't be taken out, say so |
 | lease_liabilities | Current + non-current. The current part is sometimes inside another line, such as accounts payable, so check the lease note |
 | cash | Cash and cash equivalents, from the balance sheet. Say in `notes` if it includes deposits or restricted cash, and give any short-term investments or restricted cash shown on other lines |
-| debt_due_1y | Debt due within a year, without leases. Use a table without interest if there is one. Say in `notes` whether it includes future interest |
+| debt_due_1y | Debt due within a year, without leases. Use a table without interest if there is one. `notes` must start with `INCLUDES INTEREST` or `PRINCIPAL ONLY` |
 | debt_due_1_to_5y | The same, due after 1 year and within 5. Add the periods up if the filing splits them |
 | debt_due_after_5y | The same, due after 5 years |
 | undrawn_facilities | Loans agreed with lenders but not yet drawn. Say in `notes` if any can no longer be drawn, or if letters of credit have been taken off |
 
-`net_debt` stays the company's own figure. `compare.py` adds `net_debt_calculated` = `total_debt` + `lease_liabilities` - `cash`, so the two can differ.
+`net_debt` stays the company's own figure. `compare.py` adds `net_debt_calculated` = `total_debt` + `lease_liabilities` - `cash`, so the two can differ. If leases aren't published, leave `lease_liabilities` blank: the sum is then done without them, and `ratio_warning` says so.
 
 ## Operating metrics (by commodity)
 

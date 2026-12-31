@@ -101,7 +101,7 @@ def ratios(issues="", **changes):
 MARGIN, DEBT, COVER, CAPEX = ("ebitda_margin", "net_debt_to_ebitda", "ebitda_to_interest_paid",
                               "capex_to_operating_cash_flow")
 clean = ratios()
-assert {m: r["std_value"] for m, r in clean.items() if m != "net_debt_calculated"} == {
+assert {m: r["std_value"] for m, r in clean.items() if not m.startswith("net_debt_calculated")} == {
     "ebit": "600", "free_cash_flow": "300", MARGIN: "50", "ebit_margin": "30", "net_profit_margin": "10",
     "free_cash_flow_margin": "15", "cash_conversion": "60", DEBT: "0.5", COVER: "20",
     "ebit_to_interest_paid": "12", CAPEX: "0.5"}
@@ -134,6 +134,28 @@ assert owed(cash={"value": "900"})["net_debt_calculated"]["std_value"] == "-100"
 assert owed(cash={"value": ""})["net_debt_calculated"]["std_note"] == "missing cash"
 assert owed(cash={"currency": "AUD"})["net_debt_calculated"]["std_note"] == "inputs are in different currencies"
 assert clean["net_debt_calculated"]["std_note"] == "missing total debt and lease liabilities and cash"
+no_leases = owed(lease_liabilities={"value": ""})["net_debt_calculated"]  # leases not published, like Nickel Industries
+assert (no_leases["std_value"], no_leases["basis"]) == ("400", "leases excluded")
+assert no_leases["notes"] == "Calculated: total debt 700 - cash 300, USD million."
+assert no_leases["ratio_warning"] == compare.NO_LEASES
+assert owed(lease_liabilities={"value": ""}, cash={"value": ""})["net_debt_calculated"]["std_note"] == "missing cash"
+
+
+# the same net debt against EBITDA, with the same warnings as net_debt_to_ebitda
+def calculated(ebitda={}, **changes):
+    rows = {"total_debt": row("total_debt", "700"), "lease_liabilities": row("lease_liabilities", "100"),
+            "cash": row("cash", "300"), "ebitda": row("ebitda", "1000") | ebitda}
+    out = compare.compare([r | changes.get(m, {}) for m, r in rows.items()])
+    return next(r for r in out if r["metric"] == "net_debt_calculated_to_ebitda")
+
+
+assert (calculated()["std_value"], calculated()["std_unit"], calculated()["ratio_warning"]) == ("0.5", "x", "")
+assert calculated({"value": "-10"})["std_note"] == "EBITDA is zero or negative, so the result would mislead"
+assert calculated(cash={"value": ""})["std_note"] == "missing calculated net debt"
+assert calculated(lease_liabilities={"value": ""})["ratio_warning"] == compare.NO_LEASES
+assert "part of the year" in calculated({"flag": "partial_year"})["ratio_warning"]
+assert "share of equity accounted" in calculated({"notes": "Includes the share of associates."})["ratio_warning"]
+assert "continuing operations only" in calculated({"notes": "Continuing operations only."})["ratio_warning"]
 
 
 def warns(ratio, wanted, issues="", **changes):

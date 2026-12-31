@@ -54,21 +54,21 @@ NIC,group,group,2022,2022-12-31,cash,144.242357,million,USD,https://nickelindust
 NIC,group,group,2023,2023-12-31,cash,284.053495,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,42,,"Cash and cash equivalents. Leaves out term deposits and a cash reserve, shown on other lines."
 NIC,group,group,2024,2024-12-31,cash,210.953629,million,USD,https://nickelindustries.com/carbon/assets/0007e9/000005/Nickel-Industries-AR-2024.pdf,36,,"Cash and cash equivalents. Leaves out a cash reserve of 11514444, held for lenders."
 NIC,group,group,2025,2025-12-31,cash,323.327295,million,USD,https://nickelindustries.com/carbon/assets/0007ea/00000a/2025-Annual-Report.pdf,70,,"Cash and cash equivalents. Leaves out a cash reserve of 33435076, held for lenders."
-NIC,group,group,2021,2021-12-31,debt_due_1y,25.186096,million,USD,https://nickelindustries.com/carbon/assets/2022/04/Nickel-Mines-AR2021-1.pdf,61,,Includes future interest.
-NIC,group,group,2022,2022-12-31,debt_due_1y,43.625,million,USD,https://nickelindustries.com/carbon/assets/2023/05/Nickel-Metals-AR-2022-WEB.pdf,77,,Includes future interest.
-NIC,group,group,2023,2023-12-31,debt_due_1y,312.292393,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,78,,Includes future interest.
-NIC,group,group,2024,2024-12-31,debt_due_1y,212.063864,million,USD,https://nickelindustries.com/carbon/assets/0007e9/000005/Nickel-Industries-AR-2024.pdf,73,,Includes future interest.
-NIC,group,group,2025,2025-12-31,debt_due_1y,201.847173,million,USD,https://nickelindustries.com/carbon/assets/0007ea/00000a/2025-Annual-Report.pdf,109,,Includes future interest.
-NIC,group,group,2021,2021-12-31,debt_due_1_to_5y,358.447917,million,USD,https://nickelindustries.com/carbon/assets/2022/04/Nickel-Mines-AR2021-1.pdf,61,,Includes future interest. The table's periods were added up.
-NIC,group,group,2022,2022-12-31,debt_due_1_to_5y,614.465304,million,USD,https://nickelindustries.com/carbon/assets/2023/05/Nickel-Metals-AR-2022-WEB.pdf,77,,Includes future interest. The table's periods were added up.
-NIC,group,group,2023,2023-12-31,debt_due_1_to_5y,793.69396,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,78,,Includes future interest. The table's periods were added up.
-NIC,group,group,2024,2024-12-31,debt_due_1_to_5y,1107.67323,million,USD,https://nickelindustries.com/carbon/assets/0007e9/000005/Nickel-Industries-AR-2024.pdf,73,,Includes future interest. The table's periods were added up.
-NIC,group,group,2025,2025-12-31,debt_due_1_to_5y,1449.393737,million,USD,https://nickelindustries.com/carbon/assets/0007ea/00000a/2025-Annual-Report.pdf,109,,Includes future interest. The table's periods were added up.
-NIC,group,group,2021,2021-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/2022/04/Nickel-Mines-AR2021-1.pdf,61,,Shown as nil in the table.
-NIC,group,group,2022,2022-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/2023/05/Nickel-Metals-AR-2022-WEB.pdf,77,,Shown as nil in the table.
-NIC,group,group,2023,2023-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,78,,Shown as nil in the table.
-NIC,group,group,2024,2024-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/0007e9/000005/Nickel-Industries-AR-2024.pdf,73,,Shown as nil in the table.
-NIC,group,group,2025,2025-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/0007ea/00000a/2025-Annual-Report.pdf,109,,Shown as nil in the table.
+NIC,group,group,2021,2021-12-31,debt_due_1y,25.186096,million,USD,https://nickelindustries.com/carbon/assets/2022/04/Nickel-Mines-AR2021-1.pdf,61,,INCLUDES INTEREST.
+NIC,group,group,2022,2022-12-31,debt_due_1y,43.625,million,USD,https://nickelindustries.com/carbon/assets/2023/05/Nickel-Metals-AR-2022-WEB.pdf,77,,INCLUDES INTEREST.
+NIC,group,group,2023,2023-12-31,debt_due_1y,312.292393,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,78,,INCLUDES INTEREST.
+NIC,group,group,2024,2024-12-31,debt_due_1y,212.063864,million,USD,https://nickelindustries.com/carbon/assets/0007e9/000005/Nickel-Industries-AR-2024.pdf,73,,INCLUDES INTEREST.
+NIC,group,group,2025,2025-12-31,debt_due_1y,201.847173,million,USD,https://nickelindustries.com/carbon/assets/0007ea/00000a/2025-Annual-Report.pdf,109,,INCLUDES INTEREST.
+NIC,group,group,2021,2021-12-31,debt_due_1_to_5y,358.447917,million,USD,https://nickelindustries.com/carbon/assets/2022/04/Nickel-Mines-AR2021-1.pdf,61,,INCLUDES INTEREST. The table's periods were added up.
+NIC,group,group,2022,2022-12-31,debt_due_1_to_5y,614.465304,million,USD,https://nickelindustries.com/carbon/assets/2023/05/Nickel-Metals-AR-2022-WEB.pdf,77,,INCLUDES INTEREST. The table's periods were added up.
+NIC,group,group,2023,2023-12-31,debt_due_1_to_5y,793.69396,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,78,,INCLUDES INTEREST. The table's periods were added up.
+NIC,group,group,2024,2024-12-31,debt_due_1_to_5y,1107.67323,million,USD,https://nickelindustries.com/carbon/assets/0007e9/000005/Nickel-Industries-AR-2024.pdf,73,,INCLUDES INTEREST. The table's periods were added up.
+NIC,group,group,2025,2025-12-31,debt_due_1_to_5y,1449.393737,million,USD,https://nickelindustries.com/carbon/assets/0007ea/00000a/2025-Annual-Report.pdf,109,,INCLUDES INTEREST. The table's periods were added up.
+NIC,group,group,2021,2021-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/2022/04/Nickel-Mines-AR2021-1.pdf,61,,INCLUDES INTEREST. Shown as nil in the table.
+NIC,group,group,2022,2022-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/2023/05/Nickel-Metals-AR-2022-WEB.pdf,77,,INCLUDES INTEREST. Shown as nil in the table.
+NIC,group,group,2023,2023-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,78,,INCLUDES INTEREST. Shown as nil in the table.
+NIC,group,group,2024,2024-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/0007e9/000005/Nickel-Industries-AR-2024.pdf,73,,INCLUDES INTEREST. Shown as nil in the table.
+NIC,group,group,2025,2025-12-31,debt_due_after_5y,0,million,USD,https://nickelindustries.com/carbon/assets/0007ea/00000a/2025-Annual-Report.pdf,109,,INCLUDES INTEREST. Shown as nil in the table.
 NIC,group,group,2021,2021-12-31,undrawn_facilities,,,,,,,No undrawn loan is mentioned in the report.
 NIC,group,group,2022,2022-12-31,undrawn_facilities,,,,,,,No undrawn loan is mentioned in the report.
 NIC,group,group,2023,2023-12-31,undrawn_facilities,210.2,million,USD,https://nickelindustries.com/carbon/assets/0007e8/000005/Nickel-Industries-AR-2023.pdf,63,,Left to draw on a 400 million bank loan signed in October 2023.

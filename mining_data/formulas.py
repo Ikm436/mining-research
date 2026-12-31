@@ -101,6 +101,11 @@ def net_debt_to_ebitda(net_debt, ebitda):  # net debt to EBITDA = net debt / EBI
         return None
 
 
+def net_debt_calculated_to_ebitda(net_debt_calculated, ebitda):  # the same, using net_debt_calculated
+    """Fairer for comparing companies, because net debt is worked out the same way for each. None if EBITDA is zero or negative."""
+    return net_debt_to_ebitda(net_debt_calculated, ebitda)  # 500 / 1000 = 0.5 years
+
+
 def ebitda_to_interest_paid(ebitda, interest_paid):  # EBITDA to interest paid = EBITDA / interest paid
     """How many times EBITDA covers the interest. Higher is safer. None if no interest was paid."""
     if interest_paid:

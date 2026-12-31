@@ -10,8 +10,8 @@ import csv
 import re
 import sys
 from collections import Counter
-from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 345
-from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 383 to check each pair covers the same thing
+from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 352
+from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 398 to check each pair covers the same thing
 from pathlib import Path  # finds files and folders. Used on line 17
 
 ROOT = Path(__file__).resolve().parent.parent  # the mining-research folder: this file's full address, then up twice. Used on lines 18 and 22
@@ -19,15 +19,15 @@ sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19
 from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 182-189
 from validate import COLUMNS, COMPANIES, DEBT, FINANCIAL, OPTIONAL, SCALE, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 419
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 347, 393 and 420
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 440
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 354, 414 and 441
 
 LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 26, 27 and 67
 TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 87 and 106
           "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
 METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 62, 82 and 84
          "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
-BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 62, 84, 85, 129 and 316
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 62, 84, 85, 129 and 323
         "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}
 PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 99
        "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # anything not listed is per t
@@ -38,7 +38,7 @@ FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "market
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 403, which saves the reason in std_note
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 424, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
@@ -182,7 +182,7 @@ FINANCIAL_FORMULAS = {
     formulas.ebit: "", formulas.free_cash_flow: "", formulas.net_debt_calculated: "",
     formulas.ebitda_margin: "%", formulas.ebit_margin: "%", formulas.net_profit_margin: "%",
     formulas.free_cash_flow_margin: "%", formulas.cash_conversion: "%",
-    formulas.net_debt_to_ebitda: "x", formulas.ebitda_to_interest_paid: "x",
+    formulas.net_debt_to_ebitda: "x", formulas.net_debt_calculated_to_ebitda: "x", formulas.ebitda_to_interest_paid: "x",
     formulas.ebit_to_interest_paid: "x", formulas.capex_to_operating_cash_flow: "x",
 }
 UNIT_FORMULAS = {formulas.unit_margin: "", formulas.unit_margin_percent: "%"}
@@ -191,18 +191,21 @@ CALCULATED = {f.__name__ for f in FINANCIAL_FORMULAS | UNIT_FORMULAS | SHARE_FOR
 # Some formulas return None when the answer would mislead. This is the reason saved in std_note for each one.
 NO_ANSWER = {
     "net_debt_to_ebitda": "EBITDA is zero or negative, so the result would mislead",
+    "net_debt_calculated_to_ebitda": "EBITDA is zero or negative, so the result would mislead",
     "cash_conversion": "EBITDA is zero or negative, so the result would mislead",
     "capex_to_operating_cash_flow": "operating cash flow is zero or negative, so the result would mislead",
     "ebitda_to_interest_paid": "no interest was paid, so there is nothing to cover",
     "ebit_to_interest_paid": "no interest was paid, so there is nothing to cover",
 }
+NO_LEASES = "leases aren't published, so net debt leaves them out"
 SAME_SCOPE = "SAME SCOPE AS EBITDA"  # opens depreciation notes that already cover equity accounted units
 LABEL = {"ebitda": "EBITDA", "revenue": "revenue", "net_debt": "net debt", "capex": "capex",
          "interest_paid": "interest paid", "operating_cash_flow": "operating cash flow",
          "depreciation": "depreciation", "net_profit": "net profit", "ebit": "EBIT",
          "free_cash_flow": "free cash flow", "realised_price": "realised price",
          "unit_cost": "unit cost", "unit_margin": "unit margin", "commodity_revenue": "commodity revenue",
-         "total_debt": "total debt", "lease_liabilities": "lease liabilities", "cash": "cash"}
+         "total_debt": "total debt", "lease_liabilities": "lease liabilities", "cash": "cash",
+         "net_debt_calculated": "calculated net debt"}
 
 
 def leases(notes, issues=""):
@@ -255,21 +258,25 @@ def warnings(name, top, bottom, issues):
         out.append(f"different mines: {LABEL[top['metric']]} covers '{mines[0]}', "
                    f"{LABEL[bottom['metric']]} '{mines[1]}'")
 
-    if name == "net_debt_to_ebitda":
-        debt = leases(note["net_debt"], issues)
-        if debt == "leases excluded":
-            out.append("net debt excludes leases; most companies here include them")
-        elif debt != "leases included":
-            out.append("the notes don't say if net debt includes leases")
+    if name in ("net_debt_to_ebitda", "net_debt_calculated_to_ebitda"):
+        if name == "net_debt_to_ebitda":
+            debt = "net_debt"  # the company's own figure, so check if it counts leases
+            counted = leases(note[debt], issues)
+            if counted == "leases excluded":
+                out.append("net debt excludes leases; most companies here include them")
+            elif counted != "leases included":
+                out.append("the notes don't say if net debt includes leases")
+        else:
+            debt = "total_debt"  # ours always adds leases, so check the notes of the debt it starts from
         if scope(note["ebitda"]) == "continuing":
-            if "held for sale" in note["net_debt"]:
+            if "held for sale" in note[debt]:
                 out.append("net debt includes businesses held for sale, EBITDA doesn't")
-            elif scope(note["net_debt"]) is None:
+            elif scope(note[debt]) is None:
                 out.append("EBITDA is continuing operations only; the net debt notes don't say")
         if rows["ebitda"]["flag"] == "partial_year" or re.search(
                 r"(?i)months only|\bfrom \d+ \w+ \d{4}|until (its|their) sale", note["ebitda"]):
             out.append("EBITDA covers a mine owned for part of the year, net debt is at year-end")
-        if rows["net_debt"]["unit"] == "billion":
+        if rows[debt]["unit"] == "billion":
             out.append("net debt is rounded: published in billions only")
     if "interest_paid" in note:
         interest = note["interest_paid"]
@@ -348,12 +355,17 @@ def formula_rows(rows, issues):
                 k: some[k] for k in ("ticker", "commodity", "asset", "fiscal_year", "period_end")}
             row |= {"metric": name, "std_unit": unit}
             sources[name] = list(dict.fromkeys(s for m in needs for s in sources.get(m, [])))
+            if name == "net_debt_calculated_to_ebitda":  # cash and leases cover the same businesses as the debt, so check that one
+                sources[name] = ["total_debt", "ebitda"]
             out.append(row)
             table[name] = row
             if name == "net_debt_to_ebitda" and inputs[0]:
                 row["basis"] = inputs[0]["basis"]
             if formula in UNIT_FORMULAS:
                 row["cost_basis"] = table["unit_cost"]["cost_basis"]
+            no_leases = name == "net_debt_calculated" and inputs[1] and not inputs[1]["value"]
+            if no_leases:  # not published, like Nickel Industries: leave them out and say so
+                inputs[1] = inputs[1] | {"std_value": "0", "std_unit": inputs[0]["std_unit"]}
             missing = [LABEL[m] for m, r in zip(needs, inputs) if not r or not r["std_value"]]
             if missing:
                 row["std_note"] = f"missing {' and '.join(missing)}"
@@ -376,12 +388,21 @@ def formula_rows(rows, issues):
             if name == "net_debt_calculated":  # the only one that adds: debt + leases - cash
                 sums = f"{parts[0]} + {parts[1]} - {parts[2]}"
                 row["basis"] = "leases included"
+                if no_leases:
+                    sums = f"{parts[0]} - {parts[2]}"
+                    row["basis"] = "leases excluded"
             row["notes"] = f"Calculated: {sums}, {inputs[0]['std_unit']}."
             if formula in UNIT_FORMULAS:
                 row["ratio_warning"] = unit_warnings(table["realised_price"], table["unit_cost"])
             else:
                 found = [w for a, b in combinations(sources[name], 2)
                          for w in warnings(name, table[a], table[b], issues)]
+                if no_leases:
+                    found.append(NO_LEASES)
+                if name == "net_debt_calculated_to_ebitda":  # built on that row, so it has the same gap
+                    row["basis"] = inputs[0]["basis"]
+                    if NO_LEASES in inputs[0]["ratio_warning"]:
+                        found.append(NO_LEASES)
                 row["ratio_warning"] = "; ".join(dict.fromkeys(found))
     return out
 
