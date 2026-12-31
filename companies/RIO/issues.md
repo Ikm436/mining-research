@@ -59,3 +59,9 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 - **The last place was a close call.** Pannawonica's output was worth roughly US$1,260 million and Rio's share of Iron Ore Company of Canada's 1,210. They are within about 10%, so Iron Ore Company of Canada was chosen because Canada wasn't on the list. Sangaredi came to about 1,060. These are rough figures used only to choose the mines.
 - **Hamersley is one row for 12 mines.** Rio publishes output for the group and for only one mine in it, Yandicoogina (42.8 Mt).
 - **Not considered:** borates, titanium, lithium brines, salt and diamonds. They aren't commodities in `data.csv`.
+
+## Debt
+
+- **Undrawn loans in 2024 are unusually high.** 7,000 of the 15,238 is a bridge loan that could only be used to buy Arcadium Lithium. It was drawn and repaid in March 2025.
+- **`net_debt_calculated` is higher than `net_debt`.** Rio subtracts easily sold investments and counts the value of currency and interest rate swaps. The project's rule leaves both out.
+- **Oyu Tolgoi's project loans are counted in full**, though Rio owns 66% of the mine. Its EBITDA is also counted in full.
