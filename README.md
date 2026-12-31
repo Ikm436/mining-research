@@ -26,6 +26,7 @@ These dig, build or rent equipment for miners. They sell no metal, so they are k
 | NWH | NRW Holdings |
 | PRN | Perenti |
 | MAH | Macmahon |
+| EHL | Emeco |
 
 ## What each company folder holds
 
