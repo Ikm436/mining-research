@@ -29,7 +29,7 @@ def _filtered(name, filters):  # the rows of one data file that match what you t
             wanted = set(wanted)
         else:  # one value: put it in a set by itself
             wanted = {wanted}
-        real_values = {row[column] for row in rows}  # every value in this column, e.g. all 24 tickers
+        real_values = {row[column] for row in rows}  # every value in this column, e.g. all 25 tickers
         unknown = wanted - real_values  # what you asked for minus what's real; anything left is a mistake
         if unknown:  # true only if something is left over
             raise ValueError(f"no {column} {', '.join(map(repr, unknown))} in the data")  # stop and list the values that don't exist
