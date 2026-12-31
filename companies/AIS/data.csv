@@ -1,0 +1,268 @@
+ticker,commodity,asset,fiscal_year,period_end,metric,value,unit,currency,source_url,page,flag,notes
+AIS,group,group,2022,2022-06-30,revenue,386587,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,82,,
+AIS,group,group,2023,2023-06-30,revenue,612490,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,102,,Includes the Round Oak mines (Mt Colin and Jaguar) from 1 July 2022.
+AIS,group,group,2024,2024-06-30,revenue,540020,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,106,,Jaguar stopped in September 2023.
+AIS,group,group,2025,2025-06-30,revenue,577058,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,101,,Mt Colin's last ore was processed in the March 2025 quarter.
+AIS,group,group,2026,2026-06-30,revenue,702769,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,133,,Tritton and Cracow only.
+AIS,group,group,2022,2022-06-30,ebitda,93652,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,"The company's 'Adjusted EBITDA', non-IFRS. Leaves out currency moves, impairments and deal costs. Its plain EBITDA was 86331."
+AIS,group,group,2023,2023-06-30,ebitda,32014,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,"The company's 'Adjusted EBITDA', non-IFRS. Leaves out currency moves, impairments and deal costs. Its plain EBITDA was 19328."
+AIS,group,group,2024,2024-06-30,ebitda,107039,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,83,,"The company's 'Adjusted EBITDA', non-IFRS. Leaves out currency moves, impairments and deal costs, and the cost of looking after shut mines. Its plain EBITDA was 91879."
+AIS,group,group,2025,2025-06-30,ebitda,179599,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,78,,"The company's 'Adjusted EBITDA', non-IFRS. Leaves out currency moves, impairments and deal costs, and the cost of looking after shut mines. Its plain EBITDA was 160486."
+AIS,group,group,2026,2026-06-30,ebitda,318192,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,85,,"The company's 'Adjusted EBITDA', non-IFRS. Leaves out currency moves, impairments and deal costs, and the cost of looking after shut mines. Its plain EBITDA was 290222."
+AIS,group,group,2022,2022-06-30,depreciation,74334,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,From the EBITDA reconciliation.
+AIS,group,group,2023,2023-06-30,depreciation,150571,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,From the EBITDA reconciliation.
+AIS,group,group,2024,2024-06-30,depreciation,94632,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,83,,From the EBITDA reconciliation.
+AIS,group,group,2025,2025-06-30,depreciation,91208,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,78,,From the EBITDA reconciliation.
+AIS,group,group,2026,2026-06-30,depreciation,139936,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,85,,From the EBITDA reconciliation.
+AIS,group,group,2022,2022-06-30,operating_cash_flow,93000,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,85,,After 2871 of interest and finance costs paid.
+AIS,group,group,2023,2023-06-30,operating_cash_flow,59299,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,105,,After 3944 of interest and finance costs paid.
+AIS,group,group,2024,2024-06-30,operating_cash_flow,62542,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,109,,After 12249 of interest and finance costs paid.
+AIS,group,group,2025,2025-06-30,operating_cash_flow,130890,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,104,,After 18319 of interest and finance costs paid.
+AIS,group,group,2026,2026-06-30,operating_cash_flow,275648,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,136,,After 19232 of interest and finance costs paid.
+AIS,group,group,2022,2022-06-30,capex,95056,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,85,,"Line item: 'Payments for property, plant and equipment and mine properties'. Leaves out exploration of 22377."
+AIS,group,group,2023,2023-06-30,capex,125269,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,105,,"Line item: 'Payments for property, plant and equipment and mine properties'. Leaves out exploration of 24552."
+AIS,group,group,2024,2024-06-30,capex,78675,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,109,,"Line item: 'Payments for property, plant and equipment and mine properties'. Leaves out exploration of 14807."
+AIS,group,group,2025,2025-06-30,capex,80992,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,104,,"Line item: 'Payments for property, plant and equipment and mine properties'. Leaves out exploration of 17196."
+AIS,group,group,2026,2026-06-30,capex,156552,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,136,,"Line item: 'Payments for property, plant and equipment and mine properties'. Leaves out exploration of 21574."
+AIS,group,group,2022,2022-06-30,net_debt,-122218,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,108,,The company's own figure: borrowings and leases less cash. INCLUDES LEASES. Negative means more cash than debt.
+AIS,group,group,2023,2023-06-30,net_debt,5278,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,128,,The company's own figure: borrowings and leases less cash. INCLUDES LEASES.
+AIS,group,group,2024,2024-06-30,net_debt,36909,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,129,,The company's own figure: borrowings and leases less cash. INCLUDES LEASES.
+AIS,group,group,2025,2025-06-30,net_debt,27185,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,123,,The company's own figure: borrowings and leases less cash. INCLUDES LEASES.
+AIS,group,group,2026,2026-06-30,net_debt,-152907,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,157,,The company's own figure: borrowings and leases less cash. INCLUDES LEASES. Negative means more cash than debt.
+AIS,group,group,2022,2022-06-30,interest_paid,2871,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,85,,"Line item: 'Interest and other finance costs paid', in operating cash flow."
+AIS,group,group,2023,2023-06-30,interest_paid,3944,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,105,,"Line item: 'Interest and other finance costs paid', in operating cash flow."
+AIS,group,group,2024,2024-06-30,interest_paid,12249,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,109,,"Line item: 'Interest and other finance costs paid', in operating cash flow."
+AIS,group,group,2025,2025-06-30,interest_paid,18319,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,104,,"Line item: 'Interest and other finance costs paid', in operating cash flow."
+AIS,group,group,2026,2026-06-30,interest_paid,19232,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,136,,"Line item: 'Interest and other finance costs paid', in operating cash flow."
+AIS,group,group,2022,2022-06-30,net_profit,6010,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,82,,No minority owners.
+AIS,group,group,2023,2023-06-30,net_profit,-139754,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,102,,No minority owners.
+AIS,group,group,2024,2024-06-30,net_profit,-24258,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,106,,No minority owners.
+AIS,group,group,2025,2025-06-30,net_profit,45202,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,101,,No minority owners. No income tax was charged.
+AIS,group,group,2026,2026-06-30,net_profit,178539,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,133,,No minority owners. Includes a tax benefit of 51527.
+AIS,group,group,2022,2022-06-30,total_debt,358,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,83,,"Current 41 + non-current 317. Leaves out leases, and payments still owed for past purchases of mines."
+AIS,group,group,2023,2023-06-30,total_debt,320,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,103,,"Current 39 + non-current 281. Leaves out leases, and payments still owed for past purchases of mines."
+AIS,group,group,2024,2024-06-30,total_debt,40609,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,107,,"Current 42 + non-current 40567. Leaves out leases, and payments still owed for past purchases of mines."
+AIS,group,group,2025,2025-06-30,total_debt,41206,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,102,,"Current 46 + non-current 41160. Leaves out leases, and payments still owed for past purchases of mines."
+AIS,group,group,2026,2026-06-30,total_debt,193,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,134,,"Current 49 + non-current 144. Leaves out leases, and payments still owed for past purchases of mines. A shareholder loan of 40000 was repaid in November 2025."
+AIS,group,group,2022,2022-06-30,lease_liabilities,15474,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,83,,Current 6173 + non-current 9301.
+AIS,group,group,2023,2023-06-30,lease_liabilities,24491,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,103,,Current 10253 + non-current 14238.
+AIS,group,group,2024,2024-06-30,lease_liabilities,21061,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,107,,Current 11693 + non-current 9368.
+AIS,group,group,2025,2025-06-30,lease_liabilities,14180,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,102,,Current 6905 + non-current 7275.
+AIS,group,group,2026,2026-06-30,lease_liabilities,11820,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,134,,Current 7339 + non-current 4481.
+AIS,group,group,2022,2022-06-30,cash,138050,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,83,,No restricted cash.
+AIS,group,group,2023,2023-06-30,cash,19533,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,103,,Leaves out 45 of restricted cash held for mine clean-up bonds.
+AIS,group,group,2024,2024-06-30,cash,24761,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,107,,Leaves out 10006 of restricted cash held for mine clean-up bonds.
+AIS,group,group,2025,2025-06-30,cash,28201,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,102,,Leaves out 17677 of restricted cash held for mine clean-up bonds.
+AIS,group,group,2026,2026-06-30,cash,164920,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,134,,Leaves out 17679 of restricted cash held for mine clean-up bonds.
+AIS,group,group,2022,2022-06-30,debt_due_1y,56,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,112,,INCLUDES INTEREST. Leaves out leases.
+AIS,group,group,2023,2023-06-30,debt_due_1y,62,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,132,,INCLUDES INTEREST. Leaves out leases.
+AIS,group,group,2024,2024-06-30,debt_due_1y,6210,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,127,,INCLUDES INTEREST. Leaves out leases. Loans 64 + shareholder loan 6146.
+AIS,group,group,2025,2025-06-30,debt_due_1y,6045,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,126,,INCLUDES INTEREST. Leaves out leases. Loans 64 + shareholder loan 5981.
+AIS,group,group,2026,2026-06-30,debt_due_1y,64,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,161,,INCLUDES INTEREST. Leaves out leases.
+AIS,group,group,2022,2022-06-30,debt_due_1_to_5y,222,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,112,,INCLUDES INTEREST. Leaves out leases.
+AIS,group,group,2023,2023-06-30,debt_due_1_to_5y,335,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,132,,INCLUDES INTEREST. Leaves out leases.
+AIS,group,group,2024,2024-06-30,debt_due_1_to_5y,45063,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,127,,INCLUDES INTEREST. Leaves out leases. Loans 291 + shareholder loan 44772.
+AIS,group,group,2025,2025-06-30,debt_due_1_to_5y,45009,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,126,,INCLUDES INTEREST. Leaves out leases. Loans 228 + shareholder loan 44781.
+AIS,group,group,2026,2026-06-30,debt_due_1_to_5y,161,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,161,,INCLUDES INTEREST. Leaves out leases.
+AIS,group,group,2022,2022-06-30,debt_due_after_5y,146,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,112,,INCLUDES INTEREST. Leaves out leases.
+AIS,group,group,2023,2023-06-30,debt_due_after_5y,0,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,132,,INCLUDES INTEREST. Leaves out leases. The table shows none.
+AIS,group,group,2024,2024-06-30,debt_due_after_5y,0,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,127,,INCLUDES INTEREST. Leaves out leases. The table shows none.
+AIS,group,group,2025,2025-06-30,debt_due_after_5y,0,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,126,,INCLUDES INTEREST. Leaves out leases. The table shows none.
+AIS,group,group,2026,2026-06-30,debt_due_after_5y,0,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,161,,INCLUDES INTEREST. Leaves out leases. The table shows none.
+AIS,group,group,2022,2022-06-30,undrawn_facilities,20000,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,101,,"Working capital loan. Leaves out bank guarantees for mine clean-up bonds, which can't be drawn as cash."
+AIS,group,group,2023,2023-06-30,undrawn_facilities,20000,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,122,,"Working capital loan. It ended soon after year-end, when a shareholder loan replaced it. Leaves out bank guarantees for mine clean-up bonds, which can't be drawn as cash."
+AIS,group,group,2024,2024-06-30,undrawn_facilities,10000,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,119,,"Shareholder loan. Leaves out bank guarantees for mine clean-up bonds, which can't be drawn as cash."
+AIS,group,group,2025,2025-06-30,undrawn_facilities,10000,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,119,,"Shareholder loan. Leaves out bank guarantees for mine clean-up bonds, which can't be drawn as cash."
+AIS,group,group,2026,2026-06-30,undrawn_facilities,0,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,152,,"The only loan was repaid and cancelled in November 2025. Leaves out bank guarantees for mine clean-up bonds, which can't be drawn as cash."
+AIS,copper,group,2022,2022-06-30,production,18581,t contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10,,"After processing losses, in concentrate. Tritton was the only copper mine."
+AIS,copper,group,2023,2023-06-30,production,27.4,kt contained,,https://clients3.weblink.com.au/pdf/AIS/02692510.pdf,1,,"After processing losses, in concentrate. Includes the Round Oak mines (Mt Colin and Jaguar) from 1 July 2022."
+AIS,copper,group,2024,2024-06-30,production,27.2,kt contained,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,1,,"After processing losses, in concentrate."
+AIS,copper,group,2025,2025-06-30,production,24.9,kt contained,,https://minedocs.com/30/Aeris_Resources-QR-06302025.pdf,1,,"After processing losses, in concentrate."
+AIS,copper,group,2026,2026-06-30,production,23.0,kt contained,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,1,,"After processing losses, in concentrate. Tritton was the only copper mine."
+AIS,copper,Tritton,2022,2022-06-30,production,18581,t contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10,,"100% owned. After processing losses, in concentrate."
+AIS,copper,Tritton,2023,2023-06-30,production,17205,t contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10,,"100% owned. After processing losses, in concentrate."
+AIS,copper,Tritton,2024,2024-06-30,production,19749,t contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,10,,"100% owned. After processing losses, in concentrate."
+AIS,copper,Tritton,2025,2025-06-30,production,19.4,kt contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,8,,"100% owned. After processing losses, in concentrate."
+AIS,copper,Tritton,2026,2026-06-30,production,23.0,kt contained,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,3,,"100% owned. After processing losses, in concentrate."
+AIS,copper,North Queensland (Mt Colin),2023,2023-06-30,production,7110,t contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,16,,100% owned from 1 July 2022.
+AIS,copper,North Queensland (Mt Colin),2024,2024-06-30,production,6.8,kt contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,18,,100% owned.
+AIS,copper,North Queensland (Mt Colin),2025,2025-06-30,production,5.5,kt contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,16,,100% owned. Mining ended in November 2024.
+AIS,copper,Jaguar,2023,2023-06-30,production,3057,t contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,18,,100% owned from 1 July 2022. A by-product of zinc.
+AIS,copper,Jaguar,2024,2024-06-30,production,0.6,kt contained,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,12,,100% owned. A by-product of zinc. Shut in September 2023.
+AIS,copper,group,2022,2022-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,copper,group,2023,2023-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,copper,group,2024,2024-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,copper,group,2025,2025-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,copper,group,2026,2026-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,copper,Tritton,2022,2022-06-30,grade,1.30,% Cu,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10,,Milled grade.
+AIS,copper,Tritton,2023,2023-06-30,grade,1.34,% Cu,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10,,Milled grade.
+AIS,copper,Tritton,2024,2024-06-30,grade,1.71,% Cu,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,10,,Milled grade.
+AIS,copper,Tritton,2025,2025-06-30,grade,1.79,% Cu,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,8,,Milled grade.
+AIS,copper,Tritton,2026,2026-06-30,grade,1.77,% Cu,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,3,,Milled grade.
+AIS,copper,North Queensland (Mt Colin),2023,2023-06-30,grade,2.18,% Cu,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,16,,Milled grade.
+AIS,copper,North Queensland (Mt Colin),2024,2024-06-30,grade,2.11,% Cu,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,16,,Milled grade.
+AIS,copper,North Queensland (Mt Colin),2025,2025-06-30,grade,1.94,% Cu,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,16,,Milled grade.
+AIS,copper,group,2022,2022-06-30,unit_cost,,,,,,,"Published by mine only. See the mine rows. The company's group AISC is per pound of copper equivalent, which mixes in gold."
+AIS,copper,group,2023,2023-06-30,unit_cost,,,,,,,"Published by mine only. See the mine rows. The company's group AISC is per pound of copper equivalent, which mixes in gold."
+AIS,copper,group,2024,2024-06-30,unit_cost,,,,,,,"Published by mine only. See the mine rows. The company's group AISC is per pound of copper equivalent, which mixes in gold."
+AIS,copper,group,2025,2025-06-30,unit_cost,,,,,,,"Published by mine only. See the mine rows. The company's group AISC is per pound of copper equivalent, which mixes in gold."
+AIS,copper,group,2026,2026-06-30,unit_cost,,,,,,,"Published by mine only. See the mine rows. The company's group AISC is per pound of copper equivalent, which mixes in gold."
+AIS,copper,Tritton,2022,2022-06-30,unit_cost,5.10,per lb copper,AUD,https://clients3.weblink.com.au/pdf/AIS/02547195.pdf,3,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,Tritton,2023,2023-06-30,unit_cost,5.98,per lb copper,AUD,https://clients3.weblink.com.au/pdf/AIS/02692510.pdf,3,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,Tritton,2024,2024-06-30,unit_cost,5.51,per lb copper,AUD,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,3,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,Tritton,2025,2025-06-30,unit_cost,5.37,per lb copper,AUD,https://minedocs.com/30/Aeris_Resources-QR-06302025.pdf,3,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,Tritton,2026,2026-06-30,unit_cost,4.17,per lb copper,AUD,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,3,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,North Queensland (Mt Colin),2023,2023-06-30,unit_cost,4.38,per lb copper,AUD,https://clients3.weblink.com.au/pdf/AIS/02692510.pdf,10,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,North Queensland (Mt Colin),2024,2024-06-30,unit_cost,4.64,per lb copper,AUD,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,10,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,North Queensland (Mt Colin),2025,2025-06-30,unit_cost,3.40,per lb copper,AUD,https://minedocs.com/30/Aeris_Resources-QR-06302025.pdf,10,,"AISC, NET of by-product credits (gold and silver). Per pound of copper produced. No C1 is published. Unaudited."
+AIS,copper,group,2022,2022-06-30,realised_price,,,,,,,Published for Tritton only. See the mine rows.
+AIS,copper,group,2023,2023-06-30,realised_price,,,,,,,Published for Tritton only. See the mine rows.
+AIS,copper,group,2024,2024-06-30,realised_price,,,,,,,Published for Tritton only. See the mine rows.
+AIS,copper,group,2025,2025-06-30,realised_price,,,,,,,Published for Tritton only. See the mine rows.
+AIS,copper,group,2026,2026-06-30,realised_price,,,,,,,Published for Tritton only. See the mine rows.
+AIS,copper,Tritton,2022,2022-06-30,realised_price,12931,per t copper,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,"Average price received by Tritton, as the annual report gives it."
+AIS,copper,Tritton,2023,2023-06-30,realised_price,11045,per t copper,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,"Average price received by Tritton, as the annual report gives it."
+AIS,copper,Tritton,2024,2024-06-30,realised_price,13365,per t copper,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,82,,"Average price received by Tritton, as the annual report gives it."
+AIS,copper,Tritton,2025,2025-06-30,realised_price,14164,per t copper,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,77,,"Average price received by Tritton, as the annual report gives it."
+AIS,copper,Tritton,2026,2026-06-30,realised_price,17794,per t copper,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,84,,"Average price received by Tritton, as the annual report gives it."
+AIS,copper,group,2022,2022-06-30,reserves,270,kt contained,,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,30,,"Ore Reserves at 30 June 2022. INCLUDES mines bought on 1 July 2022, the day after year-end. All 100% owned. Most is at Stockman, a project not yet built. The mines already owned, Tritton and Cracow, had 67."
+AIS,copper,group,2023,2023-06-30,reserves,265,kt contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,26,,"Ore Reserves at 31 December 2022, the latest in the 2023 report. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,copper,group,2024,2024-06-30,reserves,245,kt contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,28,,"Ore Reserves at 31 December 2023, the latest in the 2024 report. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,copper,group,2025,2025-06-30,reserves,249,kt contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,23,,"Ore Reserves at 31 December 2024, the latest in the 2025 report. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,copper,group,2026,2026-06-30,reserves,350,kt contained,,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,28,,"Ore Reserves at 30 June 2026. INCLUDES Mallee Bull, bought on 1 July 2026, the day after year-end. All 100% owned. Rounded to two digits by the company."
+AIS,copper,group,2022,2022-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,copper,group,2023,2023-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,copper,group,2024,2024-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,copper,group,2025,2025-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,copper,group,2026,2026-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,copper,group,2022,2022-06-30,commodity_revenue,246104,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,86,,"INCLUDES BY-PRODUCTS: sales of copper concentrate, with the gold and silver in it. Tritton only."
+AIS,copper,group,2023,2023-06-30,commodity_revenue,316307,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,107,,"INCLUDES BY-PRODUCTS: sales of copper concentrate, with the gold and silver in it. Tritton 208659 + North Queensland 107648. Leaves out Jaguar's 166007, sales of zinc and copper concentrate that aren't split."
+AIS,copper,group,2024,2024-06-30,commodity_revenue,369387,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,111,,"INCLUDES BY-PRODUCTS: sales of copper concentrate, with the gold and silver in it. Tritton 272396 + North Queensland 96991. Leaves out Jaguar's 23379, which isn't split."
+AIS,copper,group,2025,2025-06-30,commodity_revenue,378358,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,106,,"INCLUDES BY-PRODUCTS: sales of copper concentrate, with the gold and silver in it. Tritton 303089 + North Queensland 75269."
+AIS,copper,group,2026,2026-06-30,commodity_revenue,467393,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,138,,"INCLUDES BY-PRODUCTS: sales of copper concentrate, with the gold and silver in it. Tritton only."
+AIS,gold,group,2022,2022-06-30,production,58232,oz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10; 14,,Cracow 53920 + Tritton 4312.
+AIS,gold,group,2023,2023-06-30,production,59.6,koz contained,,https://clients3.weblink.com.au/pdf/AIS/02692510.pdf,1,,After processing losses. Includes the Round Oak mines (Mt Colin and Jaguar) from 1 July 2022.
+AIS,gold,group,2024,2024-06-30,production,55.3,koz contained,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,1,,After processing losses.
+AIS,gold,group,2025,2025-06-30,production,55.2,koz contained,,https://minedocs.com/30/Aeris_Resources-QR-06302025.pdf,1,,After processing losses.
+AIS,gold,group,2026,2026-06-30,production,49.0,koz contained,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,1,,After processing losses.
+AIS,gold,Cracow,2022,2022-06-30,production,53920,oz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,14,,100% owned.
+AIS,gold,Cracow,2023,2023-06-30,production,48221,oz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,14,,100% owned.
+AIS,gold,Cracow,2024,2024-06-30,production,45.7,koz contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,14,,100% owned.
+AIS,gold,Cracow,2025,2025-06-30,production,45.1,koz contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,13,,100% owned.
+AIS,gold,Cracow,2026,2026-06-30,production,40.6,koz contained,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,8,,100% owned.
+AIS,gold,Tritton,2022,2022-06-30,production,4312,oz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10,,100% owned. A by-product of copper.
+AIS,gold,Tritton,2023,2023-06-30,production,4582,oz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,10,,100% owned. A by-product of copper.
+AIS,gold,Tritton,2024,2024-06-30,production,4899,oz contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,10,,100% owned. A by-product of copper.
+AIS,gold,Tritton,2025,2025-06-30,production,6.1,koz contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,8,,100% owned. A by-product of copper.
+AIS,gold,Tritton,2026,2026-06-30,production,8.4,koz contained,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,3,,100% owned. A by-product of copper.
+AIS,gold,North Queensland (Mt Colin),2023,2023-06-30,production,3852,oz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,16,,100% owned. A by-product of copper.
+AIS,gold,North Queensland (Mt Colin),2024,2024-06-30,production,4.3,koz contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,16,,100% owned. A by-product of copper.
+AIS,gold,North Queensland (Mt Colin),2025,2025-06-30,production,4.0,koz contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,16,,100% owned. A by-product of copper.
+AIS,gold,Jaguar,2023,2023-06-30,production,2958,oz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,18,,100% owned from 1 July 2022. A by-product of zinc.
+AIS,gold,Jaguar,2024,2024-06-30,production,0.4,koz contained,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,12,,100% owned. A by-product of zinc. Shut in September 2023.
+AIS,gold,group,2022,2022-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,gold,group,2023,2023-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,gold,group,2024,2024-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,gold,group,2025,2025-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,gold,group,2026,2026-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,gold,Cracow,2022,2022-06-30,grade,2.80,g/t,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,14,,Milled grade.
+AIS,gold,Cracow,2023,2023-06-30,grade,2.50,g/t,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,14,,Milled grade.
+AIS,gold,Cracow,2024,2024-06-30,grade,2.65,g/t,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,14,,Milled grade.
+AIS,gold,Cracow,2025,2025-06-30,grade,2.51,g/t,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,13,,Milled grade.
+AIS,gold,Cracow,2026,2026-06-30,grade,2.21,g/t,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,8,,Milled grade.
+AIS,gold,group,2022,2022-06-30,unit_cost,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2023,2023-06-30,unit_cost,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2024,2024-06-30,unit_cost,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2025,2025-06-30,unit_cost,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2026,2026-06-30,unit_cost,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,Cracow,2022,2022-06-30,unit_cost,1911,per oz gold,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,4,,"AISC, NET of by-product credits (silver). Per ounce of gold sold. No C1 is published. Unaudited."
+AIS,gold,Cracow,2023,2023-06-30,unit_cost,2326,per oz gold,AUD,https://clients3.weblink.com.au/pdf/AIS/02692510.pdf,7,,"AISC, NET of by-product credits (silver). Per ounce of gold sold. No C1 is published. Unaudited."
+AIS,gold,Cracow,2024,2024-06-30,unit_cost,2496,per oz gold,AUD,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,6,,"AISC, NET of by-product credits (silver). Per ounce of gold sold. No C1 is published. Unaudited."
+AIS,gold,Cracow,2025,2025-06-30,unit_cost,2795,per oz gold,AUD,https://minedocs.com/30/Aeris_Resources-QR-06302025.pdf,7,,"AISC, NET of by-product credits (silver). Per ounce of gold sold. No C1 is published. Unaudited."
+AIS,gold,Cracow,2026,2026-06-30,unit_cost,3549,per oz gold,AUD,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,8,,"AISC, NET of by-product credits (silver). Per ounce of gold sold. No C1 is published. Unaudited."
+AIS,gold,group,2022,2022-06-30,realised_price,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2023,2023-06-30,realised_price,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2024,2024-06-30,realised_price,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2025,2025-06-30,realised_price,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,group,2026,2026-06-30,realised_price,,,,,,,Published for Cracow only. See the mine rows.
+AIS,gold,Cracow,2022,2022-06-30,realised_price,2539,per oz gold,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,"Average price received by Cracow, as the annual report gives it."
+AIS,gold,Cracow,2023,2023-06-30,realised_price,2698,per oz gold,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,79,,"Average price received by Cracow, as the annual report gives it."
+AIS,gold,Cracow,2024,2024-06-30,realised_price,3174,per oz gold,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,82,,"Average price received by Cracow, as the annual report gives it."
+AIS,gold,Cracow,2025,2025-06-30,realised_price,4332,per oz gold,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,77,,"Average price received by Cracow, as the annual report gives it."
+AIS,gold,Cracow,2026,2026-06-30,realised_price,6286,per oz gold,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,84,,"Average price received by Cracow, as the annual report gives it."
+AIS,gold,group,2022,2022-06-30,reserves,475,koz contained,,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,30,,"Ore Reserves at 30 June 2022. INCLUDES mines bought on 1 July 2022, the day after year-end. All 100% owned. The mines already owned, Tritton and Cracow, had 135."
+AIS,gold,group,2023,2023-06-30,reserves,444,koz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,26,,"Ore Reserves at 31 December 2022, the latest in the 2023 report. All 100% owned. Copper and zinc mines 376 + Cracow 68."
+AIS,gold,group,2024,2024-06-30,reserves,406,koz contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,28,,"Ore Reserves at 31 December 2023, the latest in the 2024 report. All 100% owned. Copper and zinc mines 367 + Cracow 39."
+AIS,gold,group,2025,2025-06-30,reserves,398,koz contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,23,,"Ore Reserves at 31 December 2024, the latest in the 2025 report. All 100% owned. Copper and zinc mines 350 + Cracow 48."
+AIS,gold,group,2026,2026-06-30,reserves,472,koz contained,,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,28,,"Ore Reserves at 30 June 2026. INCLUDES Mallee Bull, bought on 1 July 2026, the day after year-end. All 100% owned. Copper and zinc mines 390 + Cracow 82. Rounded to two digits by the company."
+AIS,gold,group,2022,2022-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,gold,group,2023,2023-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,gold,group,2024,2024-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,gold,group,2025,2025-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,gold,group,2026,2026-06-30,revenue_share,,,,,,,No percentage by metal is published. Sales are split by mine.
+AIS,gold,group,2022,2022-06-30,commodity_revenue,140454,thousand,AUD,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,86,,"Cracow's sales of gold-silver bars, so it INCLUDES BY-PRODUCTS (a little silver). Leaves out the gold sold inside copper concentrate."
+AIS,gold,group,2023,2023-06-30,commodity_revenue,130076,thousand,AUD,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,107,,"Cracow's sales of gold-silver bars, so it INCLUDES BY-PRODUCTS (a little silver). Leaves out the gold sold inside copper concentrate."
+AIS,gold,group,2024,2024-06-30,commodity_revenue,146899,thousand,AUD,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,111,,"Cracow's sales of gold-silver bars, so it INCLUDES BY-PRODUCTS (a little silver). Leaves out the gold sold inside copper concentrate."
+AIS,gold,group,2025,2025-06-30,commodity_revenue,197479,thousand,AUD,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,106,,"Cracow's sales of gold-silver bars, so it INCLUDES BY-PRODUCTS (a little silver). Leaves out the gold sold inside copper concentrate."
+AIS,gold,group,2026,2026-06-30,commodity_revenue,234383,thousand,AUD,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,138,,"Cracow's sales of gold-silver bars, so it INCLUDES BY-PRODUCTS (a little silver). Leaves out the gold sold inside copper concentrate."
+AIS,zinc,group,2023,2023-06-30,production,22479,t contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,18,,"All from Jaguar. After processing losses, in concentrate."
+AIS,zinc,group,2024,2024-06-30,production,3.1,kt contained,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,1,,"All from Jaguar, which shut in September 2023."
+AIS,zinc,group,2022,2022-06-30,production,,,,,,,It had no zinc mine before 1 July 2022.
+AIS,zinc,group,2025,2025-06-30,production,,,,,,,No zinc was mined. Jaguar has been shut since September 2023.
+AIS,zinc,group,2026,2026-06-30,production,,,,,,,No zinc was mined. Jaguar has been shut since September 2023.
+AIS,zinc,group,2022,2022-06-30,grade,,,,,,,It had no zinc mine before 1 July 2022. No mine figures published.
+AIS,zinc,group,2023,2023-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,zinc,group,2024,2024-06-30,grade,,,,,,,Published by mine only. See the mine rows.
+AIS,zinc,group,2025,2025-06-30,grade,,,,,,,No zinc was mined. Jaguar has been shut since September 2023. No mine figures published.
+AIS,zinc,group,2026,2026-06-30,grade,,,,,,,No zinc was mined. Jaguar has been shut since September 2023. No mine figures published.
+AIS,zinc,Jaguar,2023,2023-06-30,production,22479,t contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,18,,100% owned from 1 July 2022.
+AIS,zinc,Jaguar,2024,2024-06-30,production,3.1,kt contained,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,12,,100% owned. Shut in September 2023.
+AIS,zinc,Jaguar,2023,2023-06-30,grade,5.97,% Zn,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,18,,Milled grade.
+AIS,zinc,Jaguar,2024,2024-06-30,grade,5.92,% Zn,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,12,,Milled grade.
+AIS,zinc,group,2022,2022-06-30,unit_cost,,,,,,,It had no zinc mine before 1 July 2022. No mine figures published.
+AIS,zinc,group,2023,2023-06-30,unit_cost,,,,,,,Published by mine only. See the mine rows.
+AIS,zinc,group,2024,2024-06-30,unit_cost,,,,,,,Published by mine only. See the mine rows.
+AIS,zinc,group,2025,2025-06-30,unit_cost,,,,,,,No zinc was mined. Jaguar has been shut since September 2023. No mine figures published.
+AIS,zinc,group,2026,2026-06-30,unit_cost,,,,,,,No zinc was mined. Jaguar has been shut since September 2023. No mine figures published.
+AIS,zinc,Jaguar,2023,2023-06-30,unit_cost,2.45,per lb zinc,AUD,https://clients3.weblink.com.au/pdf/AIS/02692510.pdf,12,,"AISC, NET of by-product credits (copper, silver and gold). Per pound of zinc produced. Unaudited."
+AIS,zinc,Jaguar,2024,2024-06-30,unit_cost,4.34,per lb zinc,AUD,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,12,,"AISC, NET of by-product credits (copper, silver and gold). Per pound of zinc produced. Unaudited. The September 2023 quarter, its last, was 3.17. The year's figure also has some costs from after it shut."
+AIS,zinc,group,2022,2022-06-30,realised_price,,,,,,,It had no zinc mine before 1 July 2022.
+AIS,zinc,group,2023,2023-06-30,realised_price,,,,,,,No zinc price is published.
+AIS,zinc,group,2024,2024-06-30,realised_price,,,,,,,No zinc price is published.
+AIS,zinc,group,2025,2025-06-30,realised_price,,,,,,,No zinc was mined. Jaguar has been shut since September 2023.
+AIS,zinc,group,2026,2026-06-30,realised_price,,,,,,,No zinc was mined. Jaguar has been shut since September 2023.
+AIS,zinc,group,2022,2022-06-30,reserves,464,kt contained,,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,30,,"Ore Reserves at 30 June 2022. INCLUDES mines bought on 1 July 2022, the day after year-end. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,zinc,group,2023,2023-06-30,reserves,508,kt contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,26,,"Ore Reserves at 31 December 2022, the latest in the 2023 report. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,zinc,group,2024,2024-06-30,reserves,508,kt contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,28,,"Ore Reserves at 31 December 2023, the latest in the 2024 report. All 100% owned. Most is at Stockman, a project not yet built. Jaguar's 95 wasn't updated for ore mined in 2023."
+AIS,zinc,group,2025,2025-06-30,reserves,413,kt contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,23,,"Ore Reserves at 31 December 2024, the latest in the 2025 report. All 100% owned. All at Stockman, a project not yet built."
+AIS,zinc,group,2026,2026-06-30,reserves,340,kt contained,,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,28,,"Ore Reserves at 30 June 2026. INCLUDES Mallee Bull, bought on 1 July 2026, the day after year-end. All 100% owned. All at Stockman, a project not yet built. Rounded to two digits by the company."
+AIS,zinc,group,2022,2022-06-30,revenue_share,,,,,,,It had no zinc mine before 1 July 2022.
+AIS,zinc,group,2023,2023-06-30,revenue_share,,,,,,,No percentage by metal is published. Jaguar's sales are given as one amount for all its metals.
+AIS,zinc,group,2024,2024-06-30,revenue_share,,,,,,,No percentage by metal is published. Jaguar's sales are given as one amount for all its metals.
+AIS,zinc,group,2025,2025-06-30,revenue_share,,,,,,,No zinc was mined. Jaguar has been shut since September 2023.
+AIS,zinc,group,2026,2026-06-30,revenue_share,,,,,,,No zinc was mined. Jaguar has been shut since September 2023.
+AIS,silver,group,2023,2023-06-30,production,884,koz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,4,,After processing losses. Mostly from Jaguar (718). Includes the Round Oak mines (Mt Colin and Jaguar) from 1 July 2022.
+AIS,silver,group,2024,2024-06-30,production,240.4,koz contained,,https://clients3.weblink.com.au/pdf/AIS/02832919.pdf,1,,After processing losses.
+AIS,silver,group,2025,2025-06-30,production,185.2,koz contained,,https://minedocs.com/30/Aeris_Resources-QR-06302025.pdf,1,,After processing losses.
+AIS,silver,group,2026,2026-06-30,production,255.7,koz contained,,https://announcements.asx.com.au/asxpdf/20260729/pdf/07256st7k6fwmk.pdf,1,,After processing losses.
+AIS,silver,group,2022,2022-06-30,production,,,,,,,No silver output is given in the 2022 annual report or the June 2022 quarterly report.
+AIS,silver,group,2022,2022-06-30,grade,,,,,,,"Published for ore reserves only, not for ore processed."
+AIS,silver,group,2023,2023-06-30,grade,,,,,,,"Published for ore reserves only, not for ore processed."
+AIS,silver,group,2024,2024-06-30,grade,,,,,,,"Published for ore reserves only, not for ore processed."
+AIS,silver,group,2025,2025-06-30,grade,,,,,,,"Published for ore reserves only, not for ore processed."
+AIS,silver,group,2026,2026-06-30,grade,,,,,,,"Published for ore reserves only, not for ore processed."
+AIS,silver,group,2022,2022-06-30,realised_price,,,,,,,No silver price received is published.
+AIS,silver,group,2023,2023-06-30,realised_price,,,,,,,No silver price received is published.
+AIS,silver,group,2024,2024-06-30,realised_price,,,,,,,No silver price received is published.
+AIS,silver,group,2025,2025-06-30,realised_price,,,,,,,No silver price received is published.
+AIS,silver,group,2026,2026-06-30,realised_price,,,,,,,No silver price received is published.
+AIS,silver,group,2022,2022-06-30,reserves,13529,koz contained,,https://announcements.asx.com.au/asxpdf/20221018/pdf/45gf8b135wj54k.pdf,30,,"Ore Reserves at 30 June 2022. INCLUDES mines bought on 1 July 2022, the day after year-end. All 100% owned. Most is at Stockman, a project not yet built. The mines already owned, Tritton and Cracow, had 504."
+AIS,silver,group,2023,2023-06-30,reserves,13805,koz contained,,https://announcements.asx.com.au/asxpdf/20231012/pdf/05vzhm84bjxr2s.pdf,26,,"Ore Reserves at 31 December 2022, the latest in the 2023 report. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,silver,group,2024,2024-06-30,reserves,13619,koz contained,,https://announcements.asx.com.au/asxpdf/20241025/pdf/069kyyr90wlcjx.pdf,28,,"Ore Reserves at 31 December 2023, the latest in the 2024 report. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,silver,group,2025,2025-06-30,reserves,11850,koz contained,,https://announcements.asx.com.au/asxpdf/20251020/pdf/06qrzyn774ygwx.pdf,23,,"Ore Reserves at 31 December 2024, the latest in the 2025 report. All 100% owned. Most is at Stockman, a project not yet built."
+AIS,silver,group,2026,2026-06-30,reserves,13074,koz contained,,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,28,,"Ore Reserves at 30 June 2026. INCLUDES Mallee Bull, bought on 1 July 2026, the day after year-end. All 100% owned. Most is at Stockman, a project not yet built. Copper and zinc mines 13000 + Cracow 74. Rounded to two digits by the company."
+AIS,silver,group,2022,2022-06-30,revenue_share,,,,,,,No percentage by metal is published. It is sold inside concentrate and gold bars.
+AIS,silver,group,2023,2023-06-30,revenue_share,,,,,,,No percentage by metal is published. It is sold inside concentrate and gold bars.
+AIS,silver,group,2024,2024-06-30,revenue_share,,,,,,,No percentage by metal is published. It is sold inside concentrate and gold bars.
+AIS,silver,group,2025,2025-06-30,revenue_share,,,,,,,No percentage by metal is published. It is sold inside concentrate and gold bars.
+AIS,silver,group,2026,2026-06-30,revenue_share,,,,,,,No percentage by metal is published. It is sold inside concentrate and gold bars.
