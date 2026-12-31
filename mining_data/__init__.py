@@ -6,7 +6,7 @@ from pathlib import Path
 NUMBERS = {"fiscal_year": int, "value": float, "std_value": float}
 
 
-def _read(name):  # opens one of the data files, like about.csv. Used by _filtered, _texts, customer_locations and mines. The _ means it's only for this file
+def _read(name):  # opens one of the data files, like about.csv. Used by _filtered, _texts, covenant_limits, customer_locations and mines. The _ means it's only for this file
     # Open the data file that sits next to this one
     with open(Path(__file__).with_name(name), newline="", encoding="utf-8") as f:  # f is the open file
         return list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
@@ -103,6 +103,23 @@ def lending_terms(ticker):
     You only get the text. Its source, and what it leaves out, are in lending_terms.csv.
     """
     return _texts("lending_terms.csv", ticker)
+
+
+def covenant_limits(ticker):
+    """The limits its lenders set, one dict per limit, e.g. covenant_limits("NEM")[0]["limit"]. [] if no number is published.
+
+    A limit can change over time, so check applies_from. limit is None if the filing says it changes but not to what.
+    """
+    about(ticker)  # stops here with an error if the ticker is wrong, so a typo can't look like "not published"
+    found = []
+    for row in _read("covenant_limits.csv"):
+        if row["ticker"] == ticker:
+            if row["limit"]:
+                row["limit"] = float(row["limit"])  # text to a number, like "0.625" to 0.625
+            else:
+                row["limit"] = None  # not published, which isn't the same as 0
+            found.append(row)
+    return found
 
 
 def customer_locations(ticker):

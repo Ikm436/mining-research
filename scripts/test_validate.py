@@ -3,8 +3,8 @@ import csv
 import tempfile
 from pathlib import Path
 
-from validate import (ABOUT_COLUMNS, COLUMNS, DEBT, FIELDS, FINANCIAL, GAP, LENDING_FIELDS, LOCATION_COLUMNS,
-                      MINE_COLUMNS, MONEY, OPERATING, validate, validate_about, validate_lending, validate_mines)
+from validate import (ABOUT_COLUMNS, COLUMNS, DEBT, FIELDS, FINANCIAL, GAP, LENDING_FIELDS, LIMIT_COLUMNS, LOCATION_COLUMNS,
+                      MINE_COLUMNS, MONEY, OPERATING, validate, validate_about, validate_lending, validate_limits, validate_mines)
 
 
 def good_rows():
@@ -217,6 +217,35 @@ check_lending(lambda t: t["security"].update(ticker="Y"), "Y / security: unknown
 check_lending(lambda t: t["security"].update(page=""), "no source_url or page")
 check_lending(lambda t: t["security"].update(text="", basis=""), "needs an explanation")
 check_lending(lambda t: t["security"].update(text="", basis="", notes="Not published."), None)
+
+
+# covenant limits: company X has one limit that falls, so 2 rows
+def check_limits(change, expected):
+    rows = [dict(zip(LIMIT_COLUMNS, ["X", "net debt to EBITDA", limit, "max", start, "Bank loan", "met", "https://e.com/a.pdf", "1", ""]))
+            for limit, start in (("4.75", "2026-04"), ("3.5", "2027-07-01"))]
+    change(rows)
+    with tempfile.TemporaryDirectory() as d:
+        folder = Path(d)
+        (folder / "companies" / "X").mkdir(parents=True)
+        write(folder / "covenant_limits.csv", LIMIT_COLUMNS, rows)
+        errors = validate_limits(folder, folder / "companies")
+    ok = any(expected in e for e in errors) if expected else not errors
+    assert ok, f"expected {expected!r}, got {errors}"
+
+
+check_limits(lambda r: None, None)
+check_limits(lambda r: r[0].update(applies_from=""), None)  # no start date published
+check_limits(lambda r: r[0].update(limit="", notes="Not published."), None)
+check_limits(lambda r: r[0].update(limit=""), "blank limit needs an explanation")
+check_limits(lambda r: r[0].update(limit="4.75x"), "not a plain number")
+check_limits(lambda r: r[0].update(ticker="Y"), "unknown ticker")
+check_limits(lambda r: r[0].update(applies_to=""), "needs a measure and what it applies to")
+check_limits(lambda r: r[0].update(direction="maximum"), "direction must be")
+check_limits(lambda r: r[0].update(status="Met"), "status must be")
+check_limits(lambda r: r[0].update(applies_from="2026-13"), "applies_from is not")
+check_limits(lambda r: r[0].update(applies_from="April 2026"), "applies_from is not")
+check_limits(lambda r: r[0].update(page=""), "no source_url or page")
+check_limits(lambda r: r[1].update(applies_from="2026-04"), "duplicate")
 
 
 # mines: company X has 2 mines

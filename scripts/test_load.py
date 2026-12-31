@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import mining_data
-from mining_data import about, customer_locations, formulas, get, lending_terms, load, load_services, mines
+from mining_data import about, covenant_limits, customer_locations, formulas, get, lending_terms, load, load_services, mines
 
 rows = load()
 assert len({r["ticker"] for r in rows}) == 25
@@ -43,6 +43,9 @@ places = customer_locations("BHP")
 assert (places[0]["location"], places[0]["value"], places[0]["fiscal_year"]) == ("China", 34206.0, 2026)
 assert sum(p["value"] for p in places) == get("BHP", "revenue", 2026)
 assert set(lending_terms("CIA")) == {"covenants", "security", "hedging", "refinancing"}
+falling = [(r["applies_from"], r["limit"]) for r in covenant_limits("FM")]  # First Quantum's limit falls over time
+assert falling == [("2025-07-01", 5.0), ("2026-02-10", 4.75), ("2026-10-01", None), ("2027-07-01", 3.5)]  # None: not published
+assert covenant_limits("BHP") == []  # no number published
 [escondida] = [m for m in mines("BHP") if m["mine"] == "Escondida"]
 assert (escondida["share"], escondida["latitude"], escondida["longitude"]) == (57.5, -24.27, -69.07)  # numbers, not text
 assert all(1 <= len(mines(ticker)) <= 8 for ticker in {r["ticker"] for r in rows})
@@ -50,7 +53,7 @@ real_read = mining_data._read
 mining_data._read = lambda name: [row | {"latitude": "", "longitude": ""} for row in real_read(name)]
 assert mines("BHP")[0]["latitude"] is None and mines("BHP")[0]["longitude"] is None  # blank is None, never 0
 mining_data._read = real_read
-for function in (about, customer_locations, lending_terms, mines):
+for function in (about, covenant_limits, customer_locations, lending_terms, mines):
     try:
         function("BPH")
     except ValueError:

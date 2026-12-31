@@ -59,7 +59,7 @@ No script reads the PDFs. Each number is found in a filing and entered in `data.
 6. **Check it.** `validate.py` looks for missing years, missing sources, duplicates, badly formatted values and commodity sales that add up to more than total revenue. It can't tell whether a number matches the filing, so check that against the cited page.
 7. **Build the finished file.** `compare.py` puts every company on common units, runs the formulas and saves `mining_data/comparable.csv`.
 
-Company descriptions, lending terms and mines are entered by hand in `mining_data/about.csv`, `mining_data/customer_locations.csv`, `mining_data/lending_terms.csv` and `mining_data/mines.csv`. `validate.py` checks them every time it runs.
+Company descriptions, lending terms and mines are entered by hand in `mining_data/about.csv`, `mining_data/customer_locations.csv`, `mining_data/lending_terms.csv`, `mining_data/covenant_limits.csv` and `mining_data/mines.csv`. `validate.py` checks them every time it runs.
 
 To correct a number, change it in the company's `data.csv` and repeat steps 6 and 7. Never edit `comparable.csv`, because `compare.py` overwrites it.
 
@@ -72,7 +72,7 @@ python3 -m pip install git+https://github.com/Ikm436/mining-research.git
 ```
 
 ```python
-from mining_data import about, customer_locations, formulas, get, lending_terms, load, load_services, mines
+from mining_data import about, covenant_limits, customer_locations, formulas, get, lending_terms, load, load_services, mines
 
 get("BHP", "ebit", 2025)  # one number for one company
 
@@ -84,6 +84,7 @@ formulas.ebit(ebitda=1000, depreciation=400)  # the same formula on your own num
 about("BHP")["headquarters"]  # "Melbourne, Australia"
 customer_locations("BHP")  # revenue by customer country, one dict per location
 lending_terms("CIA")["security"]  # "Bank loans secured on Bloom Lake's owner; notes unsecured"
+covenant_limits("NEM")[0]["limit"]  # 0.625, one dict per limit
 mines("BHP")[0]["latitude"]  # -24.27, one dict per mine
 load_services(ticker="NWH", metric="work_in_hand")  # NRW's contracts still to do, one dict per year
 ```
@@ -95,6 +96,7 @@ load_services(ticker="NWH", metric="work_in_hand")  # NRW's contracts still to d
 - `about()` gives a short text for each of `customers`, `revenue_model`, `headquarters`, `markets` and `leadership`. Whether each is stated or inferred, and its page, are in `mining_data/about.csv`. A text is `""` if the filing doesn't say. Leaders are as of the filing date in `as_of`, so check older ones.
 - `customer_locations()` covers the newest year only. It returns an empty list if the company doesn't publish it: Aeris, Agnico, Barrick, Champion, Evolution, Genesis, Northern Star, Ramelius and Sandfire.
 - `lending_terms()` gives a short text for each of `covenants`, `security`, `hedging` and `refinancing`, for the newest year. Details and pages are in `mining_data/lending_terms.csv`.
+- `covenant_limits()` gives the limits lenders set, as numbers. It returns an empty list for the 16 companies that don't publish a number. For the limit on a given date, take the row for that `measure` with the latest `applies_from` up to that date, and treat a blank `applies_from` as the oldest. Two loans can each have a row for the same measure, so check `applies_to`. `limit` is `None` if the filing says it changes but not to what: First Quantum's from October 2026 to June 2027.
 - `mines()` gives each company's main mines, up to 8, with `share`, `latitude` and `longitude` as numbers. They are for a map, not a full list: mines left out are in each company's `issues.md`. Ownership and status are as of the filing in `source_url`.
 - `load_services()` works like `load()`, for the mining contractors. Work in hand isn't fully comparable: some companies count repeat business or optional extensions. The `notes` say what each one counts.
 - For pandas: `pd.DataFrame(load())`.

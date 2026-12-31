@@ -89,7 +89,7 @@ Optional. All are balances at year-end, and positive.
 
 # Company descriptions, lending terms and mines
 
-Four files in `mining_data/`, one for all companies. They come from company filings only, like `data.csv`, except for the coordinates in `mines.csv`.
+Five files in `mining_data/`, each covering all companies. They come from company filings only, like `data.csv`, except for the coordinates in `mines.csv`.
 
 ## about.csv: one row per company per field
 
@@ -122,6 +122,22 @@ Set up like `about.csv`, with the same columns and rules. Newest year only. A co
 | security | Whether the debt is secured, and on what |
 | hedging | What it has fixed in advance: metal prices, currencies or interest rates |
 | refinancing | What was refinanced lately, or falls due next. Include changes after year-end, and say in `notes` that they are |
+
+## covenant_limits.csv: one row per limit
+
+The numbers behind `covenants` in `lending_terms.csv`. A limit that changes over time gets one row per step. A company that publishes no number has no rows.
+
+| Column | Meaning |
+|---|---|
+| ticker | Same as the folder name |
+| measure | What is limited, such as `net debt to EBITDA`. Use the same words for the same ratio in every company. If the filing doesn't define its ratio, use the filing's name. Amounts of money have the unit in brackets: `cash (USD million)` |
+| limit | A plain number. `4.75` means 4.75 times. A percentage is written as a ratio: 62.50% is `0.625`. Blank if the filing says the limit changes but not to what |
+| direction | `max` if the measure must not go above it, `min` if it must not go below. Say in `notes` if it can't be equal to it either |
+| applies_from | The date it starts, `YYYY-MM-DD`, or `YYYY-MM` if the day isn't published. If only the loan's signing date is published, use that and say so. Blank if no date is published |
+| applies_to | The loan or bonds it covers |
+| status | `met`, `waived` or `not stated`, at the latest test in the filings. A company's forecast that it will comply is `not stated` |
+| source_url, page | As in `about.csv` |
+| notes | When it was tested, and anything unusual. Needed if `limit` is blank. Say if the limit no longer applies |
 
 ## customer_locations.csv: one row per location
 

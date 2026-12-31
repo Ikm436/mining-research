@@ -11,7 +11,7 @@ Compares listed mining companies using figures taken from their own filings.
 - Record how each company defines unit cost, including by-product credits.
 - If a figure was restated, use the latest version and note it.
 - Finish and save one company before starting the next.
-- Only write inside `companies/<ticker>/`. Don't commit or push unless asked.
+- Write inside `companies/<ticker>/`. Write in `services/` and `mining_data/` only when the task needs it. Don't commit or push unless asked.
 
 ## Company folder
 
