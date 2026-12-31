@@ -5,13 +5,13 @@ Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 """
 # These tools all come with Python, so there is nothing to install.
 import csv  # reads data.csv and turns each line into a dictionary. Used on lines 49 and 259
-import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 39
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 490
+import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on lines 39 and 319
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 492
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 57
-from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 87, 330 and 357
+from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 87, 332 and 359
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 466, 471, 473 and 479
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 468, 473, 475 and 481
 # The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 50
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
@@ -28,7 +28,7 @@ DEBT = {"total_debt", "lease_liabilities", "cash", "debt_due_1y", "debt_due_1_to
         "undrawn_facilities"}
 # Metrics that must have a currency: all of FINANCIAL, OPTIONAL and DEBT, plus these two. The rest are tonnes, ounces or %. Checked on line 99
 MONEY = FINANCIAL | OPTIONAL | DEBT | {"unit_cost", "realised_price"}
-SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 225, 230, 231, 287, 392 to 394 and 405, and in compare.py
+SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 225, 230, 231, 287, 394 to 396 and 407, and in compare.py
 # Warning labels for the flag column. It must be one of these 4. They don't change the number. Checked on line 80
 FLAGS = {
     "",              # nothing special
@@ -36,7 +36,7 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 93, 186, 220, 223, 287, 317, 445 and 453
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 93, 186, 220, 223, 287, 317, 447 and 455
 YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 125, 134, 208 and 209
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 208 and 209
 KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 210
@@ -239,7 +239,7 @@ def shares_over_100(group, years):  # catches a wrong commodity_revenue: one par
 ABOUT_COLUMNS = ["ticker", "field", "text", "basis", "as_of", "source_url", "page", "notes"]
 LOCATION_COLUMNS = ["ticker", "fiscal_year", "location", "value", "unit", "currency", "source_url", "page"]
 FIELDS = {"customers", "revenue_model", "headquarters", "markets", "leadership"}  # every company in about.csv needs all 5
-LIMIT_COLUMNS = ["ticker", "measure", "limit", "direction", "applies_from", "applies_to", "status", "source_url", "page", "notes"]
+LIMIT_COLUMNS = ["ticker", "measure", "limit", "unit", "direction", "applies_from", "applies_to", "status", "source_url", "page", "notes"]
 LENDING_FIELDS = {"covenants", "security", "hedging", "refinancing"}  # every company in lending_terms.csv needs all 4
 # Groups of countries, so markets skips them. Add a new one here when a filing uses it
 REGIONS = {"Africa", "Asia", "Europe", "Middle East", "North America", "South America", "Other", "Other countries",
@@ -316,6 +316,8 @@ def validate_limits(folder, companies):
             errors.append(f"{name}: needs a measure and what it applies to")
         if row["limit"] and not NUMBER.fullmatch(row["limit"]):  # 0.625 is fine, 62.5% and 4.75x aren't
             errors.append(f"{name}: limit {row['limit']!r} is not a plain number")
+        if not re.fullmatch(r"ratio|[A-Z]{3} (thousand|million|billion)", row["unit"]):  # like ratio or USD million
+            errors.append(f"{name}: unit must be ratio, or a currency and its size like USD million")
         if not row["limit"] and not row["notes"]:
             errors.append(f"{name}: blank limit needs an explanation in notes")
         if row["direction"] not in ("max", "min"):

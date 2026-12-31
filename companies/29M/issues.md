@@ -11,7 +11,9 @@
 - **Silver in 2022** is 1,555 koz in the 2022 results and 1,565 in later summary tables. The two mines add up to 1,555, so that is used.
 - **Undrawn loans in 2025 are in US dollars.** The report gives no Australian dollar figure. Other years are in Australian dollars.
 - **The debt tables include interest.** No table without it is published.
-- **The half-year 2026 report was not found**, so the lending terms are from the 2025 report. Limits may have changed since.
+- **Two loan limits were waived for December 2025 and June 2026**, so `covenant_limits.csv` has two rows for each: one waived, and one from the 31 December 2026 test. That test's result isn't published yet.
+- **The bank guarantee facility was due on 29 October 2026.** The half-year 2026 report (27 August 2026, PDF p20) says the company was in talks to renew it. No filing we have says if it was.
+- **Newer figures than `data.csv`:** at 30 June 2026, cash was A$187.6M and loans A$165.9M (half-year report, PDF p11). At 30 September 2026, unaudited, cash was A$128M, loans US$110M and net debt A$31M (September 2026 quarterly report, PDF p7).
 
 ## Mines on the map
 

@@ -45,6 +45,7 @@ assert sum(p["value"] for p in places) == get("BHP", "revenue", 2026)
 assert set(lending_terms("CIA")) == {"covenants", "security", "hedging", "refinancing"}
 falling = [(r["applies_from"], r["limit"]) for r in covenant_limits("FM")]  # First Quantum's limit falls over time
 assert falling == [("2025-07-01", 5.0), ("2026-02-10", 4.75), ("2026-10-01", None), ("2027-07-01", 3.5)]  # None: not published
+assert [(r["limit"], r["unit"]) for r in covenant_limits("CIA") if r["measure"] == "liquidity"] == [(25.0, "USD million")]
 assert covenant_limits("BHP") == []  # no number published
 [escondida] = [m for m in mines("BHP") if m["mine"] == "Escondida"]
 assert (escondida["share"], escondida["latitude"], escondida["longitude"]) == (57.5, -24.27, -69.07)  # numbers, not text

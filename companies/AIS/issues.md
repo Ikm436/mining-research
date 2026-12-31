@@ -13,8 +13,9 @@
 - **Silver output for 2022 isn't published.** By mine, it is in the quarterly reports but not in `data.csv`.
 - **`undrawn_facilities` leaves out bank guarantees**, which back mine clean-up bonds and can't be drawn as cash.
 - **Money owed for past purchases is left out of debt** (19,598 thousand at June 2026).
-- **Loan limits:** the filings name the tests but give no numbers.
-- **The guarantee deal changed in November 2026.** The company's home page lists "Aeris restructures guarantee facility", but its investor site blocked the download. `lending_terms.csv` shows the older deal.
+- **Loan limits:** the 2026 annual report names the tests on the old guarantee deal but gives no numbers. The November 2026 announcement doesn't mention any for the new one.
+- **The guarantee deal changed after the June 2026 year-end.** On 23 November 2026 Aeris announced a two-year A$50M facility with Swiss Re, to replace the A$60M one with Washington H. Soul Pattinson. About A$20M of restricted cash is to be released, planned for December 2026. Restricted cash was 17,679 thousand at 30 June 2026.
+- **Not confirmed:** that the new facility has started and the cash was released. ASX lists "Drawdown of guarantee facility" on 8 December 2026, but we couldn't open it.
 - **The June 2025 quarterly report came from minedocs.com**, a copy of the company's filing.
 
 ## Mines on the map

@@ -108,7 +108,7 @@ def lending_terms(ticker):
 def covenant_limits(ticker):
     """The limits its lenders set, one dict per limit, e.g. covenant_limits("NEM")[0]["limit"]. [] if no number is published.
 
-    A limit can change over time, so check applies_from. limit is None if the filing says it changes but not to what.
+    A limit can change over time, so check applies_from. limit is None if it changes and the filing doesn't make clear to what.
     """
     about(ticker)  # stops here with an error if the ticker is wrong, so a typo can't look like "not published"
     found = []

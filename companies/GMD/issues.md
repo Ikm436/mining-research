@@ -13,7 +13,9 @@
 - **Production is by mill, not by mine**, because ore from several mines is mixed at each mill.
 - **Reserves for 2025 and 2026 add in the companies just bought** (Focus's project and Lady Julie). The company publishes them this way.
 - **Loan limits aren't published.**
-- **Not found:** the full 2025 annual report, and the June and September 2026 quarterly reports. The 2025 figures come from the 2026 annual report, the 2025 results and the June 2025 quarterly report.
+- **Newer figures than `data.csv`:** at 30 September 2026, cash, gold on hand and investments were A$598.0M, the bank loan A$200M, with A$100M undrawn, and equipment loans A$84M (September 2026 quarterly report, 22 October 2026, PDF p1, p8). About A$32M of stamp duty on buying Magnetic Resources was still to be paid.
+- **The bank facility may grow to A$1B.** The same report (p8) says this depends on completing the Vault Minerals merger, planned for 26 November 2026. No company filing we have confirms either.
+- **Not found:** the full 2025 annual report, and the June 2026 quarterly report. The 2025 figures come from the 2026 annual report, the 2025 results and the June 2025 quarterly report.
 
 ## Mines on the map
 

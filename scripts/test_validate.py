@@ -221,7 +221,7 @@ check_lending(lambda t: t["security"].update(text="", basis="", notes="Not publi
 
 # covenant limits: company X has one limit that falls, so 2 rows
 def check_limits(change, expected):
-    rows = [dict(zip(LIMIT_COLUMNS, ["X", "net debt to EBITDA", limit, "max", start, "Bank loan", "met", "https://e.com/a.pdf", "1", ""]))
+    rows = [dict(zip(LIMIT_COLUMNS, ["X", "net debt to EBITDA", limit, "ratio", "max", start, "Bank loan", "met", "https://e.com/a.pdf", "1", ""]))
             for limit, start in (("4.75", "2026-04"), ("3.5", "2027-07-01"))]
     change(rows)
     with tempfile.TemporaryDirectory() as d:
@@ -238,6 +238,9 @@ check_limits(lambda r: r[0].update(applies_from=""), None)  # no start date publ
 check_limits(lambda r: r[0].update(limit="", notes="Not published."), None)
 check_limits(lambda r: r[0].update(limit=""), "blank limit needs an explanation")
 check_limits(lambda r: r[0].update(limit="4.75x"), "not a plain number")
+check_limits(lambda r: r[0].update(unit="USD million"), None)
+check_limits(lambda r: r[0].update(unit="million"), "unit must be")  # which currency?
+check_limits(lambda r: r[0].update(unit=""), "unit must be")
 check_limits(lambda r: r[0].update(ticker="Y"), "unknown ticker")
 check_limits(lambda r: r[0].update(applies_to=""), "needs a measure and what it applies to")
 check_limits(lambda r: r[0].update(direction="maximum"), "direction must be")
