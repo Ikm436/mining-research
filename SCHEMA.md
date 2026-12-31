@@ -187,7 +187,7 @@ A company needs all 11 metrics for 5 consecutive years. If one isn't published, 
 | cash | Cash and cash equivalents, from the balance sheet |
 | work_in_hand | Contracts won but not done yet, also called the order book. Use the headline figure. Say in `notes` what it counts, and give the audited figure (remaining performance obligations) after "AUDITED:" if there is one |
 | biggest_customer_share | The biggest customer's share of revenue, in %. If only its dollars are published, divide by `revenue` from the same filing and say "Calculated" in `notes` |
-| major_customers_share | All customers above 10% of revenue added together, in %. The same rule on dollars. `0` if the company says there were none |
+| major_customers_share | All customers above 10% of revenue added together, in %. Use the audited accounts, even if a highlights page differs, and give the other figure in `notes`. The same rule on dollars. `0` if the company says there were none |
 
 If a business is being sold, `total_debt`, `lease_liabilities` and `cash` must cover the same businesses as `ebitda` too. Add its part from the note on businesses held for sale, and show both parts in `notes`.
 
