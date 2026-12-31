@@ -41,3 +41,9 @@ Page numbers are PDF pages. "AR" is the annual report for that year.
 `mining_data/mines.csv` has every mine that is producing. None were left out.
 
 - **The order is partly a judgement.** South32 doesn't publish output for Mamatwan and Wessels separately, and doesn't sell its bauxite, so bauxite has no published value and comes last.
+
+## Debt
+
+- **Part of the cash belongs to part-owned mines.** South32 holds it for them and owes it back, so the same amount is in `cash` and `total_debt` (379 million in FY2026). Net debt isn't affected.
+- **Businesses sold later are in some balances but not in EBITDA.** FY2023 debt and leases include Illawarra coal, while FY2023 EBITDA was restated to leave it out. FY2024 balances still include Cerro Matoso.
+- **FY2025 `net_debt_calculated` differs from `net_debt`** by the 80 million of cash in Cerro Matoso, which was held for sale.
