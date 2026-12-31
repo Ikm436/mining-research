@@ -156,7 +156,7 @@ python3 scripts/test_services.py
 **The same unit doesn't mean the same measure.** Check these columns in `comparable.csv` first:
 
 - `cost_basis`: which cost measure it is (such as C1 or AISC), and whether by-product credits are taken off. Only compare costs with the same basis.
-- `basis`: whether tonnes are wet or dry, whether metal is contained, payable or recoverable, and whether net debt includes leases.
+- `basis`: whether tonnes are wet or dry, whether metal is contained, payable, recovered, poured or recoverable, and whether net debt includes leases.
 - `ratio_warning`: why a calculated row's inputs may not match, for example when EBITDA includes a joint venture that revenue leaves out.
 
 These columns are worked out from the wording in the notes, so a blank warning doesn't prove a ratio is safe. Also check `currency`, `flag` and `notes`, and the company's `issues.md`. Year-ends differ too: see `period_end`.

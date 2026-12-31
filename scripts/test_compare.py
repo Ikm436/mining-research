@@ -32,6 +32,7 @@ expect(std("copper", "production", "t payable", "1500"), "1.5", "kt", "payable",
 expect(std("copper", "reserves", "billion lb recoverable", "1"), "453.5924", "kt", "recoverable", "")
 expect(std("copper", "reserves", "Mt contained", "3"), "3000", "kt", "contained", "")
 expect(std("gold", "production", "oz recovered", "2500"), "2.5", "koz", "recovered", "")
+expect(std("gold", "production", "oz poured", "2500"), "2.5", "koz", "poured", "")
 expect(std("gold", "reserves", "Moz contained", "2.5"), "2500", "koz", "contained", "")
 expect(std("silver", "production", "koz payable", "2500"), "2.5", "Moz", "payable", "")
 expect(std("silver", "reserves", "thousand oz contained", "2500"), "2.5", "Moz", "contained", "")
@@ -69,6 +70,12 @@ for commodity, metric, unit, reason in [
     value, unit_out, _, note = std(commodity, metric, unit)
     assert value == unit_out == "" and reason in note, (commodity, unit, value, note)
 expect(std("copper", "grade", "%", ""), "", "", "", "no value reported")
+
+# each metric's years are together, oldest first, and the metrics stay in the order they first appear
+mixed = [row("revenue", fiscal_year="2026"), row("ebitda", fiscal_year="2026"), row("revenue", fiscal_year="2025"), row("ebitda", fiscal_year="2025")]
+ordered = [(r["metric"], r["fiscal_year"]) for r in compare.compare(mixed)]
+assert ordered[:4] == [("revenue", "2025"), ("revenue", "2026"), ("ebitda", "2025"), ("ebitda", "2026")]
+assert [year for metric, year in ordered if metric == "ebitda_margin"] == ["2025", "2026"]  # calculated rows too
 
 # cost basis
 for notes, wanted in {

@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19
 from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 182-189
 from validate import COLUMNS, COMPANIES, DEBT, FINANCIAL, OPTIONAL, SCALE, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 440
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 354, 414 and 441
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 453
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 354, 427 and 454
 
 LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 26, 27 and 67
 TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 87 and 106
@@ -34,11 +34,11 @@ PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum":
 GRADE = {"gold": "g/t", "silver": "g/t", "uranium": "kg/t"}  # the unit for grades, like gold in g/t. Anything not listed is in %. Used on line 65
 QUANTITY = re.compile(r"(?:(thousand|million|billion) )?(wmt|dmt|kt|Mt|t|lb|koz|Moz|oz)\b(.*)")  # splits an amount's unit: million lb recoverable -> million, lb, recoverable. Used on line 72
 MONEY_PER = re.compile(r"(US cents )?per (wet )?(lb|oz|t|wmt|dmtu|dmt)\b(.*)")  # splits a price or cost unit: per lb copper -> lb, copper. Used on line 94
-FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "marketable", "washed",  # the describing words allowed after a unit, like payable. Any other word leaves std_value blank with a reason. Used on line 120
+FORMS = ("contained", "payable", "recovered", "poured", "recoverable", "saleable", "marketable", "washed",  # the describing words allowed after a unit, like payable. Any other word leaves std_value blank with a reason. Used on line 120
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 424, which saves the reason in std_note
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 437, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
@@ -407,6 +407,19 @@ def formula_rows(rows, issues):
     return out
 
 
+def in_year_order(rows):  # puts each metric's years together, oldest first, like Aeris's silver production: 2022, 2023 ... 2026
+    """The same rows, with the metrics in the order they first appear."""
+    places = {}  # each metric's place in line, like {("silver", "group", "production"): 7}
+    for row in rows:
+        series = (row["commodity"], row["asset"], row["metric"])  # one metric of one product or mine
+        if series not in places:  # its first row
+            places[series] = len(places)  # the next free place: 0, 1, 2...
+
+    def place_and_year(row):  # what to sort by: the metric's place first, then the year
+        return places[row["commodity"], row["asset"], row["metric"]], int(row["fiscal_year"])
+    return sorted(rows, key=place_and_year)
+
+
 def compare(rows, issues=""):
     """Add the new columns to one company's rows, then add its calculated rows."""
     out = []
@@ -425,7 +438,7 @@ def compare(rows, issues=""):
             row["std_note"] = str(reason)
         if row["metric"] == "net_debt":
             row["basis"] = leases(row["notes"], issues)
-    return out + formula_rows(out, issues)
+    return in_year_order(out + formula_rows(out, issues))
 
 
 def main():
