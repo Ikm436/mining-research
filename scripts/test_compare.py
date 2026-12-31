@@ -59,6 +59,7 @@ for commodity, metric, unit, reason in [
         ("copper", "reserves", "Mt ore (dry)", "tonnes of ore, not copper"),
         ("alumina", "reserves", "Mt bauxite", "tonnes of bauxite, not alumina"),
         ("copper", "unit_cost", "per t ore processed", "cost per tonne of ore"),
+        ("nickel", "unit_cost", "per wmt ore sold", "cost per tonne of ore"),
         ("copper", "unit_cost", "per gold equivalent oz sold", "per gold equivalent ounce"),
         ("copper", "production", "kt copper equivalent", "unknown wording"),
         ("copper", "production", "short tons", "unknown quantity unit"),

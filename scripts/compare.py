@@ -87,7 +87,7 @@ def standardise(row):
         return (value * SCALE[scale or ""] * TONNES[size] / TONNES[target], target,  # 3383 x 1,000,000 x 0.00045359 / 1,000 = 1534.503 kt. No number word, like kt payable, counts as 1
                 basis_of(forms, size, tail, row))  # the basis, like recoverable
     # only unit_cost and realised_price get this far. Every other metric was given back above
-    if "ore processed" in unit:  # like South32's copper: 14.6 per t ore processed
+    if "ore processed" in unit or (commodity in METAL and re.search(r"\bore\b", unit)):  # like South32's copper: 14.6 per t ore processed. Or Nickel Industries' ore: 15.6 per wmt ore sold
         raise Unsafe(f"cost per tonne of ore, not per unit of {commodity}")  # stop, because a tonne of ore is not a pound of copper
     if "gold equivalent" in unit:  # like Newmont's copper: 1098 per gold equivalent oz
         raise Unsafe(f"per gold equivalent ounce, not per unit of {commodity}")  # stop, because the copper has been counted as ounces of gold

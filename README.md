@@ -1,20 +1,21 @@
 # mining-research
 
-Compares 18 listed mining companies over their last 5 reported financial years, using figures taken from their own filings. Every number has a link and a PDF page. Anything not published is left blank, never estimated.
+Compares 19 listed mining companies over their last 5 reported financial years, using figures taken from their own filings. Every number has a link and a PDF page. Anything not published is left blank, never estimated.
 
 ## Companies
 
 | Folder | Company | Folder | Company |
 |---|---|---|---|
-| ABX | Barrick Mining | LUN | Lundin Mining |
-| AEM | Agnico Eagle Mines | MIN | Mineral Resources |
-| ANTO | Antofagasta | NEM | Newmont |
+| ABX | Barrick Mining | MIN | Mineral Resources |
+| AEM | Agnico Eagle Mines | NEM | Newmont |
+| ANTO | Antofagasta | NIC | Nickel Industries |
 | BHP | BHP | NST | Northern Star Resources |
 | CIA | Champion Iron | RIO | Rio Tinto |
 | EVN | Evolution Mining | S32 | South32 |
 | FCX | Freeport-McMoRan | SCCO | Southern Copper |
 | FMG | Fortescue | SFR | Sandfire Resources |
 | KIO | Kumba Iron Ore | VALE | Vale |
+| LUN | Lundin Mining |  |  |
 
 ## What each company folder holds
 

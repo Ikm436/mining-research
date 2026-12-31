@@ -4,7 +4,7 @@ Call them directly for your own numbers. Money inputs must be in the same curren
 """
 
 # ABOUT EBITDA
-# - All 18 companies publish it for all 5 years, so there are no gaps.
+# - All 19 companies publish it for all 5 years, so there are no gaps.
 # - It is each company's own version, usually "underlying" or "adjusted" (one-off items left out).
 #   Check the notes and ratio_warning on a row before comparing companies.
 #
