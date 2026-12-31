@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import mining_data
-from mining_data import about, customer_locations, formulas, get, lending_terms, load, mines
+from mining_data import about, customer_locations, formulas, get, lending_terms, load, load_services, mines
 
 rows = load()
 assert len({r["ticker"] for r in rows}) == 19
@@ -63,4 +63,18 @@ for typo in ({"ticker": "BPH"}, {"tickers": "BHP"}, {"fiscal_year": "2026"}):
     except ValueError:
         continue
     raise AssertionError(f"{typo} should be refused")
+
+# mining contractors
+[nwh] = load_services(ticker="NWH", metric="work_in_hand", fiscal_year=2026)
+assert (nwh["value"], nwh["unit"], nwh["std_value"], nwh["std_unit"]) == (7.5, "billion", 7500.0, "AUD million")
+[owed] = load_services(ticker="NWH", metric="net_debt_calculated", fiscal_year=2026)
+assert owed["std_value"] == 265.828  # the same as NRW's own net debt
+[blank] = load_services(ticker="NWH", metric="biggest_customer_share", fiscal_year=2022)
+assert blank["value"] is None and blank["notes"]
+try:
+    load_services(ticker="BHP")  # a miner, so it isn't in services.csv
+except ValueError:
+    pass
+else:
+    raise AssertionError("load_services should refuse a miner")
 print("all load tests passed")

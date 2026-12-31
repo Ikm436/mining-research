@@ -6,20 +6,14 @@ from pathlib import Path
 NUMBERS = {"fiscal_year": int, "value": float, "std_value": float}
 
 
-def _read(name):  # opens one of the data files, like about.csv. Used by load, _texts, customer_locations and mines. The _ means it's only for this file
+def _read(name):  # opens one of the data files, like about.csv. Used by _filtered, _texts, customer_locations and mines. The _ means it's only for this file
     # Open the data file that sits next to this one
     with open(Path(__file__).with_name(name), newline="", encoding="utf-8") as f:  # f is the open file
         return list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
 
 
-def load(**filters):  # ** collects what you type into a dictionary, e.g. {"ticker": "BHP", "fiscal_year": 2025}
-    """Rows of comparable.csv as dicts. Unpublished numbers are None, other blanks are "".
-
-    Filter on any column, by one value or several:
-        load(ticker=["BHP", "RIO"], metric="revenue", fiscal_year=2025)
-    A column or value that isn't in the data raises ValueError, so a typo can't look like missing data.
-    """
-    rows = _read("comparable.csv")  # every line of the data file, each as a dictionary
+def _filtered(name, filters):  # the rows of one data file that match what you typed. Used by load and load_services
+    rows = _read(name)  # every line of the data file, each as a dictionary
     # Turn number columns into real numbers; empty cells become None
     for row in rows:  # row is one whole dictionary (one CSV line)
         for column, convert in NUMBERS.items():  # column = "fiscal_year", convert = int, then the next pair
@@ -45,6 +39,25 @@ def load(**filters):  # ** collects what you type into a dictionary, e.g. {"tick
                 matches.append(row)  # yes: keep the whole dictionary
         found = matches  # the next filter only looks through these. Can do found = [row for row in found if row[column] in wanted]
     return found  # after the last filter
+
+
+def load(**filters):  # ** collects what you type into a dictionary, e.g. {"ticker": "BHP", "fiscal_year": 2025}
+    """Rows of comparable.csv as dicts. Unpublished numbers are None, other blanks are "".
+
+    Filter on any column, by one value or several:
+        load(ticker=["BHP", "RIO"], metric="revenue", fiscal_year=2025)
+    A column or value that isn't in the data raises ValueError, so a typo can't look like missing data.
+    """
+    return _filtered("comparable.csv", filters)
+
+
+def load_services(**filters):
+    """The same as load(), for the mining contractors in services.csv, like NRW (NWH).
+
+        load_services(ticker="NWH", metric="work_in_hand", fiscal_year=2026)
+    They sell no metal, so there is no commodity or asset column. Money in std_value is in millions.
+    """
+    return _filtered("services.csv", filters)
 
 
 def get(ticker, metric, fiscal_year, commodity="group", asset="group"):  # "group" = whole company, used if you leave it out

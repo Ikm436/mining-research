@@ -17,6 +17,14 @@ Compares 19 listed mining companies over their last 5 reported financial years, 
 | KIO | Kumba Iron Ore | VALE | Vale |
 | LUN | Lundin Mining |  |  |
 
+### Mining contractors
+
+These dig, build or rent equipment for miners. They sell no metal, so they are kept apart from the miners, in `services/<ticker>/`.
+
+| Folder | Company |
+|---|---|
+| NWH | NRW Holdings |
+
 ## What each company folder holds
 
 In `companies/<ticker>/`:
@@ -25,6 +33,8 @@ In `companies/<ticker>/`:
 - `data.csv`: one row per number, in the currency and units reported. `SCHEMA.md` defines the columns and metrics.
 - `issues.md`: what is missing, what doesn't fit the schema and judgement calls.
 - `pdfs/`: the downloaded filings. Git ignores these, so they are not in the repository.
+
+The contractors' folders hold the same files, with fewer columns and other metrics. See the end of `SCHEMA.md`.
 
 ## How the data is captured
 
@@ -56,7 +66,7 @@ python3 -m pip install git+https://github.com/Ikm436/mining-research.git
 ```
 
 ```python
-from mining_data import about, customer_locations, formulas, get, lending_terms, load, mines
+from mining_data import about, customer_locations, formulas, get, lending_terms, load, load_services, mines
 
 get("BHP", "ebit", 2025)  # one number for one company
 
@@ -69,6 +79,7 @@ about("BHP")["headquarters"]  # "Melbourne, Australia"
 customer_locations("BHP")  # revenue by customer country, one dict per location
 lending_terms("CIA")["security"]  # "Bank loans secured on Bloom Lake's owner; notes unsecured"
 mines("BHP")[0]["latitude"]  # -24.27, one dict per mine
+load_services(ticker="NWH", metric="work_in_hand")  # NRW's contracts still to do, one dict per year
 ```
 
 - `get()` returns only the number (`std_value`). Use `load()` when you also need its currency, notes or warning, or many figures at once: each call reads the whole file.
@@ -79,6 +90,7 @@ mines("BHP")[0]["latitude"]  # -24.27, one dict per mine
 - `customer_locations()` covers the newest year only. It returns an empty list if the company doesn't publish it: Agnico, Barrick, Champion, Evolution, Northern Star and Sandfire.
 - `lending_terms()` gives a short text for each of `covenants`, `security`, `hedging` and `refinancing`, for the newest year. Details and pages are in `mining_data/lending_terms.csv`. So far it covers only Champion (CIA).
 - `mines()` gives each company's main mines, up to 8, with `share`, `latitude` and `longitude` as numbers. They are for a map, not a full list: mines left out are in each company's `issues.md`. Ownership and status are as of the filing in `source_url`.
+- `load_services()` works like `load()`, for the mining contractors. Work in hand isn't fully comparable: some companies count repeat business or optional extensions. The `notes` say what each one counts.
 - For pandas: `pd.DataFrame(load())`.
 - Read [Before you compare companies](#before-you-compare-companies) first.
 
@@ -118,9 +130,12 @@ Run these from the top folder. They need Python 3 and nothing else.
 python3 scripts/validate.py          # check every company against SCHEMA.md
 python3 scripts/validate.py BHP RIO  # check only these
 python3 scripts/compare.py           # rebuild mining_data/comparable.csv
+python3 scripts/validate_services.py  # check the mining contractors
+python3 scripts/combine_services.py  # rebuild mining_data/services.csv
 python3 scripts/test_validate.py     # tests
 python3 scripts/test_compare.py
 python3 scripts/test_load.py
+python3 scripts/test_services.py
 ```
 
 `compare.py` puts all the companies in `mining_data/comparable.csv` on common units and adds the formulas. It leaves out any company that fails validation. It never converts currencies.

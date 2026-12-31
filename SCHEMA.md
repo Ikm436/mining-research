@@ -166,3 +166,29 @@ The main mines each company owns, for a map. Every company needs 1 to 8.
 - Use a company filing or technical report if it gives them, then a government source, then another public source such as OpenStreetMap. Never estimate them or fill them in from memory.
 - Some links open only a dataset's main page, such as those of the US Geological Survey (USGS) and the US mine register (MSHA). Put the record name in `notes`, so someone can find it.
 - `validate.py` can't tell whether a point is in the right country. Check new ones on a map: a missing minus sign puts a mine on the wrong side of the world.
+
+# Mining contractors: services/<ticker>/
+
+Companies that dig, build or rent equipment for miners. They sell no metal, so they have their own folder and don't go in `comparable.csv`. Each folder has the same files as a miner's: `data.csv`, `profile.md`, `issues.md` and `pdfs/`.
+
+`data.csv` has the same columns as a miner's, without `commodity` and `asset`. The rules on sources, blanks, flags and published numbers are the same too. `partial_year` also covers a business owned for only part of the year.
+
+A company needs all 11 metrics for 5 consecutive years. If one isn't published, leave `value` blank and say why.
+
+| Metric | Definition |
+|---|---|
+| revenue | Statutory group revenue from the income statement |
+| ebitda | The company's headline EBITDA. Say in `notes` what it calls it, such as underlying or operating |
+| capex | Cash paid for property, plant and equipment, before sale proceeds, from the cash flow statement. Positive. Give the sale proceeds in `notes`. Equipment paid for by a lender or through a lease isn't in it |
+| interest_paid | From the cash flow statement. Positive |
+| net_debt | The company's own figure. Positive = net debt. **It must cover the same businesses as `ebitda`**: if EBITDA includes a business being sold, so must this. Put the other figure in `notes`, and say if leases are included |
+| total_debt | Loans, notes and equipment finance, current + non-current, without leases |
+| lease_liabilities | Current + non-current |
+| cash | Cash and cash equivalents, from the balance sheet |
+| work_in_hand | Contracts won but not done yet, also called the order book. Use the headline figure. Say in `notes` what it counts, and give the audited figure (remaining performance obligations) after "AUDITED:" if there is one |
+| biggest_customer_share | The biggest customer's share of revenue, in %. If only its dollars are published, divide by `revenue` from the same filing and say "Calculated" in `notes` |
+| major_customers_share | All customers above 10% of revenue added together, in %. The same rule on dollars. `0` if the company says there were none |
+
+If a business is being sold, `total_debt`, `lease_liabilities` and `cash` must cover the same businesses as `ebitda` too. Add its part from the note on businesses held for sale, and show both parts in `notes`.
+
+`combine_services.py` puts every contractor in `mining_data/services.csv`. It adds `std_value` and `std_unit`, with money in millions, and works out `net_debt_calculated` = `total_debt` + `lease_liabilities` - `cash`.
