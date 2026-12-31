@@ -5,6 +5,7 @@
 3. **Net cash leaves out leases and equipment finance.** Including them, FY2026 is net debt of A$0.49 billion.
 4. **No revenue by customer location is published.** Revenue is split by mine only. `customer_locations.csv` has no rows and `markets` in `about.csv` is blank.
 5. **The leaders in `about.csv` come from a newer source than the FY2026 report.** The annual meeting addresses of 18 November 2026 confirm the new CEO, from 5 October, and the new Chair, from the end of that meeting. The report had planned the meeting for 27 November.
+6. **`net_debt_calculated` is higher than the company's own figure.** It adds equipment finance and leases, and leaves out gold bars waiting to be sold. FY2025 also had 105.1 million in term deposits, which aren't in `cash`.
 
 ## Gold production by mine
 
