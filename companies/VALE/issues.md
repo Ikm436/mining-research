@@ -12,6 +12,14 @@
 - **Production in 2024 and 2025 still counts nickel from PTVI ore at 100%**, although Vale holds only a minority stake.
 - **EBIT is slightly overstated from 2022.** EBITDA includes associates and joint ventures, but the depreciation published leaves them out.
 
+## Debt
+
+- **Debt due in 1 to 5 years and after 5 years is only filled in for 2022.** In the other years Vale groups the years so that they don't split at 5 (for example "from 2030 to 2032"). What it does print is in the notes. Nothing was estimated.
+- **2022's split links to a web page, not to the PDF.** It comes from Vale's own 2022 financial statements, but no direct link to that file was found.
+- **Subordinated notes (745 in 2025) are counted as debt.** Vale's own net debt leaves them out.
+- **Participative debentures are left out of debt** (2,254 in 2025, financial statements p57). They date from the 1997 privatisation and pay holders a share of what some mines earn.
+- **Brumadinho and Samarco dam payments are not debt here.** Vale adds them in its "expanded net debt" (15,579 in 2025).
+
 ## Mines left out of the map
 
 `mining_data/mines.csv` has up to 8 mines per company, the biggest by rough value of output. These also produce, but are smaller (2025 20-F p40, p63, p74, p85):
