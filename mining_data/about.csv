@@ -114,3 +114,8 @@ AIS,revenue_model,Copper concentrate and gold sales at market prices,stated,2026
 AIS,headquarters,"Brisbane, Australia",stated,2026-08-27,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,132; 187,
 AIS,markets,,,2026-08-27,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,138,Not published. Sales are split by mine only.
 AIS,leadership,"Andre Labuschagne, Executive Chairman",stated,2026-08-27,https://announcements.asx.com.au/asxpdf/20261016/pdf/075f2m19zjd1gp.pdf,6; 187,Leads the company as well as the board. No separate CEO is listed.
+GMD,customers,"Mostly banks, and gold refiners",stated,2026-08-20,https://announcements.asx.com.au/asxpdf/20260820/pdf/07302jhwsyphfj.pdf,69,"Refiners purify its gold bars for a fee. The gold is then sold to others, 'generally financial institutions', or to the refinery. No customer is named and no share is given."
+GMD,revenue_model,"Gold sales at market prices, with some fixed in advance",inferred,2026-08-20,https://announcements.asx.com.au/asxpdf/20260820/pdf/07302jhwsyphfj.pdf,69; 78,Some output has a minimum and maximum price agreed in advance.
+GMD,headquarters,"Perth, Australia",stated,2026-08-20,https://announcements.asx.com.au/asxpdf/20260820/pdf/07302jhwsyphfj.pdf,1,
+GMD,markets,,,2026-08-20,https://announcements.asx.com.au/asxpdf/20260820/pdf/07302jhwsyphfj.pdf,69,Not published. Sales are given as one amount for the whole company.
+GMD,leadership,"Matt Nixon, CEO; Raleigh Finlayson, Executive Chair",stated,2026-08-20,https://announcements.asx.com.au/asxpdf/20260820/pdf/07302jhwsyphfj.pdf,8; 10,"From the 2026 annual report, before the merger with Vault Minerals."
