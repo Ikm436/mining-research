@@ -7,6 +7,8 @@
 - **EBITDA is not in the 10-K.** It comes from annual reports and results releases. The 2022 figure was revised from 5,365.3 to 5,349.2, so 2021 may be on a slightly older basis.
 - **Mine copper grades are listed under ore mined**, not ore milled. The tonnages are close, but it is not strictly a head grade.
 - **Silver grade covers only IMMSA**, and silver reserves cover only El Arco. Neither matches group silver production.
+- **No bank facility, so `undrawn_facilities` is blank.** All the debt is bonds, and the 10-Ks describe no loan it could still draw. Short-term investments (604.6 at the end of 2025) are left out of `cash` and named in its notes.
+- **Two interest rates for the 2032 notes.** The 2025 10-K says 5.625% on p123 and 5.250% on p151. Nothing in `data.csv` uses either.
 
 ## Mines left out of the map
 
