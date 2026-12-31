@@ -8,7 +8,7 @@ import csv  # reads data.csv and turns each line into a dictionary. Used on line
 import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 39
 import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 490
 from collections import Counter  # counts things, to spot the same row entered twice. Used on line 57
-from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 87 and 357
+from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 87, 330 and 357
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
 COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 466, 471, 473 and 479
@@ -36,7 +36,7 @@ FLAGS = {
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 93, 186, 220, 223, 287, 445 and 453
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 93, 179, 186, 220, 223, 287, 317, 445 and 453
 YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 125, 134, 208 and 209
 MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 208 and 209
 KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 210
