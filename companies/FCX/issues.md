@@ -16,6 +16,8 @@
   | 2024 | 19,586 | 4,446 | 1,786 | 2025 10-K p172 |
 
 - **Freeport's copper sales include copper it buys** and resells through its rod and refining business.
+- **The debt limits are not published.** The 2025 10-K (p143, p144) names limits on total leverage and interest cover but gives no numbers.
+- **Restricted cash is not counted in `cash`.** It was 1,208 in 2023 and 888 in 2024. Freeport's own net debt takes off part of it in those years, so ours is higher.
 
 ## Mines left out of the map
 
