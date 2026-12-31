@@ -6,7 +6,7 @@ from pathlib import Path
 NUMBERS = {"fiscal_year": int, "value": float, "std_value": float}
 
 
-def _read(name):  # opens one of the data files, like about.csv. Used by load, about, customer_locations and mines. The _ means it's only for this file
+def _read(name):  # opens one of the data files, like about.csv. Used by load, _texts, customer_locations and mines. The _ means it's only for this file
     # Open the data file that sits next to this one
     with open(Path(__file__).with_name(name), newline="", encoding="utf-8") as f:  # f is the open file
         return list(csv.DictReader(f))  # a list with one dictionary per CSV line: [{2021 line}, {2022 line}, ...]
@@ -66,18 +66,30 @@ def get(ticker, metric, fiscal_year, commodity="group", asset="group"):  # "grou
     return row["std_value"]  # just its number, on common units (compare.py already worked it out)
 
 
+def _texts(name, ticker):  # a company's short texts from a file with one line per company per field. Used by about and lending_terms
+    found = {}  # an empty box for this company's fields
+    for row in _read(name):
+        if row["ticker"] == ticker:
+            found[row["field"]] = row["text"]  # like found["headquarters"] = "Melbourne, Australia"
+    if not found:  # a typo like "BPH", or a company that hasn't been written up yet
+        raise ValueError(f"nothing for {ticker!r} in {name}")
+    return found
+
+
 def about(ticker):
     """A company's short description, e.g. about("BHP")["headquarters"]. "" if the filing doesn't say.
 
     You only get the text. Whether it is stated or inferred, and its source, are in about.csv.
     """
-    found = {}  # an empty box for this company's fields
-    for row in _read("about.csv"):  # one line per company per field
-        if row["ticker"] == ticker:
-            found[row["field"]] = row["text"]  # like found["headquarters"] = "Melbourne, Australia"
-    if not found:  # a typo like "BPH", or a company that hasn't been written up yet
-        raise ValueError(f"no description for {ticker!r}")
-    return found
+    return _texts("about.csv", ticker)
+
+
+def lending_terms(ticker):
+    """What its lenders ask for, e.g. lending_terms("CIA")["security"]. "" if the filing doesn't say.
+
+    You only get the text. Its source, and what it leaves out, are in lending_terms.csv.
+    """
+    return _texts("lending_terms.csv", ticker)
 
 
 def customer_locations(ticker):

@@ -3,8 +3,8 @@ import csv
 import tempfile
 from pathlib import Path
 
-from validate import (ABOUT_COLUMNS, COLUMNS, FIELDS, FINANCIAL, GAP, LOCATION_COLUMNS, MINE_COLUMNS, MONEY, OPERATING,
-                      validate, validate_about, validate_mines)
+from validate import (ABOUT_COLUMNS, COLUMNS, DEBT, FIELDS, FINANCIAL, GAP, LENDING_FIELDS, LOCATION_COLUMNS,
+                      MINE_COLUMNS, MONEY, OPERATING, validate, validate_about, validate_lending, validate_mines)
 
 
 def good_rows():
@@ -110,6 +110,20 @@ check(lambda r: (sales("80", "20")(r), edit(r, "copper", "commodity_revenue", cu
 check(lambda r: r.append(row("group", "group", 2026, "commodity_revenue")), "not allowed for commodity 'group'")
 check(lambda r: r.append(row("copper", "Mine A", 2026, "commodity_revenue")), "only allowed for asset 'group'")
 
+# debt figures: a company can leave out all 7, as good_rows() does, but not just some of them
+def add_debt(rows):
+    rows.extend(row("group", "group", y, m) for m in DEBT for y in range(2022, 2027))
+
+
+check(add_debt, None)
+check(lambda r: r.append(row("group", "group", 2026, "total_debt")), "missing years: group / group / cash")
+check(lambda r: (add_debt(r), drop(r, "group", "undrawn_facilities")), "missing years: group / group / undrawn_facilities")
+check(lambda r: (add_debt(r), edit(r, "group", "undrawn_facilities", value="")), "blank value needs")
+check(lambda r: (add_debt(r), edit(r, "group", "undrawn_facilities", value="", notes="Not published.")), None)
+check(lambda r: (add_debt(r), edit(r, "group", "cash", currency="")), "currency is required")
+check(lambda r: (add_debt(r), r.append(row("copper", "group", 2026, "cash"))), "'cash' not allowed for commodity 'copper'")
+check(lambda r: (add_debt(r), r.append(row("group", "Mine A", 2026, "cash"))), "only allowed for asset 'group'")
+
 # flag
 for flag in ("stale", "partial_year", "restated"):
     check(lambda r: r[0].update(flag=flag), None)
@@ -180,6 +194,29 @@ check_about(lambda a, p: (a["markets"].update(text="Asia, Europe"), p.clear(),
                           p.update(a=dict(zip(LOCATION_COLUMNS, ["X", "2026", "Europe", "40", "million", "USD", "https://e.com", "1"])),
                                    b=dict(zip(LOCATION_COLUMNS, ["X", "2026", "Asia", "60", "million", "USD", "https://e.com", "1"])))),
             None)  # only regions published, so markets uses them
+
+
+# lending terms: the same checks as about.csv, with 4 other fields
+def check_lending(change, expected):
+    terms = {f: dict(zip(ABOUT_COLUMNS, ["X", f, "Text", "stated", "2026-08-18", "https://e.com/a.pdf", "1", ""]))
+             for f in LENDING_FIELDS}
+    change(terms)
+    with tempfile.TemporaryDirectory() as d:
+        folder = Path(d)
+        (folder / "companies" / "X").mkdir(parents=True)
+        write(folder / "lending_terms.csv", ABOUT_COLUMNS, terms.values())
+        errors = validate_lending(folder, folder / "companies")
+    ok = any(expected in e for e in errors) if expected else not errors
+    assert ok, f"expected {expected!r}, got {errors}"
+
+
+check_lending(lambda t: None, None)
+check_lending(lambda t: t.pop("security"), "X: missing security in lending_terms.csv")
+check_lending(lambda t: t["security"].update(field="customers"), "unknown field")
+check_lending(lambda t: t["security"].update(ticker="Y"), "Y / security: unknown ticker")
+check_lending(lambda t: t["security"].update(page=""), "no source_url or page")
+check_lending(lambda t: t["security"].update(text="", basis=""), "needs an explanation")
+check_lending(lambda t: t["security"].update(text="", basis="", notes="Not published."), None)
 
 
 # mines: company X has 2 mines

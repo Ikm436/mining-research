@@ -10,24 +10,24 @@ import csv
 import re
 import sys
 from collections import Counter
-from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 340
-from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 374 to check each pair covers the same thing
+from inspect import signature  # reads what a formula needs, like ebitda_margin needs ebitda and revenue. Used on line 341
+from itertools import combinations  # every pair from a list, like EBITDA and revenue. Used on line 379 to check each pair covers the same thing
 from pathlib import Path  # finds files and folders. Used on line 17
 
 ROOT = Path(__file__).resolve().parent.parent  # the mining-research folder: this file's full address, then up twice. Used on lines 18 and 22
 sys.path.insert(0, str(ROOT))  # remember the way to mining-research, so line 19 can find mining_data in it
 from mining_data import formulas  # your formulas, like ebitda_margin. Used on lines 182-189
-from validate import COLUMNS, COMPANIES, FINANCIAL, OPTIONAL, SCALE, validate  # the rules and the check from validate.py, so they are only written once
+from validate import COLUMNS, COMPANIES, DEBT, FINANCIAL, OPTIONAL, SCALE, validate  # the rules and the check from validate.py, so they are only written once
 
-OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 410
-ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 342, 384 and 411
+OUT = ROOT / "mining_data" / "comparable.csv"  # where the results are saved: start at ROOT (the parent folder, mining-research), then go into mining_data. Written on line 415
+ADDED = ["std_value", "std_unit", "basis", "cost_basis", "std_note", "ratio_warning"]  # the 6 extra columns comparable.csv gets, on top of the 13 in data.csv. Used on lines 343, 389 and 416
 
 LB, OZ = 0.45359237e-3, 31.1034768e-6  # tonnes in one pound and in one troy ounce. Used on lines 26, 27 and 67
 TONNES = {"t": 1, "wmt": 1, "dmt": 1, "kt": 1e3, "Mt": 1e6, "lb": LB,  # tonnes in each unit, like 1 kt = 1,000. wmt and dmt are wet and dry tonnes. Used on lines 87 and 106
           "oz": OZ, "koz": OZ * 1e3, "Moz": OZ * 1e6}
 METAL = {"copper": "kt", "zinc": "kt", "lead": "kt", "nickel": "kt", "molybdenum": "kt",  # the unit each metal's amounts end up in, like copper in kt. Used on lines 62, 82 and 84
          "aluminium": "kt", "alumina": "kt", "uranium": "t", "gold": "koz", "silver": "Moz"}
-BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 62, 84, 85, 129 and 311
+BULK = {"iron ore": "Mt", "energy coal": "Mt", "steelmaking coal": "Mt", "coal": "Mt",  # the same for things sold as ore, coal or concentrate, like iron ore in Mt. Used on lines 62, 84, 85, 129 and 312
         "bauxite": "Mt", "lithium": "kt", "manganese": "kt"}
 PER = {"copper": "lb", "zinc": "lb", "lead": "lb", "nickel": "lb", "molybdenum": "lb",  # the unit for prices and costs, like copper per lb. Used on line 99
        "uranium": "lb", "gold": "oz", "silver": "oz", "manganese": "dmtu"}  # anything not listed is per t
@@ -38,7 +38,7 @@ FORMS = ("contained", "payable", "recovered", "recoverable", "saleable", "market
          "bauxite", "ore", "coal", "concentrate", "product", "produced", "sold", "SC6", "FOB")
 
 
-class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 394, which saves the reason in std_note
+class Unsafe(Exception):  # our own custom error, for a unit we can't convert safely, like tonnes of ore for copper. Caught on line 399, which saves the reason in std_note
     """The unit can't be converted safely; the message says why."""
 
 
@@ -50,7 +50,7 @@ def standardise(row):
     """Return (number, std_unit, basis) for a row that has a value."""
     commodity, metric, unit = row["commodity"], row["metric"], row["unit"]  # short names, so we can write unit instead of row["unit"]
     value = float(row["value"])  # text to a number
-    if metric in FINANCIAL | OPTIONAL:  # money, like revenue or one commodity's sales: standardise it to millions
+    if metric in FINANCIAL | OPTIONAL | DEBT:  # money, like revenue, total debt or one commodity's sales: standardise it to millions
         if unit not in SCALE or not unit:  # has to be thousand, million or billion, and not blank
             raise Unsafe(f"unknown money unit '{unit}'")
         basis = leases(row["notes"]) if metric == "net_debt" else ""  # for net debt, what the notes say about leases, like leases excluded. Blank for other money
@@ -179,7 +179,7 @@ def cost_basis(notes):  # reads a unit cost's notes to say which kind of cost it
 
 # Unit of each result; "" keeps the inputs' unit. An input that is itself a formula must come first.
 FINANCIAL_FORMULAS = {
-    formulas.ebit: "", formulas.free_cash_flow: "",
+    formulas.ebit: "", formulas.free_cash_flow: "", formulas.net_debt_calculated: "",
     formulas.ebitda_margin: "%", formulas.ebit_margin: "%", formulas.net_profit_margin: "%",
     formulas.free_cash_flow_margin: "%", formulas.cash_conversion: "%",
     formulas.net_debt_to_ebitda: "x", formulas.ebitda_to_interest_paid: "x",
@@ -201,7 +201,8 @@ LABEL = {"ebitda": "EBITDA", "revenue": "revenue", "net_debt": "net debt", "cape
          "interest_paid": "interest paid", "operating_cash_flow": "operating cash flow",
          "depreciation": "depreciation", "net_profit": "net profit", "ebit": "EBIT",
          "free_cash_flow": "free cash flow", "realised_price": "realised price",
-         "unit_cost": "unit cost", "unit_margin": "unit margin", "commodity_revenue": "commodity revenue"}
+         "unit_cost": "unit cost", "unit_margin": "unit margin", "commodity_revenue": "commodity revenue",
+         "total_debt": "total debt", "lease_liabilities": "lease liabilities", "cash": "cash"}
 
 
 def leases(notes, issues=""):
@@ -367,7 +368,11 @@ def formula_rows(rows, issues):
             row["std_value"] = text(answer)
             row["std_unit"] = unit or inputs[0]["std_unit"]
             parts = [f"{LABEL[m]} {text(n)}" for m, n in zip(needs, numbers)]
-            row["notes"] = f"Calculated: {(' / ' if unit else ' - ').join(parts)}, {inputs[0]['std_unit']}."
+            sums = (" / " if unit else " - ").join(parts)
+            if name == "net_debt_calculated":  # the only one that adds: debt + leases - cash
+                sums = f"{parts[0]} + {parts[1]} - {parts[2]}"
+                row["basis"] = "leases included"
+            row["notes"] = f"Calculated: {sums}, {inputs[0]['std_unit']}."
             if formula in UNIT_FORMULAS:
                 row["ratio_warning"] = unit_warnings(table["realised_price"], table["unit_cost"])
             else:

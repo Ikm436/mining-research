@@ -52,6 +52,8 @@ expect(std("copper", "unit_cost", "per lb payable copper", "2", "USD"), "2", "US
 expect(std("iron ore", "unit_cost", "per wmt sold", "20", "USD"), "20", "USD per t", "sold, wet", "")
 expect(std("iron ore", "realised_price", "per dmt", "90", "USD"), "90", "USD per t", "dry", "")
 
+expect(std("group", "total_debt", "thousand", "2500", "CAD"), "2.5", "CAD million", "", "")
+
 # not safe to convert: blank, with a reason
 for commodity, metric, unit, reason in [
         ("copper", "reserves", "Mt ore (dry)", "tonnes of ore, not copper"),
@@ -98,7 +100,7 @@ def ratios(issues="", **changes):
 MARGIN, DEBT, COVER, CAPEX = ("ebitda_margin", "net_debt_to_ebitda", "ebitda_to_interest_paid",
                               "capex_to_operating_cash_flow")
 clean = ratios()
-assert {m: r["std_value"] for m, r in clean.items()} == {
+assert {m: r["std_value"] for m, r in clean.items() if m != "net_debt_calculated"} == {
     "ebit": "600", "free_cash_flow": "300", MARGIN: "50", "ebit_margin": "30", "net_profit_margin": "10",
     "free_cash_flow_margin": "15", "cash_conversion": "60", DEBT: "0.5", COVER: "20",
     "ebit_to_interest_paid": "12", CAPEX: "0.5"}
@@ -111,6 +113,26 @@ assert ratios(net_debt={"value": ""})[DEBT]["std_note"] == "missing net debt"
 assert ratios(net_debt=None)[DEBT]["std_value"] == ""
 assert ratios(revenue={"value": "0"})[MARGIN]["std_note"] == "revenue is zero"
 assert ratios(capex={"currency": "AUD"})[CAPEX]["std_note"] == "inputs are in different currencies"
+
+
+# net debt worked out from the debt figures. The company's own net_debt is never touched, even if it is blank or different
+def owed(**changes):
+    rows = {"total_debt": row("total_debt", "700000", "thousand"), "lease_liabilities": row("lease_liabilities", "100"),
+            "cash": row("cash", "300"), "net_debt": row("net_debt", "450", notes="Not published.")}
+    out = compare.compare([r | changes.get(m, {}) for m, r in rows.items()])
+    return {r["metric"]: r for r in out}
+
+
+mine = owed()
+assert (mine["net_debt_calculated"]["std_value"], mine["net_debt_calculated"]["std_unit"]) == ("500", "USD million")
+assert mine["net_debt_calculated"]["notes"] == ("Calculated: total debt 700 + lease liabilities 100 - cash 300, USD million.")
+assert mine["net_debt_calculated"]["basis"] == "leases included"
+assert mine["net_debt"]["std_value"] == "450"
+assert owed(net_debt={"value": ""})["net_debt"]["std_value"] == ""
+assert owed(cash={"value": "900"})["net_debt_calculated"]["std_value"] == "-100"  # more cash than debt
+assert owed(cash={"value": ""})["net_debt_calculated"]["std_note"] == "missing cash"
+assert owed(cash={"currency": "AUD"})["net_debt_calculated"]["std_note"] == "inputs are in different currencies"
+assert clean["net_debt_calculated"]["std_note"] == "missing total debt and lease liabilities and cash"
 
 
 def warns(ratio, wanted, issues="", **changes):

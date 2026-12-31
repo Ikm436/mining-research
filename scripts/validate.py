@@ -1,43 +1,46 @@
 #!/usr/bin/env python3
-"""Check companies/<ticker>/data.csv against SCHEMA.md, and the company descriptions and mines in mining_data/.
+"""Check companies/<ticker>/data.csv against SCHEMA.md, and the hand-entered files in mining_data/: descriptions, lending terms and mines.
 
 Usage: python3 scripts/validate.py [TICKER ...]   (default: every company)
 """
 # These tools all come with Python, so there is nothing to install.
-import csv  # reads data.csv and turns each line into a dictionary. Used on lines 46 and 252
-import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 36
-import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 431
-from collections import Counter  # counts things, to spot the same row entered twice. Used on line 54
-from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 84 and 286
+import csv  # reads data.csv and turns each line into a dictionary. Used on lines 49 and 258
+import re  # checks text matches a pattern: 12.5 is a number, 2,030 isn't because of the comma. Used on line 39
+import sys  # reads the tickers typed in the terminal, and tells it pass or fail at the end. Used on line 453
+from collections import Counter  # counts things, to spot the same row entered twice. Used on line 57
+from datetime import date  # checks a date is real: 2025-02-30 gives an error. Used on lines 87 and 321
 from pathlib import Path  # finds files and folders, like companies/ on line 14
 
-COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 408, 413, 415 and 421
-# The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 47
+COMPANIES = Path(__file__).resolve().parent.parent / "companies"  # from this file: up to scripts, up to mining-research, then down into companies. Used on lines 430, 435, 437 and 443
+# The rule: every data.csv must have exactly these columns, in this order. A typo like "tiker" gives an error. Checked on line 50
 COLUMNS = ["ticker", "commodity", "asset", "fiscal_year", "period_end", "metric", "value",
            "unit", "currency", "source_url", "page", "flag", "notes"]
-# Money figures for the whole company. Every company needs a row for each of these, for all 5 years. Used on lines 27, 75, 79, 81 and 139
+# Money figures for the whole company. Every company needs a row for each of these, for all 5 years. Used on lines 30, 78, 82, 84, 142 and 144
 FINANCIAL = {"revenue", "ebitda", "depreciation", "operating_cash_flow", "capex", "net_debt",
              "interest_paid", "net_profit"}
-# Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost. Used on lines 79, 141 and 143
+# Figures for one commodity, like BHP's copper. Smaller commodities don't need unit_cost. Used on lines 82, 146 and 148
 OPERATING = {"production", "grade", "unit_cost", "realised_price", "reserves",
              "revenue_share"}
-# Figures a company can have but doesn't need. commodity_revenue is one commodity's sales in money, like BHP's copper: 24485 million. Used on lines 27, 75 and 79
+# Figures a company can have but doesn't need. commodity_revenue is one commodity's sales in money, like BHP's copper: 24485 million. Used on lines 30, 78 and 82
 OPTIONAL = {"commodity_revenue"}
-# Metrics that must have a currency: all of FINANCIAL and OPTIONAL, plus these two. The rest are tonnes, ounces or %. Checked on line 96
-MONEY = FINANCIAL | OPTIONAL | {"unit_cost", "realised_price"}
-SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 220, 225, 226, 302, 334 to 336 and 347, and in compare.py
-# Warning labels for the flag column. It must be one of these 4. They don't change the number. Checked on line 77
+# What the whole company owes and when, like Champion's total_debt: 962763 thousand. A company can leave out all 7, but not just some of them. Used on lines 30, 78, 82, 84, 143 and 144
+DEBT = {"total_debt", "lease_liabilities", "cash", "debt_due_1y", "debt_due_1_to_5y", "debt_due_after_5y",
+        "undrawn_facilities"}
+# Metrics that must have a currency: all of FINANCIAL, OPTIONAL and DEBT, plus these two. The rest are tonnes, ounces or %. Checked on line 99
+MONEY = FINANCIAL | OPTIONAL | DEBT | {"unit_cost", "realised_price"}
+SCALE = {"": 1, "thousand": 1e3, "million": 1e6, "billion": 1e9}  # what the number words mean, like million = 1,000,000. Used on lines 225, 230, 231, 286, 356 to 358 and 369, and in compare.py
+# Warning labels for the flag column. It must be one of these 4. They don't change the number. Checked on line 80
 FLAGS = {
     "",              # nothing special
     "restated",      # the company changed it later: South32's 2023 revenue was 7429, now 5646
     "stale",         # out of date at year-end: Evolution's 2023 copper reserves were counted in Dec 2022
     "partial_year",  # a mine owned for only part of the year: Barrick sold Hemlo and Tongon in late 2025
 }
-NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 90, 181, 215, 218, 302, 387 and 395
-YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 122, 131, 203 and 204
-MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 203 and 204
-KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 205
-NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 165
+NUMBER = re.compile(r"-?\d+(\.\d+)?")  # value must be a plain number: 2030, -475 and 12.5 pass, 2,030 and $50 don't. Used on lines 93, 186, 220, 223, 286, 409 and 417
+YEARS = 5  # each company needs its last 5 years: if the newest is 2025, that's 2021 to 2025. Used on lines 125, 134, 208 and 209
+MIN_SHARE = 5  # % of revenue; a commodity below this in every year is left out, unless marked KEEP. Used on lines 208 and 209
+KEEP = "KEEP: major producer"  # typed by hand in the notes in data.csv, to keep a small commodity that still matters, like BHP's gold. Looked for on line 210
+NO_MINE_FIGURES = "no mine figures published"  # typed by hand in the notes in data.csv, when grade or unit cost is blank and the mines have none either. Looked for on line 170
 
 
 def validate(path, ticker):
@@ -46,22 +49,22 @@ def validate(path, ticker):
         reader = csv.DictReader(f)  # gets ready to read f, but reads no rows yet
         if reader.fieldnames != COLUMNS:  # reads only the headers: are they exactly the same as COLUMNS?
             return [f"columns are {reader.fieldnames}, expected {COLUMNS}"]  # no: stop here and say what's wrong
-        rows = list(reader)  # yes: now read every row, each as a dictionary. Used on lines 57, 113 and 156
+        rows = list(reader)  # yes: now read every row, each as a dictionary. Used on lines 60, 116 and 161
     if not rows:  # the headers were right, but there is nothing under them
         return ["no data rows"]  # stop here, there is nothing to check
 
-    errors = []  # every mistake found goes in here. Still empty at the end = the file passes. Handed back on line 169
-    seen = Counter()  # counts each row, to spot the same one entered twice. Added to on line 101, checked on line 107
-    commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group". Added to on line 102, used on lines 133 and 136
-    group = {}  # the company-wide rows, to check no years are missing. Filled on line 104, used on lines 133, 135, 149 and 161
+    errors = []  # every mistake found goes in here. Still empty at the end = the file passes. Handed back on line 174
+    seen = Counter()  # counts each row, to spot the same one entered twice. Added to on line 104, checked on line 110
+    commodities = {"group"}  # every commodity found, like copper or gold. Starts with "group". Added to on line 105, used on lines 136 and 139
+    group = {}  # the company-wide rows, to check no years are missing. Filled on line 107, used on lines 136, 138, 154 and 166
     for n, row in enumerate(rows, 2):  # n is the line number in data.csv: files count from 1, not 0, and line 1 is the headers
-        def err(msg):  # a shortcut for the checks: adds the message to errors, with its row number in front. Used on lines 62 to 99
+        def err(msg):  # a shortcut for the checks: adds the message to errors, with its row number in front. Used on lines 65 to 102
             errors.append(f"row {n}: {msg}")
 
         if None in row or None in row.values():  # too many columns, or too few. A comma in 2,030 would do it
             err("wrong number of columns")
             continue  # skip the other checks for this row only, because its boxes don't line up. Then on to the next row
-        # this row's boxes, under shorter names. They are replaced each time the loop goes to the next row. Used on lines 71 to 104
+        # this row's boxes, under shorter names. They are replaced each time the loop goes to the next row. Used on lines 74 to 107
         commodity = row["commodity"]
         metric = row["metric"]
         year = row["fiscal_year"]
@@ -72,13 +75,13 @@ def validate(path, ticker):
             err(f"commodity {commodity!r} must be lower case and not blank")
         if not asset or asset != asset.strip() or (asset != "group" and asset.lower() == "group"):  # is it filled in, as "group" or a mine name?
             err(f"asset {asset!r} must be 'group' or a mine name")
-        if metric in FINANCIAL | OPTIONAL and asset != "group":  # is a company figure, like revenue or total copper sales, on a mine's row?
+        if metric in FINANCIAL | OPTIONAL | DEBT and asset != "group":  # is a company figure, like revenue or total copper sales, on a mine's row?
             err(f"metric {metric!r} is only allowed for asset 'group'")
         if row["flag"] not in FLAGS:  # is it one of the 4 flags?
             err(f"unknown flag {row['flag']!r}")
-        if metric not in FINANCIAL | OPERATING | OPTIONAL:  # is it a metric we know? "revenu" isn't
+        if metric not in FINANCIAL | OPERATING | OPTIONAL | DEBT:  # is it a metric we know? "revenu" isn't
             err(f"unknown metric {metric!r}")
-        elif (metric in FINANCIAL) != (commodity == "group"):  # is it on the right kind of row? revenue is for group, production is for copper
+        elif (metric in FINANCIAL | DEBT) != (commodity == "group"):  # is it on the right kind of row? revenue is for group, production is for copper
             err(f"metric {metric!r} not allowed for commodity {commodity!r}")
         try:  # turning text into a date crashes if Python can't read it, like 31/12/2023 
             if str(date.fromisoformat(row["period_end"]).year) != year:  # does the date's year match fiscal_year?
@@ -87,7 +90,7 @@ def validate(path, ticker):
             err(f"period_end {row['period_end']!r} is not YYYY-MM-DD")
 
         if row["value"]:  # there is a number, so check everything that goes with it. A good row: ebitda, 3987, million, USD, link, page 62
-            if not NUMBER.fullmatch(row["value"]):  # is it a plain number? "3,987" in quotes gets caught here. Without quotes it splits in two, so the column check on line 61 gets it
+            if not NUMBER.fullmatch(row["value"]):  # is it a plain number? "3,987" in quotes gets caught here. Without quotes it splits in two, so the column check on line 64 gets it
                 err(f"value {row['value']!r} is not a plain number")
             if not row["source_url"].startswith(("https://", "http://")) or not row["page"]:  # does it have a link and a page? "Barrick annual report" isn't a link
                 err("value has no source_url or page")
@@ -98,10 +101,10 @@ def validate(path, ticker):
         elif not row["notes"]:  # no number, so do the notes say why? Caught: value and notes both blank
             err("blank value needs an explanation in notes")
         # Not checks: these keep notes on each row, to use after the loop
-        seen[commodity, asset, metric, year] += 1  # count this row. Entered twice = 2, reported as a duplicate on line 107
-        commodities.add(commodity)  # remember the commodity, like copper. A set only keeps it once. Used on lines 133 and 136
+        seen[commodity, asset, metric, year] += 1  # count this row. Entered twice = 2, reported as a duplicate on line 110
+        commodities.add(commodity)  # remember the commodity, like copper. A set only keeps it once. Used on lines 136 and 139
         if asset == "group":  # company-wide rows only. Mines are skipped, so they don't need all 5 years
-            group[commodity, metric, year] = row  # save the row, to look for missing years on line 149, and blank grades or unit costs on line 161
+            group[commodity, metric, year] = row  # save the row, to look for missing years on line 154, and blank grades or unit costs on line 166
 
     # The same in one line: errors += [f"duplicate: {' / '.join(k)} appears {c} times" for k, c in seen.items() if c > 1]
     for k, c in seen.items():  # k is the row's details, c is how many times it was seen
@@ -114,11 +117,11 @@ def validate(path, ticker):
         text = r["fiscal_year"] or ""  # a row that is too short has None here, so use "" instead
         if text.isdigit():  # only digits, like "2025". A typo like "FY25" is skipped, because int("FY25") would crash
             years.append(int(text))  # "2025" is text, 2025 is a number, so now we can count back from it
-    if years:  # at least one year was found. If not, skip to line 169, because max() crashes on an empty list
+    if years:  # at least one year was found. If not, skip to line 174, because max() crashes on an empty list
         
         # The same in one line: expected = {str(max(years) - i) for i in range(YEARS)}
         newest = max(years)  # the latest year in the file, like 2026
-        expected = set()  # an empty box for the 5 years there should be. A set, not a list, so line 129 can use - on it
+        expected = set()  # an empty box for the 5 years there should be. A set, not a list, so line 132 can use - on it
         for i in range(YEARS):  # i goes 0, 1, 2, 3, 4
             expected.add(str(newest - i))  # 2026 - 0 = 2026, 2026 - 1 = 2025... down to 2022
         
@@ -137,6 +140,8 @@ def validate(path, ticker):
             # The same in one line: required = FINANCIAL if c == "group" else OPERATING if c in main else OPERATING - {"unit_cost"}
             if c == "group":  # the whole company needs all 8, like revenue and capex
                 required = FINANCIAL
+                if any(m in DEBT for _, m, _ in group):  # it has some debt figures, so it needs all 7. A missing one must be a blank row that says why
+                    required = FINANCIAL | DEBT
             elif c in main:  # a main commodity, like BHP's copper, needs all 6
                 required = OPERATING
             else:  # a smaller one, like BHP's gold, doesn't need unit_cost
@@ -203,7 +208,7 @@ def main_commodities(commodities, group, years):
     errors = [f"{c}: under {MIN_SHARE}% of revenue in all {YEARS} years, leave it out or note '{KEEP}'"  # too small to include: all 5 years published, even the highest is under 5%, and no KEEP note
               for c, s in sorted(shares.items()) if len(s) == YEARS and max(s) < MIN_SHARE
               and not any(KEEP in group[c, "revenue_share", y]["notes"] for y in years)]
-    return main, errors  # the main commodities, and any that are too small. Both go back to line 133
+    return main, errors  # the main commodities, and any that are too small. Both go back to line 136
 
 
 def shares_over_100(group, years):  # catches a wrong commodity_revenue: one part can't be bigger than the whole
@@ -226,14 +231,15 @@ def shares_over_100(group, years):  # catches a wrong commodity_revenue: one par
         share = total / (float(revenue["value"]) * SCALE[revenue["unit"]]) * 100  # BHP 2026: 53958 million of 58760 million = 91.8%
         if round(share, 1) > 100:  # rounded first, so 100.04 passes: published numbers are rounded too
             errors.append(f"commodity_revenue / {y}: shares add up to {share:.1f}% of revenue, more than 100%")
-    return errors  # goes back to line 135
+    return errors  # goes back to line 138
 
 
-# ---------- company descriptions: about.csv and customer_locations.csv ----------
+# ---------- company descriptions and lending terms: about.csv, customer_locations.csv and lending_terms.csv ----------
 
 ABOUT_COLUMNS = ["ticker", "field", "text", "basis", "as_of", "source_url", "page", "notes"]
 LOCATION_COLUMNS = ["ticker", "fiscal_year", "location", "value", "unit", "currency", "source_url", "page"]
 FIELDS = {"customers", "revenue_model", "headquarters", "markets", "leadership"}  # every company in about.csv needs all 5
+LENDING_FIELDS = {"covenants", "security", "hedging", "refinancing"}  # every company in lending_terms.csv needs all 4
 # Groups of countries, so markets skips them. Add a new one here when a filing uses it
 REGIONS = {"Africa", "Asia", "Europe", "Middle East", "North America", "South America", "Other", "Other countries",
            "Rest of Africa", "Rest of Asia", "Rest of Europe", "Rest of Latin America", "Rest of Middle East",
@@ -268,30 +274,8 @@ def validate_about(folder, companies):
         return errors
 
     tickers = {p.name for p in companies.glob("*") if p.is_dir()}  # the real ones: the folder names
-    fields = {}  # each about.csv row by company and field, like BHP, markets
-    for row in about:
-        name = f"{row['ticker']} / {row['field']}"
-        if row["ticker"] not in tickers:
-            errors.append(f"{name}: unknown ticker")
-        if row["field"] not in FIELDS:
-            errors.append(f"{name}: unknown field")
-        if (row["ticker"], row["field"]) in fields:
-            errors.append(f"{name}: duplicate")
-        fields[row["ticker"], row["field"]] = row
-        if row["text"]:
-            errors += source_errors(name, row)
-            if row["basis"] not in ("stated", "inferred"):
-                errors.append(f"{name}: basis must be stated or inferred")
-            try:
-                date.fromisoformat(row["as_of"])
-            except ValueError:
-                errors.append(f"{name}: as_of {row['as_of']!r} is not YYYY-MM-DD")
-        if (not row["text"] or row["basis"] == "inferred") and not row["notes"]:  # why is it blank, or how was it worked out?
-            errors.append(f"{name}: blank or inferred text needs an explanation in notes")
-    for ticker in sorted({r["ticker"] for r in about + locations}):  # each company in either file
-        missing = sorted(f for f in FIELDS if (ticker, f) not in fields)
-        if missing:
-            errors.append(f"{ticker}: missing {', '.join(missing)} in about.csv")
+    companies_used = {r["ticker"] for r in about + locations}  # each company in either file
+    fields, errors = text_errors("about.csv", about, FIELDS, tickers, companies_used)
 
     by_company = {}  # each company's locations, like BHP: China, Japan...
     for row in locations:
@@ -306,6 +290,44 @@ def validate_about(folder, companies):
     for ticker, rows in sorted(by_company.items()):
         errors += location_errors(ticker, rows, fields.get((ticker, "markets")), companies / ticker / "data.csv")
     return errors
+
+
+def validate_lending(folder, companies):
+    """Return the mistakes in lending_terms.csv in folder. It is set up like about.csv, with its own fields."""
+    rows, errors = read(folder / "lending_terms.csv", ABOUT_COLUMNS)
+    if errors:
+        return errors
+    tickers = {p.name for p in companies.glob("*") if p.is_dir()}
+    return text_errors("lending_terms.csv", rows, LENDING_FIELDS, tickers, {r["ticker"] for r in rows})[1]
+
+
+def text_errors(file, rows, wanted, tickers, companies_used):
+    """Check a file with one short text per company per field. Return its rows by company and field, and the mistakes."""
+    fields, errors = {}, []  # fields: each row by company and field, like BHP, markets
+    for row in rows:
+        name = f"{row['ticker']} / {row['field']}"
+        if row["ticker"] not in tickers:
+            errors.append(f"{name}: unknown ticker")
+        if row["field"] not in wanted:
+            errors.append(f"{name}: unknown field")
+        if (row["ticker"], row["field"]) in fields:
+            errors.append(f"{name}: duplicate")
+        fields[row["ticker"], row["field"]] = row
+        if row["text"]:
+            errors += source_errors(name, row)
+            if row["basis"] not in ("stated", "inferred"):
+                errors.append(f"{name}: basis must be stated or inferred")
+            try:
+                date.fromisoformat(row["as_of"])
+            except ValueError:
+                errors.append(f"{name}: as_of {row['as_of']!r} is not YYYY-MM-DD")
+        if (not row["text"] or row["basis"] == "inferred") and not row["notes"]:  # why is it blank, or how was it worked out?
+            errors.append(f"{name}: blank or inferred text needs an explanation in notes")
+    for ticker in sorted(companies_used):
+        missing = sorted(f for f in wanted if (ticker, f) not in fields)
+        if missing:
+            errors.append(f"{ticker}: missing {', '.join(missing)} in {file}")
+    return fields, errors
 
 
 def source_errors(name, row):
@@ -419,10 +441,10 @@ def main(tickers):  # starts the script. Nothing to do with the main commodities
         print(f"{ticker}: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")  # like: BHP: OK, or BHP: FAIL, 2 problem(s)
         failed = failed or bool(errors)  # once one company fails, this stays True
     folder = COMPANIES.parent / "mining_data"
-    errors = validate_about(folder, COMPANIES) + validate_mines(folder, COMPANIES)  # the descriptions and the mines, for every company
+    errors = validate_about(folder, COMPANIES) + validate_lending(folder, COMPANIES) + validate_mines(folder, COMPANIES)  # the hand-entered files, for every company
     for e in errors:
-        print(f"descriptions and mines: {e}")
-    print(f"descriptions and mines: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
+        print(f"descriptions, lending terms and mines: {e}")
+    print(f"descriptions, lending terms and mines: {'FAIL, ' + str(len(errors)) + ' problem(s)' if errors else 'OK'}")
     failed = failed or bool(errors)
     return 1 if failed else 0  # 0 tells the terminal it all passed, 1 means something failed
 

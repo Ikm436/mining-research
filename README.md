@@ -42,7 +42,7 @@ No script reads the PDFs. Each number is found in a filing and entered in `data.
 6. **Check it.** `validate.py` looks for missing years, missing sources, duplicates, badly formatted values and commodity sales that add up to more than total revenue. It can't tell whether a number matches the filing, so check that against the cited page.
 7. **Build the finished file.** `compare.py` puts every company on common units, runs the formulas and saves `mining_data/comparable.csv`.
 
-Company descriptions and mines are entered by hand in `mining_data/about.csv`, `mining_data/customer_locations.csv` and `mining_data/mines.csv`. `validate.py` checks them every time it runs.
+Company descriptions, lending terms and mines are entered by hand in `mining_data/about.csv`, `mining_data/customer_locations.csv`, `mining_data/lending_terms.csv` and `mining_data/mines.csv`. `validate.py` checks them every time it runs.
 
 To correct a number, change it in the company's `data.csv` and repeat steps 6 and 7. Never edit `comparable.csv`, because `compare.py` overwrites it.
 
@@ -55,7 +55,7 @@ python3 -m pip install git+https://github.com/Ikm436/mining-research.git
 ```
 
 ```python
-from mining_data import about, customer_locations, formulas, get, load, mines
+from mining_data import about, customer_locations, formulas, get, lending_terms, load, mines
 
 get("BHP", "ebit", 2025)  # one number for one company
 
@@ -66,6 +66,7 @@ formulas.ebit(ebitda=1000, depreciation=400)  # the same formula on your own num
 
 about("BHP")["headquarters"]  # "Melbourne, Australia"
 customer_locations("BHP")  # revenue by customer country, one dict per location
+lending_terms("CIA")["security"]  # "Bank loans secured on Bloom Lake's owner; notes unsecured"
 mines("BHP")[0]["latitude"]  # -24.27, one dict per mine
 ```
 
@@ -75,6 +76,7 @@ mines("BHP")[0]["latitude"]  # -24.27, one dict per mine
 - A number that isn't published is `None`, not 0. If `value` is there but `std_value` is `None`, `std_note` says why.
 - `about()` gives a short text for each of `customers`, `revenue_model`, `headquarters`, `markets` and `leadership`. Whether each is stated or inferred, and its page, are in `mining_data/about.csv`. A text is `""` if the filing doesn't say. Leaders are as of the filing date in `as_of`, so check older ones.
 - `customer_locations()` covers the newest year only. It returns an empty list if the company doesn't publish it: Agnico, Barrick, Champion, Evolution, Northern Star and Sandfire.
+- `lending_terms()` gives a short text for each of `covenants`, `security`, `hedging` and `refinancing`, for the newest year. Details and pages are in `mining_data/lending_terms.csv`. So far it covers only Champion (CIA).
 - `mines()` gives each company's main mines, up to 8, with `share`, `latitude` and `longitude` as numbers. They are for a map, not a full list: mines left out are in each company's `issues.md`. Ownership and status are as of the filing in `source_url`.
 - For pandas: `pd.DataFrame(load())`.
 - Read [Before you compare companies](#before-you-compare-companies) first.
@@ -87,6 +89,7 @@ All are in `mining_data/formulas.py`. These are already worked out, so load them
 |---|---|
 | ebit | EBITDA - depreciation and amortisation (both are in the `depreciation` metric) |
 | free_cash_flow | operating cash flow - capex |
+| net_debt_calculated | total debt + lease liabilities - cash |
 | ebitda_margin, ebit_margin, net_profit_margin, free_cash_flow_margin | each / revenue, % |
 | cash_conversion | operating cash flow / EBITDA, % |
 | net_debt_to_ebitda | net debt / EBITDA |
@@ -97,6 +100,8 @@ All are in `mining_data/formulas.py`. These are already worked out, so load them
 | unit_margin_percent | unit margin / realised price, % |
 
 `growth(current, previous)` and `reserves_to_production_ratio(reserves, production)` are functions only. Whether they are fair depends on the notes of the two rows: a mine may have been sold between the years, and reserves are often at 100% while production is the company's share.
+
+`net_debt` is the figure a company published itself, and is sometimes blank. `net_debt_calculated` is worked out the same way for every company, so the two can differ. `net_debt_to_ebitda` uses the company's own `net_debt`. `net_debt_calculated` is blank until a company's debt figures are entered: so far, only Champion's are.
 
 `revenue_share` is the % a company published itself, and is often blank. `revenue_share_calculated` is worked out from its sales in money (`commodity_revenue`), so it covers more companies and years. South32 has none, and BHP, Evolution, Freeport, Lundin and Rio Tinto have gaps: see their `issues.md`. Sandfire has none either, because it publishes its sales by metal only as percentages. The commodities rarely reach 100%, because small by-products, freight and services aren't listed.
 

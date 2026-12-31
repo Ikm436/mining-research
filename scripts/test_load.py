@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import mining_data
-from mining_data import about, customer_locations, formulas, get, load, mines
+from mining_data import about, customer_locations, formulas, get, lending_terms, load, mines
 
 rows = load()
 assert len({r["ticker"] for r in rows}) == 18
@@ -25,6 +25,7 @@ assert get("S32", "ebit", 2026) == 1717
 assert get("ABX", "unit_margin", 2025, commodity="gold") == 3501 - 1637
 assert get("SCCO", "revenue_share_calculated", 2025, commodity="copper") == 74.7675  # Southern Copper publishes 74.8
 assert get("CIA", "net_debt", 2026) is None  # not published
+assert round(get("CIA", "net_debt_calculated", 2026), 3) == round(962.763 + 117.761 - 296.788, 3)  # so it is worked out
 keys = [(r["ticker"], r["metric"], r["fiscal_year"], r["commodity"], r["asset"]) for r in rows]
 assert len(keys) == len(set(keys))  # get() relies on one row per combination
 try:
@@ -41,6 +42,7 @@ assert about("CIA")["markets"] == "" and customer_locations("CIA") == []  # Cham
 places = customer_locations("BHP")
 assert (places[0]["location"], places[0]["value"], places[0]["fiscal_year"]) == ("China", 34206.0, 2026)
 assert sum(p["value"] for p in places) == get("BHP", "revenue", 2026)
+assert set(lending_terms("CIA")) == {"covenants", "security", "hedging", "refinancing"}
 [escondida] = [m for m in mines("BHP") if m["mine"] == "Escondida"]
 assert (escondida["share"], escondida["latitude"], escondida["longitude"]) == (57.5, -24.27, -69.07)  # numbers, not text
 assert all(1 <= len(mines(ticker)) <= 8 for ticker in {r["ticker"] for r in rows})
@@ -48,7 +50,7 @@ real_read = mining_data._read
 mining_data._read = lambda name: [row | {"latitude": "", "longitude": ""} for row in real_read(name)]
 assert mines("BHP")[0]["latitude"] is None and mines("BHP")[0]["longitude"] is None  # blank is None, never 0
 mining_data._read = real_read
-for function in (about, customer_locations, mines):
+for function in (about, customer_locations, lending_terms, mines):
     try:
         function("BPH")
     except ValueError:

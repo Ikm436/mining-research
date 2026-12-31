@@ -12,4 +12,4 @@ requires-python = ">=3.9"
 packages = ["mining_data"]
 
 [tool.setuptools.package-data]
-mining_data = ["comparable.csv", "about.csv", "customer_locations.csv", "mines.csv"]
+mining_data = ["comparable.csv", "about.csv", "customer_locations.csv", "lending_terms.csv", "mines.csv"]

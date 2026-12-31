@@ -23,6 +23,7 @@ One row per number, in `companies/<ticker>/data.csv`.
 ## Which rows are needed
 
 - **Group rows** for 5 consecutive years, blank where not published: all 8 financial metrics, and the operating metrics for each commodity listed, except `commodity_revenue`.
+- **Debt metrics are optional**, but a company that has any needs all 7 for all 5 years. If one isn't published, add a blank row and say why.
 - **`commodity_revenue` is optional.** Add it for every year the filings give a commodity's sales in money. In any year, a company's commodities can't add up to more than 100% of its `revenue`. If they do because the two are on different bases, leave that year out and explain it in `issues.md`.
 - **Main commodities** need `unit_cost`; by-products don't. A commodity is main if it has a unit cost of its own, or is the biggest by revenue. The validator treats any commodity with group `unit_cost` rows as main, so add them for every main commodity.
 - **Small commodities** are left out if under 5% of revenue in all 5 years. If a year's share isn't published, leave the commodity out only if the filing still shows it was under 5%. Exception: keep a small commodity if the company is a major producer of it, and put "KEEP: major producer" in the notes of its group `revenue_share` rows.
@@ -57,6 +58,22 @@ A row takes one flag. If two apply, use the first in this list and explain the o
 | interest_paid | Interest and finance costs paid, from the cash flow statement. Positive |
 | net_profit | Statutory profit after tax, including non-controlling interests. Losses negative. Give the owners' share in `notes` |
 
+## Debt metrics (commodity and asset = `group`)
+
+Optional. All are balances at year-end, and positive.
+
+| Metric | Definition |
+|---|---|
+| total_debt | Loans, bonds and other borrowings on the balance sheet, current + non-current, without leases. Give the face value in `notes` if it differs. If leases can't be taken out, say so |
+| lease_liabilities | Current + non-current. The current part is sometimes inside another line, such as accounts payable, so check the lease note |
+| cash | Cash and cash equivalents, from the balance sheet. Say in `notes` if it includes deposits or restricted cash, and give any short-term investments or restricted cash shown on other lines |
+| debt_due_1y | Debt due within a year, without leases. Use a table without interest if there is one. Say in `notes` whether it includes future interest |
+| debt_due_1_to_5y | The same, due after 1 year and within 5. Add the periods up if the filing splits them |
+| debt_due_after_5y | The same, due after 5 years |
+| undrawn_facilities | Loans agreed with lenders but not yet drawn. Say in `notes` if any can no longer be drawn, or if letters of credit have been taken off |
+
+`net_debt` stays the company's own figure. `compare.py` adds `net_debt_calculated` = `total_debt` + `lease_liabilities` - `cash`, so the two can differ.
+
 ## Operating metrics (by commodity)
 
 | Metric | Definition |
@@ -69,9 +86,9 @@ A row takes one flag. If two apply, use the first in this list and explain the o
 | revenue_share | The commodity's share of revenue, in %, as published. State the basis in `notes`. Leave it blank if no % is published, even if `commodity_revenue` is filled in |
 | commodity_revenue | Optional. Sales of the commodity in money, as published, for asset `group` only. Sales to outside customers, on the same basis as `revenue`. Say in `notes` if charges, by-products or price adjustments are treated differently |
 
-# Company descriptions and mines
+# Company descriptions, lending terms and mines
 
-Three files in `mining_data/`, one for all companies. They come from company filings only, like `data.csv`, except for the coordinates in `mines.csv`.
+Four files in `mining_data/`, one for all companies. They come from company filings only, like `data.csv`, except for the coordinates in `mines.csv`.
 
 ## about.csv: one row per company per field
 
@@ -93,6 +110,17 @@ Three files in `mining_data/`, one for all companies. They come from company fil
 | headquarters | City, country |
 | markets | The top three named countries by revenue, biggest first. Groups such as "Rest of Asia" are skipped. If only regions are published, the top three regions |
 | leadership | "Name, CEO; Name, Chair", with the real title if it differs. Check for a later announcement |
+
+## lending_terms.csv: one row per company per field
+
+Set up like `about.csv`, with the same columns and rules. Newest year only. A company needs all 4 fields.
+
+| Field | What it holds |
+|---|---|
+| covenants | The financial limits lenders set, such as a maximum debt to EBITDA, and whether they were met |
+| security | Whether the debt is secured, and on what |
+| hedging | What it has fixed in advance: metal prices, currencies or interest rates |
+| refinancing | What was refinanced lately, or falls due next. Include changes after year-end, and say in `notes` that they are |
 
 ## customer_locations.csv: one row per location
 

@@ -146,6 +146,7 @@ ABX,copper,group,2024,2024-12-31,commodity_revenue,855,million,USD,https://s25.q
 ABX,copper,group,2025,2025-12-31,commodity_revenue,1475,million,USD,https://s25.q4cdn.com/322814910/files/doc_financial/annual_reports/2025/Barrick_Annual_Report_2025.pdf,104,,Sales of copper in the revenue note.,1475,USD million,,,,
 ABX,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 5247 - depreciation 2102, USD million.",3145,USD million,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it"
 ABX,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 4378 - capex 2435, USD million.",1943,USD million,,,,capex includes capitalised interest
+ABX,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ABX,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 5247 / revenue 11985, USD million.",43.7797,%,,,,"EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 3145 / revenue 11985, USD million.",26.2411,%,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it; EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 3288 / revenue 11985, USD million.",27.4343,%,,,,
@@ -157,6 +158,7 @@ ABX,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 31
 ABX,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2435 / operating cash flow 4378, USD million.",0.5562,x,,,,capex includes capitalised interest
 ABX,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 4029 - depreciation 1997, USD million.",2032,USD million,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it"
 ABX,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 3481 - capex 3049, USD million.",432,USD million,,,,capex includes capitalised interest
+ABX,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ABX,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 4029 / revenue 11013, USD million.",36.584,%,,,,"EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 2032 / revenue 11013, USD million.",18.4509,%,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it; EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1017 / revenue 11013, USD million.",9.2345,%,,,,
@@ -168,6 +170,7 @@ ABX,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 20
 ABX,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 3049 / operating cash flow 3481, USD million.",0.8759,x,,,,capex includes capitalised interest
 ABX,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 3987 - depreciation 2043, USD million.",1944,USD million,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it"
 ABX,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 3732 - capex 3086, USD million.",646,USD million,,,,capex includes capitalised interest
+ABX,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ABX,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 3987 / revenue 11397, USD million.",34.9829,%,,,,"EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1944 / revenue 11397, USD million.",17.0571,%,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it; EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1953 / revenue 11397, USD million.",17.1361,%,,,,
@@ -179,6 +182,7 @@ ABX,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 19
 ABX,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 3086 / operating cash flow 3732, USD million.",0.8269,x,,,,capex includes capitalised interest
 ABX,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 5185 - depreciation 1915, USD million.",3270,USD million,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it"
 ABX,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 4491 - capex 3174, USD million.",1317,USD million,,,,capex includes capitalised interest
+ABX,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ABX,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 5185 / revenue 12922, USD million.",40.1254,%,,,,"EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 3270 / revenue 12922, USD million.",25.3057,%,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it; EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 3088 / revenue 12922, USD million.",23.8972,%,,,,
@@ -190,6 +194,7 @@ ABX,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 32
 ABX,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 3174 / operating cash flow 4491, USD million.",0.7067,x,,,,capex includes capitalised interest
 ABX,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 8157 - depreciation 1906, USD million.",6251,USD million,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it"
 ABX,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 7689 - capex 3821, USD million.",3868,USD million,,,,capex includes capitalised interest
+ABX,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ABX,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 8157 / revenue 16956, USD million.",48.1069,%,,,,"EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 6251 / revenue 16956, USD million.",36.866,%,,,,"EBITDA leaves out partners' share of the mines, depreciation includes it; EBITDA leaves out partners' share of the mines, revenue includes it"
 ABX,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 7154 / revenue 16956, USD million.",42.1916,%,,,,
@@ -348,6 +353,7 @@ AEM,gold,group,2024,2024-12-31,commodity_revenue,8174102,thousand,USD,https://s2
 AEM,gold,group,2025,2025-12-31,commodity_revenue,11741876,thousand,USD,https://s205.q4cdn.com/243646470/files/doc_financials/annual/2025/2025-Annual-Report.pdf,30,,Revenue from gold.,11741.876,USD million,,,,
 AEM,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 1800.591 - depreciation 738.129, USD million.",1062.462,USD million,,,,
 AEM,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 1345.308 - capex 896.998, USD million.",448.31,USD million,,,,capex includes exploration
+AEM,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 AEM,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 1800.591 / revenue 3869.625, USD million.",46.5314,%,,,,
 AEM,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1062.462 / revenue 3869.625, USD million.",27.4565,%,,,,
 AEM,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 561.945 / revenue 3869.625, USD million.",14.5219,%,,,,
@@ -359,6 +365,7 @@ AEM,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 10
 AEM,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 896.998 / operating cash flow 1345.308, USD million.",0.6668,x,,,,capex includes exploration
 AEM,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 2706.09 - depreciation 1094.691, USD million.",1611.399,USD million,,,,
 AEM,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 2096.636 - capex 1538.237, USD million.",558.399,USD million,,,,capex includes exploration
+AEM,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 AEM,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 2706.09 / revenue 5741.162, USD million.",47.1349,%,,,,
 AEM,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1611.399 / revenue 5741.162, USD million.",28.0675,%,,,,
 AEM,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 670.249 / revenue 5741.162, USD million.",11.6744,%,,,,
@@ -370,6 +377,7 @@ AEM,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 16
 AEM,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1538.237 / operating cash flow 2096.636, USD million.",0.7337,x,,,,capex includes exploration
 AEM,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 3236.466 - depreciation 1491.771, USD million.",1744.695,USD million,,,,
 AEM,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 2601.562 - capex 1654.129, USD million.",947.433,USD million,,,,capex includes exploration
+AEM,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 AEM,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 3236.466 / revenue 6626.909, USD million.",48.8382,%,,,,
 AEM,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1744.695 / revenue 6626.909, USD million.",26.3274,%,,,,
 AEM,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1941.307 / revenue 6626.909, USD million.",29.2943,%,,,,
@@ -381,6 +389,7 @@ AEM,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 17
 AEM,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1654.129 / operating cash flow 2601.562, USD million.",0.6358,x,,,,capex includes exploration
 AEM,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 4693.743 - depreciation 1514.076, USD million.",3179.667,USD million,,,,
 AEM,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 3960.892 - capex 1817.949, USD million.",2142.943,USD million,,,,capex includes exploration
+AEM,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 AEM,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 4693.743 / revenue 8285.753, USD million.",56.6484,%,,,,
 AEM,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 3179.667 / revenue 8285.753, USD million.",38.3751,%,,,,
 AEM,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1895.581 / revenue 8285.753, USD million.",22.8776,%,,,,
@@ -392,6 +401,7 @@ AEM,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 31
 AEM,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1817.949 / operating cash flow 3960.892, USD million.",0.459,x,,,,capex includes exploration
 AEM,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 8089.782 - depreciation 1645.297, USD million.",6444.485,USD million,,,,
 AEM,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 6817.113 - capex 2418.2, USD million.",4398.913,USD million,,,,capex includes exploration
+AEM,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 AEM,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 8089.782 / revenue 11907.851, USD million.",67.9365,%,,,,
 AEM,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 6444.485 / revenue 11907.851, USD million.",54.1196,%,,,,
 AEM,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 4461.461 / revenue 11907.851, USD million.",37.4666,%,,,,
@@ -673,6 +683,7 @@ ANTO,molybdenum,group,2024,2024-12-31,commodity_revenue,488.2,million,USD,https:
 ANTO,molybdenum,group,2025,2025-12-31,commodity_revenue,697.6,million,USD,https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf,198,,"Sum of the mine lines. Leaves out shipping services, shown separately. After treatment and refining charges. 536.9 + 160.7.",697.6,USD million,,,,
 ANTO,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 4836.2 - depreciation 1078.7, USD million.",3757.5,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 ANTO,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 3670.1 - capex 1773, USD million.",1897.1,USD million,,,,
+ANTO,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ANTO,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 4836.2 / revenue 7470.1, USD million.",64.7408,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 3757.5 / revenue 7470.1, USD million.",50.3005,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 2234.8 / revenue 7470.1, USD million.",29.9166,%,,,,
@@ -684,6 +695,7 @@ ANTO,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 3
 ANTO,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1773 / operating cash flow 3670.1, USD million.",0.4831,x,,,,
 ANTO,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 2929.7 - depreciation 1141.1, USD million.",1788.6,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 ANTO,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 1876.9 - capex 1879.2, USD million.",-2.3,USD million,,,,
+ANTO,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ANTO,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 2929.7 / revenue 5862, USD million.",49.9778,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1788.6 / revenue 5862, USD million.",30.5118,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1955.3 / revenue 5862, USD million.",33.3555,%,,,,
@@ -695,6 +707,7 @@ ANTO,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 1
 ANTO,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1879.2 / operating cash flow 1876.9, USD million.",1.0012,x,,,,
 ANTO,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 3087.2 - depreciation 1211.3, USD million.",1875.9,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 ANTO,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 2333 - capex 2129.2, USD million.",203.8,USD million,,,,
+ANTO,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ANTO,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 3087.2 / revenue 6324.5, USD million.",48.8133,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1875.9 / revenue 6324.5, USD million.",29.6608,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1299.4 / revenue 6324.5, USD million.",20.5455,%,,,,
@@ -706,6 +719,7 @@ ANTO,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 1
 ANTO,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2129.2 / operating cash flow 2333, USD million.",0.9126,x,,,,
 ANTO,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 3426.8 - depreciation 1568.2, USD million.",1858.6,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 ANTO,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 2285.3 - capex 2414.9, USD million.",-129.6,USD million,,,,
+ANTO,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ANTO,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 3426.8 / revenue 6613.4, USD million.",51.816,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1858.6 / revenue 6613.4, USD million.",28.1035,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1316 / revenue 6613.4, USD million.",19.899,%,,,,
@@ -717,6 +731,7 @@ ANTO,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 1
 ANTO,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2414.9 / operating cash flow 2285.3, USD million.",1.0567,x,,,,
 ANTO,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 5201.9 - depreciation 1695.4, USD million.",3506.5,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 ANTO,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 3071.6 - capex 3684.5, USD million.",-612.9,USD million,,,,
+ANTO,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 ANTO,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 5201.9 / revenue 8620.3, USD million.",60.3448,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 3506.5 / revenue 8620.3, USD million.",40.6772,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 ANTO,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 2071.3 / revenue 8620.3, USD million.",24.0282,%,,,,
@@ -1113,6 +1128,7 @@ BHP,uranium,group,2023,2023-06-30,commodity_revenue,362,million,USD,https://www.
 BHP,uranium,group,2024,2024-06-30,commodity_revenue,568,million,USD,https://www.bhp.com/-/media/documents/investors/annual-reports/2024/240827_bhpannualreport2024.pdf,54,,BHP table of revenue by commodity.,568,USD million,,,,
 BHP,group,group,2022,2022-06-30,ebit,,,,,,,"Calculated: EBITDA 40634 - depreciation 5683, USD million.",34951,USD million,,,,
 BHP,group,group,2022,2022-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 32174 - capex 5855, USD million.",26319,USD million,,,,"operating cash flow includes sold or discontinued businesses, capex doesn't"
+BHP,group,group,2022,2022-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 BHP,group,group,2022,2022-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 40634 / revenue 65098, USD million.",62.4197,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2022,2022-06-30,ebit_margin,,,,,,,"Calculated: EBIT 34951 / revenue 65098, USD million.",53.6898,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2022,2022-06-30,net_profit_margin,,,,,,,"Calculated: net profit 33055 / revenue 65098, USD million.",50.7773,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't"
@@ -1124,6 +1140,7 @@ BHP,group,group,2022,2022-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 34
 BHP,group,group,2022,2022-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 5855 / operating cash flow 32174, USD million.",0.182,x,,,,"operating cash flow includes sold or discontinued businesses, capex doesn't"
 BHP,group,group,2023,2023-06-30,ebit,,,,,,,"Calculated: EBITDA 27956 - depreciation 5061, USD million.",22895,USD million,,,,
 BHP,group,group,2023,2023-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 18701 - capex 6733, USD million.",11968,USD million,,,,
+BHP,group,group,2023,2023-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 BHP,group,group,2023,2023-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 27956 / revenue 53817, USD million.",51.9464,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2023,2023-06-30,ebit_margin,,,,,,,"Calculated: EBIT 22895 / revenue 53817, USD million.",42.5423,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2023,2023-06-30,net_profit_margin,,,,,,,"Calculated: net profit 14324 / revenue 53817, USD million.",26.6161,%,,,,
@@ -1135,6 +1152,7 @@ BHP,group,group,2023,2023-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 22
 BHP,group,group,2023,2023-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 6733 / operating cash flow 18701, USD million.",0.36,x,,,,
 BHP,group,group,2024,2024-06-30,ebit,,,,,,,"Calculated: EBITDA 29016 - depreciation 5295, USD million.",23721,USD million,,,,
 BHP,group,group,2024,2024-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 20665 - capex 8816, USD million.",11849,USD million,,,,
+BHP,group,group,2024,2024-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 BHP,group,group,2024,2024-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 29016 / revenue 55658, USD million.",52.1327,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2024,2024-06-30,ebit_margin,,,,,,,"Calculated: EBIT 23721 / revenue 55658, USD million.",42.6192,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2024,2024-06-30,net_profit_margin,,,,,,,"Calculated: net profit 9601 / revenue 55658, USD million.",17.25,%,,,,
@@ -1146,6 +1164,7 @@ BHP,group,group,2024,2024-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 23
 BHP,group,group,2024,2024-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 8816 / operating cash flow 20665, USD million.",0.4266,x,,,,
 BHP,group,group,2025,2025-06-30,ebit,,,,,,,"Calculated: EBITDA 25978 - depreciation 5540, USD million.",20438,USD million,,,,
 BHP,group,group,2025,2025-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 18692 - capex 9398, USD million.",9294,USD million,,,,
+BHP,group,group,2025,2025-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 BHP,group,group,2025,2025-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 25978 / revenue 51262, USD million.",50.6769,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2025,2025-06-30,ebit_margin,,,,,,,"Calculated: EBIT 20438 / revenue 51262, USD million.",39.8697,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2025,2025-06-30,net_profit_margin,,,,,,,"Calculated: net profit 11143 / revenue 51262, USD million.",21.7373,%,,,,
@@ -1157,6 +1176,7 @@ BHP,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 20
 BHP,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 9398 / operating cash flow 18692, USD million.",0.5028,x,,,,
 BHP,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 32947 - depreciation 6201, USD million.",26746,USD million,,,,
 BHP,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 21778 - capex 9849, USD million.",11929,USD million,,,,
+BHP,group,group,2026,2026-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 BHP,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 32947 / revenue 58760, USD million.",56.0705,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2026,2026-06-30,ebit_margin,,,,,,,"Calculated: EBIT 26746 / revenue 58760, USD million.",45.5174,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 BHP,group,group,2026,2026-06-30,net_profit_margin,,,,,,,"Calculated: net profit 13026 / revenue 58760, USD million.",22.1681,%,,,,
@@ -1254,11 +1274,11 @@ CIA,group,group,2023,2023-03-31,capex,282892,thousand,CAD,https://www.championir
 CIA,group,group,2024,2024-03-31,capex,328144,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,141,,"Purchase of property, plant and equipment, including deferred stripping. This is the company's own capex figure. Excludes advance payments (mostly rail and port) of 13683 and exploration of 14700.",328.144,CAD million,,,,
 CIA,group,group,2025,2025-03-31,capex,576375,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,141,,"Purchase of property, plant and equipment, including deferred stripping. This is the company's own capex figure. Excludes advance payments (mostly rail and port) of 10101 and exploration of 27653.",576.375,CAD million,,,,
 CIA,group,group,2026,2026-03-31,capex,395427,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,143,,"Purchase of property, plant and equipment, including deferred stripping. This is the company's own capex figure. Excludes advance payments (mostly rail and port) of 9955 and exploration of 17595.",395.427,CAD million,,,,
-CIA,group,group,2022,2022-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,132,,"Not published, and not worked out here. Balance sheet shows cash 321892, current debt 71995, long-term debt 251365 and lease liabilities 51689 (thousand CAD).",,,,,no value reported,
-CIA,group,group,2023,2023-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,127,,"Not published, and not worked out here. Balance sheet shows cash 326806, current debt 27080, long-term debt 448201 and lease liabilities 73430 (thousand CAD).",,,,,no value reported,
-CIA,group,group,2024,2024-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,137,,"Not published, and not worked out here. Balance sheet shows cash 400061, current debt 31061, long-term debt 508367 and lease liabilities 70649 (thousand CAD).",,,,,no value reported,
-CIA,group,group,2025,2025-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,137,,"Not published, and not worked out here. Balance sheet shows cash 117451, current debt 40725, long-term debt 666576 and lease liabilities 78619 (thousand CAD).",,,,,no value reported,
-CIA,group,group,2026,2026-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,139,,"Not published, and not worked out here. Balance sheet shows cash 296788, current debt 40627, long-term debt 922136 and lease liabilities 93791 (thousand CAD).",,,,,no value reported,
+CIA,group,group,2022,2022-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,132,,"Not published. net_debt_calculated works it out from total_debt, lease_liabilities and cash.",,,,,no value reported,
+CIA,group,group,2023,2023-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,127,,"Not published. net_debt_calculated works it out from total_debt, lease_liabilities and cash.",,,,,no value reported,
+CIA,group,group,2024,2024-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,137,,"Not published. net_debt_calculated works it out from total_debt, lease_liabilities and cash.",,,,,no value reported,
+CIA,group,group,2025,2025-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,137,,"Not published. net_debt_calculated works it out from total_debt, lease_liabilities and cash.",,,,,no value reported,
+CIA,group,group,2026,2026-03-31,net_debt,,thousand,,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,139,,"Not published. net_debt_calculated works it out from total_debt, lease_liabilities and cash.",,,,,no value reported,
 CIA,group,group,2022,2022-03-31,interest_paid,12248,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,136,,Shown below the cash flow statement as supplementary information.,12.248,CAD million,,,,
 CIA,group,group,2023,2023-03-31,interest_paid,26138,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,131,,Shown below the cash flow statement as supplementary information.,26.138,CAD million,,,,
 CIA,group,group,2024,2024-03-31,interest_paid,36707,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,141,,Shown below the cash flow statement as supplementary information.,36.707,CAD million,,,,
@@ -1269,6 +1289,41 @@ CIA,group,group,2023,2023-03-31,net_profit,200707,thousand,CAD,https://www.champ
 CIA,group,group,2024,2024-03-31,net_profit,234191,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,138,,No non-controlling interests in the income statement.,234.191,CAD million,,,,
 CIA,group,group,2025,2025-03-31,net_profit,142045,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,138,,No non-controlling interests in the income statement.,142.045,CAD million,,,,
 CIA,group,group,2026,2026-03-31,net_profit,168736,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,140,,No non-controlling interests in the income statement.,168.736,CAD million,,,,
+CIA,group,group,2022,2022-03-31,total_debt,323360,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,157,,"Current 71995 + non-current 251365, after loan costs. The face value, which is what must be repaid, is 343178. Excludes leases.",323.36,CAD million,,,,
+CIA,group,group,2023,2023-03-31,total_debt,475281,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,151,,"Current 27080 + non-current 448201, after loan costs. The face value, which is what must be repaid, is 487654. Excludes leases.",475.281,CAD million,,,,
+CIA,group,group,2024,2024-03-31,total_debt,539428,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,160-161,,"Current 31061 + non-current 508367, after loan costs. The face value, which is what must be repaid, is 552173. Excludes leases.",539.428,CAD million,,,,
+CIA,group,group,2025,2025-03-31,total_debt,707301,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,161,,"Current 40725 + non-current 666576, after loan costs. The face value, which is what must be repaid, is 717967. Excludes leases.",707.301,CAD million,,,,
+CIA,group,group,2026,2026-03-31,total_debt,962763,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,163,,"Current 40627 + non-current 922136, after loan costs. The face value, which is what must be repaid, is 971063. Excludes leases. Also excludes 68.6 million repayable to the Kami partners if they leave that project (p53), and the 150 million USD loan taken out in April 2026, after year-end, to buy Rana Gruber (p187).",962.763,CAD million,,,,
+CIA,group,group,2022,2022-03-31,lease_liabilities,53979,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,158,,Current 2290 + non-current 51689. The balance sheet shows only the non-current part on its lease line: the current part is inside accounts payable.,53.979,CAD million,,,,
+CIA,group,group,2023,2023-03-31,lease_liabilities,86841,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,152,,Current 13411 + non-current 73430. The balance sheet shows only the non-current part on its lease line: the current part is inside accounts payable.,86.841,CAD million,,,,
+CIA,group,group,2024,2024-03-31,lease_liabilities,76978,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,162,,Current 6329 + non-current 70649. The balance sheet shows only the non-current part on its lease line: the current part is inside accounts payable.,76.978,CAD million,,,,
+CIA,group,group,2025,2025-03-31,lease_liabilities,92335,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,163,,Current 13716 + non-current 78619. The balance sheet shows only the non-current part on its lease line: the current part is inside accounts payable.,92.335,CAD million,,,,
+CIA,group,group,2026,2026-03-31,lease_liabilities,117761,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,165,,Current 23970 + non-current 93791. The balance sheet shows only the non-current part on its lease line: the current part is inside accounts payable.,117.761,CAD million,,,,
+CIA,group,group,2022,2022-03-31,cash,321892,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,132,,"Cash and cash equivalents. Includes short-term deposits of under three months, not split out. Excludes two separate lines: short-term investments of 30777 and restricted cash of 43736.",321.892,CAD million,,,,
+CIA,group,group,2023,2023-03-31,cash,326806,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,127,,"Cash and cash equivalents. Includes short-term deposits of under three months, not split out. Excludes short-term investments of 312, a separate line. No restricted cash.",326.806,CAD million,,,,
+CIA,group,group,2024,2024-03-31,cash,400061,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,137,,Cash and cash equivalents. Includes 137034 of short-term deposits of under three months (AR2025.pdf p154). No restricted cash on the balance sheet.,400.061,CAD million,,,,
+CIA,group,group,2025,2025-03-31,cash,117451,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,137,,"Cash and cash equivalents, all of it bank balances, with no deposits (p154). No restricted cash on the balance sheet.",117.451,CAD million,,,,
+CIA,group,group,2026,2026-03-31,cash,296788,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,139,,"The balance sheet calls it ""Cash"", and gives no split. Excludes restricted cash of 56097, held inside the Kami joint venture (p181).",296.788,CAD million,,,,
+CIA,group,group,2022,2022-03-31,debt_due_1y,84509,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,173,,"INCLUDES FUTURE INTEREST, estimated by the company, so the three periods add up to 386468, more than total_debt. Without interest, the current part of the debt is 71995. Excludes leases.",84.509,CAD million,,,,
+CIA,group,group,2023,2023-03-31,debt_due_1y,60061,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,167,,"INCLUDES FUTURE INTEREST, estimated by the company, so the three periods add up to 603880, more than total_debt. Without interest, the current part of the debt is 27080. Excludes leases.",60.061,CAD million,,,,
+CIA,group,group,2024,2024-03-31,debt_due_1y,71470,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,176,,"INCLUDES FUTURE INTEREST, estimated by the company, so the three periods add up to 705659, more than total_debt. Without interest, the current part of the debt is 31061. Excludes leases.",71.47,CAD million,,,,
+CIA,group,group,2025,2025-03-31,debt_due_1y,87878,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,177,,"INCLUDES FUTURE INTEREST, estimated by the company, so the three periods add up to 875110, more than total_debt. Without interest, the current part of the debt is 40725. Excludes leases.",87.878,CAD million,,,,
+CIA,group,group,2026,2026-03-31,debt_due_1y,112495,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,180,,"INCLUDES FUTURE INTEREST, estimated by the company, so the three periods add up to 1381990, more than total_debt. Without interest, the current part of the debt is 40627. Excludes leases.",112.495,CAD million,,,,
+CIA,group,group,2022,2022-03-31,debt_due_1_to_5y,233649,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,173,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",233.649,CAD million,,,,
+CIA,group,group,2023,2023-03-31,debt_due_1_to_5y,426258,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,167,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",426.258,CAD million,,,,
+CIA,group,group,2024,2024-03-31,debt_due_1_to_5y,603346,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,176,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",603.346,CAD million,,,,
+CIA,group,group,2025,2025-03-31,debt_due_1_to_5y,706867,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,177,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",706.867,CAD million,,,,
+CIA,group,group,2026,2026-03-31,debt_due_1_to_5y,430367,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,180,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",430.367,CAD million,,,,
+CIA,group,group,2022,2022-03-31,debt_due_after_5y,68310,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,173,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",68.31,CAD million,,,,
+CIA,group,group,2023,2023-03-31,debt_due_after_5y,117561,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,167,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",117.561,CAD million,,,,
+CIA,group,group,2024,2024-03-31,debt_due_after_5y,30843,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,176,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",30.843,CAD million,,,,
+CIA,group,group,2025,2025-03-31,debt_due_after_5y,80365,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,177,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases.",80.365,CAD million,,,,
+CIA,group,group,2026,2026-03-31,debt_due_after_5y,839128,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,180,,"INCLUDES FUTURE INTEREST, estimated by the company. No table without interest is published. Excludes leases. Higher than in 2025 because the 500 million USD notes, due July 2032, replaced loans due by 2028 (p163-164).",839.128,CAD million,,,,
+CIA,group,group,2022,2022-03-31,undrawn_facilities,393303,thousand,CAD,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,52,,"Senior debt 274912 + Caterpillar 63391 + FTQ loan 45000 + IQ loan 10000. Of the senior debt, 170 million USD could only be drawn until the Phase II expansion was finished (p55).",393.303,CAD million,,,,
+CIA,group,group,2023,2023-03-31,undrawn_facilities,346596,thousand,CAD,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,52,,Revolving facility 297726 + Caterpillar 48870.,346.596,CAD million,,,,
+CIA,group,group,2024,2024-03-31,undrawn_facilities,542000,thousand,CAD,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,68,,"All of it is the revolving facility of 400 million USD, with nothing drawn (p63).",542,CAD million,,,,
+CIA,group,group,2025,2025-03-31,undrawn_facilities,488410,thousand,CAD,https://www.championiron.com/wp-content/uploads/2025/05/fy2025-annual-report-asx-20250529.pdf,54,,Senior credit facilities 481407 + Caterpillar 7003. The Caterpillar part could only be drawn until July 2025 (p162).,488.41,CAD million,,,,
+CIA,group,group,2026,2026-03-31,undrawn_facilities,515600,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,63,,All of it is the revolving facility: 557500 (400 million USD) less 41900 of letters of credit (p164).,515.6,CAD million,,,,
 CIA,iron ore,group,2022,2022-03-31,production,7907300,wmt concentrate,,https://www.championiron.com/wp-content/uploads/2022/05/2022-05-26-annual-report-fy2022-sedar.pdf,29,,"Bloom Lake. Wet tonnes of iron ore concentrate (about 66% Fe), not contained iron, which is not published.",7.9073,Mt,"concentrate, wet",,,
 CIA,iron ore,group,2023,2023-03-31,production,11186600,wmt concentrate,,https://www.championiron.com/wp-content/uploads/2023/05/2023-05-31-annual-report-fy2023-sedar.pdf,31,,"Bloom Lake. Wet tonnes of iron ore concentrate (about 66% Fe), not contained iron, which is not published. Phase II expansion started up in April 2022 and reached commercial production in December 2022.",11.1866,Mt,"concentrate, wet",,,
 CIA,iron ore,group,2024,2024-03-31,production,14162400,wmt concentrate,,https://www.championiron.com/wp-content/uploads/2024/05/2024-05-31-annual-report-fy2024-asx.pdf,39,,"Bloom Lake. Wet tonnes of iron ore concentrate (about 66% Fe), not contained iron, which is not published.",14.1624,Mt,"concentrate, wet",,,
@@ -1306,6 +1361,7 @@ CIA,iron ore,group,2025,2025-03-31,commodity_revenue,1606579,thousand,CAD,https:
 CIA,iron ore,group,2026,2026-03-31,commodity_revenue,1769731,thousand,CAD,https://www.championiron.com/wp-content/uploads/2026/05/annual-report-fy2026-asx-2026-05-28.pdf,170,,Iron ore revenue plus provisional pricing adjustments on iron ore. These two lines are all of the revenue note. 1751274 + 18457.,1769.731,CAD million,,,,
 CIA,group,group,2022,2022-03-31,ebit,,,,,,,"Calculated: EBITDA 925.817 - depreciation 43.929, CAD million.",881.888,CAD million,,,,
 CIA,group,group,2022,2022-03-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 470.435 - capex 519.322, CAD million.",-48.887,CAD million,,,,capex excludes advance payments or deposits
+CIA,group,group,2022,2022-03-31,net_debt_calculated,,,,,,,"Calculated: total debt 323.36 + lease liabilities 53.979 - cash 321.892, CAD million.",55.447,CAD million,leases included,,,
 CIA,group,group,2022,2022-03-31,ebitda_margin,,,,,,,"Calculated: EBITDA 925.817 / revenue 1460.806, CAD million.",63.3771,%,,,,
 CIA,group,group,2022,2022-03-31,ebit_margin,,,,,,,"Calculated: EBIT 881.888 / revenue 1460.806, CAD million.",60.37,%,,,,
 CIA,group,group,2022,2022-03-31,net_profit_margin,,,,,,,"Calculated: net profit 522.585 / revenue 1460.806, CAD million.",35.7737,%,,,,
@@ -1317,6 +1373,7 @@ CIA,group,group,2022,2022-03-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 88
 CIA,group,group,2022,2022-03-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 519.322 / operating cash flow 470.435, CAD million.",1.1039,x,,,,capex excludes advance payments or deposits
 CIA,group,group,2023,2023-03-31,ebit,,,,,,,"Calculated: EBITDA 493.176 - depreciation 121.044, CAD million.",372.132,CAD million,,,,
 CIA,group,group,2023,2023-03-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 235.984 - capex 282.892, CAD million.",-46.908,CAD million,,,,capex excludes advance payments or deposits
+CIA,group,group,2023,2023-03-31,net_debt_calculated,,,,,,,"Calculated: total debt 475.281 + lease liabilities 86.841 - cash 326.806, CAD million.",235.316,CAD million,leases included,,,
 CIA,group,group,2023,2023-03-31,ebitda_margin,,,,,,,"Calculated: EBITDA 493.176 / revenue 1395.088, CAD million.",35.3509,%,,,,
 CIA,group,group,2023,2023-03-31,ebit_margin,,,,,,,"Calculated: EBIT 372.132 / revenue 1395.088, CAD million.",26.6744,%,,,,
 CIA,group,group,2023,2023-03-31,net_profit_margin,,,,,,,"Calculated: net profit 200.707 / revenue 1395.088, CAD million.",14.3867,%,,,,
@@ -1328,6 +1385,7 @@ CIA,group,group,2023,2023-03-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 37
 CIA,group,group,2023,2023-03-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 282.892 / operating cash flow 235.984, CAD million.",1.1988,x,,,,capex excludes advance payments or deposits
 CIA,group,group,2024,2024-03-31,ebit,,,,,,,"Calculated: EBITDA 552.549 - depreciation 123.584, CAD million.",428.965,CAD million,,,,
 CIA,group,group,2024,2024-03-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 474.585 - capex 328.144, CAD million.",146.441,CAD million,,,,capex excludes advance payments or deposits
+CIA,group,group,2024,2024-03-31,net_debt_calculated,,,,,,,"Calculated: total debt 539.428 + lease liabilities 76.978 - cash 400.061, CAD million.",216.345,CAD million,leases included,,,
 CIA,group,group,2024,2024-03-31,ebitda_margin,,,,,,,"Calculated: EBITDA 552.549 / revenue 1524.294, CAD million.",36.2495,%,,,,
 CIA,group,group,2024,2024-03-31,ebit_margin,,,,,,,"Calculated: EBIT 428.965 / revenue 1524.294, CAD million.",28.1419,%,,,,
 CIA,group,group,2024,2024-03-31,net_profit_margin,,,,,,,"Calculated: net profit 234.191 / revenue 1524.294, CAD million.",15.3639,%,,,,
@@ -1339,6 +1397,7 @@ CIA,group,group,2024,2024-03-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 42
 CIA,group,group,2024,2024-03-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 328.144 / operating cash flow 474.585, CAD million.",0.6914,x,,,,capex excludes advance payments or deposits
 CIA,group,group,2025,2025-03-31,ebit,,,,,,,"Calculated: EBITDA 471.29 - depreciation 148.604, CAD million.",322.686,CAD million,,,,
 CIA,group,group,2025,2025-03-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 304.018 - capex 576.375, CAD million.",-272.357,CAD million,,,,capex excludes advance payments or deposits
+CIA,group,group,2025,2025-03-31,net_debt_calculated,,,,,,,"Calculated: total debt 707.301 + lease liabilities 92.335 - cash 117.451, CAD million.",682.185,CAD million,leases included,,,
 CIA,group,group,2025,2025-03-31,ebitda_margin,,,,,,,"Calculated: EBITDA 471.29 / revenue 1606.579, CAD million.",29.335,%,,,,
 CIA,group,group,2025,2025-03-31,ebit_margin,,,,,,,"Calculated: EBIT 322.686 / revenue 1606.579, CAD million.",20.0853,%,,,,
 CIA,group,group,2025,2025-03-31,net_profit_margin,,,,,,,"Calculated: net profit 142.045 / revenue 1606.579, CAD million.",8.8415,%,,,,
@@ -1350,6 +1409,7 @@ CIA,group,group,2025,2025-03-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 32
 CIA,group,group,2025,2025-03-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 576.375 / operating cash flow 304.018, CAD million.",1.8959,x,,,,capex excludes advance payments or deposits
 CIA,group,group,2026,2026-03-31,ebit,,,,,,,"Calculated: EBITDA 499.324 - depreciation 180.284, CAD million.",319.04,CAD million,,,,
 CIA,group,group,2026,2026-03-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 435.931 - capex 395.427, CAD million.",40.504,CAD million,,,,capex excludes advance payments or deposits
+CIA,group,group,2026,2026-03-31,net_debt_calculated,,,,,,,"Calculated: total debt 962.763 + lease liabilities 117.761 - cash 296.788, CAD million.",783.736,CAD million,leases included,,,
 CIA,group,group,2026,2026-03-31,ebitda_margin,,,,,,,"Calculated: EBITDA 499.324 / revenue 1769.731, CAD million.",28.2147,%,,,,
 CIA,group,group,2026,2026-03-31,ebit_margin,,,,,,,"Calculated: EBIT 319.04 / revenue 1769.731, CAD million.",18.0276,%,,,,
 CIA,group,group,2026,2026-03-31,net_profit_margin,,,,,,,"Calculated: net profit 168.736 / revenue 1769.731, CAD million.",9.5346,%,,,,
@@ -1476,6 +1536,7 @@ EVN,copper,group,2022,2022-06-30,commodity_revenue,491431,thousand,AUD,https://y
 EVN,copper,group,2026,2026-06-30,commodity_revenue,1209232,thousand,AUD,https://evolutionmining.com/wp-content/uploads/evolution_mining_ar_2026.pdf,83,,"Gross sales of the metal, BEFORE treatment, refining and freight deductions of 40956 across all metals.",1209.232,AUD million,,,,
 EVN,group,group,2022,2022-06-30,ebit,,,,,,,"Calculated: EBITDA 898.814 - depreciation 467.825, AUD million.",430.989,AUD million,,,,
 EVN,group,group,2022,2022-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 776.683 - capex 669.103, AUD million.",107.58,AUD million,,,,capex includes exploration
+EVN,group,group,2022,2022-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 EVN,group,group,2022,2022-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 898.814 / revenue 2064.928, AUD million.",43.5276,%,,,,
 EVN,group,group,2022,2022-06-30,ebit_margin,,,,,,,"Calculated: EBIT 430.989 / revenue 2064.928, AUD million.",20.8719,%,,,,
 EVN,group,group,2022,2022-06-30,net_profit_margin,,,,,,,"Calculated: net profit 323.324 / revenue 2064.928, AUD million.",15.6579,%,,,,
@@ -1487,6 +1548,7 @@ EVN,group,group,2022,2022-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 43
 EVN,group,group,2022,2022-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 669.103 / operating cash flow 776.683, AUD million.",0.8615,x,,,,capex includes exploration
 EVN,group,group,2023,2023-06-30,ebit,,,,,,,"Calculated: EBITDA 898.641 - depreciation 522.827, AUD million.",375.814,AUD million,,,,
 EVN,group,group,2023,2023-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 735.28 - capex 810.451, AUD million.",-75.171,AUD million,,,,
+EVN,group,group,2023,2023-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 EVN,group,group,2023,2023-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 898.641 / revenue 2226.931, AUD million.",40.3533,%,,,,
 EVN,group,group,2023,2023-06-30,ebit_margin,,,,,,,"Calculated: EBIT 375.814 / revenue 2226.931, AUD million.",16.8759,%,,,,
 EVN,group,group,2023,2023-06-30,net_profit_margin,,,,,,,"Calculated: net profit 163.508 / revenue 2226.931, AUD million.",7.3423,%,,,,
@@ -1498,6 +1560,7 @@ EVN,group,group,2023,2023-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 37
 EVN,group,group,2023,2023-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 810.451 / operating cash flow 735.28, AUD million.",1.1022,x,,,,
 EVN,group,group,2024,2024-06-30,ebit,,,,,,,"Calculated: EBITDA 1513.361 - depreciation 665.079, AUD million.",848.282,AUD million,,,,
 EVN,group,group,2024,2024-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1281.431 - capex 887.433, AUD million.",393.998,AUD million,,,,
+EVN,group,group,2024,2024-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 EVN,group,group,2024,2024-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1513.361 / revenue 3215.832, AUD million.",47.0597,%,,,,
 EVN,group,group,2024,2024-06-30,ebit_margin,,,,,,,"Calculated: EBIT 848.282 / revenue 3215.832, AUD million.",26.3783,%,,,,
 EVN,group,group,2024,2024-06-30,net_profit_margin,,,,,,,"Calculated: net profit 422.269 / revenue 3215.832, AUD million.",13.1309,%,,,,
@@ -1509,6 +1572,7 @@ EVN,group,group,2024,2024-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 84
 EVN,group,group,2024,2024-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 887.433 / operating cash flow 1281.431, AUD million.",0.6925,x,,,,
 EVN,group,group,2025,2025-06-30,ebit,,,,,,,"Calculated: EBITDA 2206.822 - depreciation 742.943, AUD million.",1463.879,AUD million,,,,
 EVN,group,group,2025,2025-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1966.581 - capex 1136.351, AUD million.",830.23,AUD million,,,,
+EVN,group,group,2025,2025-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 EVN,group,group,2025,2025-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 2206.822 / revenue 4351.475, AUD million.",50.7143,%,,,,
 EVN,group,group,2025,2025-06-30,ebit_margin,,,,,,,"Calculated: EBIT 1463.879 / revenue 4351.475, AUD million.",33.641,%,,,,
 EVN,group,group,2025,2025-06-30,net_profit_margin,,,,,,,"Calculated: net profit 926.169 / revenue 4351.475, AUD million.",21.284,%,,,,
@@ -1520,6 +1584,7 @@ EVN,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 14
 EVN,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1136.351 / operating cash flow 1966.581, AUD million.",0.5778,x,,,,
 EVN,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 3171.344 - depreciation 755.515, AUD million.",2415.829,AUD million,,,,
 EVN,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 2636.583 - capex 1204.466, AUD million.",1432.117,AUD million,,,,capex includes exploration
+EVN,group,group,2026,2026-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 EVN,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 3171.344 / revenue 5558.774, AUD million.",57.0511,%,,,,
 EVN,group,group,2026,2026-06-30,ebit_margin,,,,,,,"Calculated: EBIT 2415.829 / revenue 5558.774, AUD million.",43.4597,%,,,,
 EVN,group,group,2026,2026-06-30,net_profit_margin,,,,,,,"Calculated: net profit 1475.055 / revenue 5558.774, AUD million.",26.5356,%,,,,
@@ -1827,6 +1892,7 @@ FCX,molybdenum,group,2021,2021-12-31,commodity_revenue,1283,million,USD,https://
 FCX,molybdenum,group,2025,2025-12-31,commodity_revenue,1966,million,USD,https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf,172,,"BEFORE treatment charges, royalties and export duties.",1966,USD million,,,,
 FCX,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 10912 - depreciation 1998, USD million.",8914,USD million,,,,
 FCX,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 7715 - capex 2115, USD million.",5600,USD million,,,,
+FCX,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FCX,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 10912 / revenue 22845, USD million.",47.7654,%,,,,
 FCX,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 8914 / revenue 22845, USD million.",39.0195,%,,,,
 FCX,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 5365 / revenue 22845, USD million.",23.4844,%,,,,
@@ -1838,6 +1904,7 @@ FCX,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 89
 FCX,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2115 / operating cash flow 7715, USD million.",0.2741,x,,,,
 FCX,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 9522 - depreciation 2019, USD million.",7503,USD million,,,,
 FCX,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 5139 - capex 3469, USD million.",1670,USD million,,,,
+FCX,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FCX,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 9522 / revenue 22780, USD million.",41.7998,%,,,,
 FCX,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 7503 / revenue 22780, USD million.",32.9368,%,,,,
 FCX,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 4479 / revenue 22780, USD million.",19.662,%,,,,
@@ -1849,6 +1916,7 @@ FCX,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 75
 FCX,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 3469 / operating cash flow 5139, USD million.",0.675,x,,,,
 FCX,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 8795 - depreciation 2068, USD million.",6727,USD million,,,,
 FCX,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 5279 - capex 4824, USD million.",455,USD million,,,,
+FCX,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FCX,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 8795 / revenue 22855, USD million.",38.4817,%,,,,
 FCX,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 6727 / revenue 22855, USD million.",29.4334,%,,,,
 FCX,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 3751 / revenue 22855, USD million.",16.4122,%,,,,
@@ -1860,6 +1928,7 @@ FCX,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 67
 FCX,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 4824 / operating cash flow 5279, USD million.",0.9138,x,,,,
 FCX,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 10034 - depreciation 2241, USD million.",7793,USD million,,,,
 FCX,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 7160 - capex 4808, USD million.",2352,USD million,,,,
+FCX,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FCX,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 10034 / revenue 25455, USD million.",39.4186,%,,,,
 FCX,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 7793 / revenue 25455, USD million.",30.6148,%,,,,
 FCX,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 4399 / revenue 25455, USD million.",17.2815,%,,,,
@@ -1871,6 +1940,7 @@ FCX,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 77
 FCX,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 4808 / operating cash flow 7160, USD million.",0.6715,x,,,,
 FCX,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 9942 - depreciation 2244, USD million.",7698,USD million,,,,
 FCX,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 5610 - capex 4494, USD million.",1116,USD million,,,,
+FCX,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FCX,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 9942 / revenue 25915, USD million.",38.3639,%,,,,
 FCX,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 7698 / revenue 25915, USD million.",29.7048,%,,,,
 FCX,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 4152 / revenue 25915, USD million.",16.0216,%,,,,
@@ -2040,6 +2110,7 @@ FMG,iron ore,group,2025,2025-06-30,commodity_revenue,13935,million,USD,https://c
 FMG,iron ore,group,2026,2026-06-30,commodity_revenue,14966,million,USD,https://content.fortescue.com/fortescue17114-fortescueeb60-productionbbdb-8be5/media/project/fortescueportal/shared/documents/regulatory/asx-announcements/fy26-annual-report_-app4e_updated.pdf,197,,"Iron ore revenue, including provisional pricing adjustments. Leaves out shipping revenue, shown separately.",14966,USD million,,,,
 FMG,group,group,2022,2022-06-30,ebit,,,,,,,"Calculated: EBITDA 10561 - depreciation 1528, USD million.",9033,USD million,,,,
 FMG,group,group,2022,2022-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 6646 - capex 2803, USD million.",3843,USD million,,,,
+FMG,group,group,2022,2022-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FMG,group,group,2022,2022-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 10561 / revenue 17390, USD million.",60.7303,%,,,,
 FMG,group,group,2022,2022-06-30,ebit_margin,,,,,,,"Calculated: EBIT 9033 / revenue 17390, USD million.",51.9436,%,,,,
 FMG,group,group,2022,2022-06-30,net_profit_margin,,,,,,,"Calculated: net profit 6197 / revenue 17390, USD million.",35.6354,%,,,,
@@ -2051,6 +2122,7 @@ FMG,group,group,2022,2022-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 90
 FMG,group,group,2022,2022-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2803 / operating cash flow 6646, USD million.",0.4218,x,,,,
 FMG,group,group,2023,2023-06-30,ebit,,,,,,,"Calculated: EBITDA 9963 - depreciation 1744, USD million.",8219,USD million,,,,
 FMG,group,group,2023,2023-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 7432 - capex 2901, USD million.",4531,USD million,,,,
+FMG,group,group,2023,2023-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FMG,group,group,2023,2023-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 9963 / revenue 16871, USD million.",59.054,%,,,,
 FMG,group,group,2023,2023-06-30,ebit_margin,,,,,,,"Calculated: EBIT 8219 / revenue 16871, USD million.",48.7167,%,,,,
 FMG,group,group,2023,2023-06-30,net_profit_margin,,,,,,,"Calculated: net profit 4796 / revenue 16871, USD million.",28.4275,%,,,,
@@ -2062,6 +2134,7 @@ FMG,group,group,2023,2023-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 82
 FMG,group,group,2023,2023-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2901 / operating cash flow 7432, USD million.",0.3903,x,,,,
 FMG,group,group,2024,2024-06-30,ebit,,,,,,,"Calculated: EBITDA 10708 - depreciation 2144, USD million.",8564,USD million,,,,
 FMG,group,group,2024,2024-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 7919 - capex 2834, USD million.",5085,USD million,,,,capex excludes advance payments or deposits
+FMG,group,group,2024,2024-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FMG,group,group,2024,2024-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 10708 / revenue 18220, USD million.",58.7706,%,,,,
 FMG,group,group,2024,2024-06-30,ebit_margin,,,,,,,"Calculated: EBIT 8564 / revenue 18220, USD million.",47.0033,%,,,,
 FMG,group,group,2024,2024-06-30,net_profit_margin,,,,,,,"Calculated: net profit 5664 / revenue 18220, USD million.",31.0867,%,,,,
@@ -2073,6 +2146,7 @@ FMG,group,group,2024,2024-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 85
 FMG,group,group,2024,2024-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2834 / operating cash flow 7919, USD million.",0.3579,x,,,,capex excludes advance payments or deposits
 FMG,group,group,2025,2025-06-30,ebit,,,,,,,"Calculated: EBITDA 7941 - depreciation 2506, USD million.",5435,USD million,,,,
 FMG,group,group,2025,2025-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 6474 - capex 3263, USD million.",3211,USD million,,,,capex excludes advance payments or deposits
+FMG,group,group,2025,2025-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FMG,group,group,2025,2025-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 7941 / revenue 15541, USD million.",51.0971,%,,,,
 FMG,group,group,2025,2025-06-30,ebit_margin,,,,,,,"Calculated: EBIT 5435 / revenue 15541, USD million.",34.972,%,,,,
 FMG,group,group,2025,2025-06-30,net_profit_margin,,,,,,,"Calculated: net profit 3366 / revenue 15541, USD million.",21.6588,%,,,,
@@ -2084,6 +2158,7 @@ FMG,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 54
 FMG,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 3263 / operating cash flow 6474, USD million.",0.504,x,,,,capex excludes advance payments or deposits
 FMG,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 8635 - depreciation 2872, USD million.",5763,USD million,,,,
 FMG,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 6836 - capex 3181, USD million.",3655,USD million,,,,capex excludes advance payments or deposits
+FMG,group,group,2026,2026-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 FMG,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 8635 / revenue 16966, USD million.",50.8959,%,,,,
 FMG,group,group,2026,2026-06-30,ebit_margin,,,,,,,"Calculated: EBIT 5763 / revenue 16966, USD million.",33.9679,%,,,,
 FMG,group,group,2026,2026-06-30,net_profit_margin,,,,,,,"Calculated: net profit 2860 / revenue 16966, USD million.",16.8572,%,,,,
@@ -2195,6 +2270,7 @@ KIO,iron ore,group,2024,2024-12-31,commodity_revenue,66818,million,ZAR,https://w
 KIO,iron ore,group,2025,2025-12-31,commodity_revenue,60955,million,ZAR,https://www.angloamericankumba.com/~/media/Files/A/Anglo-American-Group-v9/Kumba/investors/annual-reporting/annual-financial-statements-2025.pdf,69,,"Sale of iron ore. LEAVES OUT PRICE ADJUSTMENTS (net gains or losses on financial instruments and provisional pricing) and shipping, both shown separately.",60955,ZAR million,,,,
 KIO,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 64558 - depreciation 5050, ZAR million.",59508,ZAR million,,,,
 KIO,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 48944 - capex 6253, ZAR million.",42691,ZAR million,,,,
+KIO,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 KIO,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 64558 / revenue 102092, ZAR million.",63.2351,%,,,,
 KIO,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 59508 / revenue 102092, ZAR million.",58.2886,%,,,,
 KIO,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 43657 / revenue 102092, ZAR million.",42.7624,%,,,,
@@ -2206,6 +2282,7 @@ KIO,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 59
 KIO,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 6253 / operating cash flow 48944, ZAR million.",0.1278,x,,,,
 KIO,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 37311 - depreciation 5020, ZAR million.",32291,ZAR million,,,,
 KIO,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 27791 - capex 11084, ZAR million.",16707,ZAR million,,,,
+KIO,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 KIO,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 37311 / revenue 74032, ZAR million.",50.3985,%,,,,
 KIO,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 32291 / revenue 74032, ZAR million.",43.6176,%,,,,
 KIO,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 19655 / revenue 74032, ZAR million.",26.5493,%,,,,
@@ -2217,6 +2294,7 @@ KIO,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 32
 KIO,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 11084 / operating cash flow 27791, ZAR million.",0.3988,x,,,,
 KIO,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 45710 - depreciation 5005, ZAR million.",40705,ZAR million,,,,
 KIO,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 29305 - capex 9862, ZAR million.",19443,ZAR million,,,,
+KIO,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 KIO,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 45710 / revenue 86234, ZAR million.",53.0069,%,,,,
 KIO,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 40705 / revenue 86234, ZAR million.",47.203,%,,,,
 KIO,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 29805 / revenue 86234, ZAR million.",34.5629,%,,,,
@@ -2228,6 +2306,7 @@ KIO,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 40
 KIO,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 9862 / operating cash flow 29305, ZAR million.",0.3365,x,,,,
 KIO,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 28134 - depreciation 5713, ZAR million.",22421,ZAR million,,,,
 KIO,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 29259 - capex 9673, ZAR million.",19586,ZAR million,,,,
+KIO,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 KIO,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 28134 / revenue 68529, ZAR million.",41.0542,%,,,,
 KIO,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 22421 / revenue 68529, ZAR million.",32.7175,%,,,,
 KIO,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 19275 / revenue 68529, ZAR million.",28.1268,%,,,,
@@ -2239,6 +2318,7 @@ KIO,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 22
 KIO,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 9673 / operating cash flow 29259, ZAR million.",0.3306,x,,,,
 KIO,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 31923 - depreciation 6165, ZAR million.",25758,ZAR million,,,,
 KIO,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 27101 - capex 10031, ZAR million.",17070,ZAR million,,,,
+KIO,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 KIO,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 31923 / revenue 70077, ZAR million.",45.5542,%,,,,
 KIO,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 25758 / revenue 70077, ZAR million.",36.7567,%,,,,
 KIO,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 19157 / revenue 70077, ZAR million.",27.3371,%,,,,
@@ -2547,6 +2627,7 @@ LUN,nickel,group,2025,2025-12-31,revenue_share,,,,https://lundinmining.com/_reso
 LUN,nickel,group,2021,2021-12-31,commodity_revenue,276446,thousand,USD,https://lundinmining.com/_resources/financials/lundin_mining_-_ye_2021_fs_mda.pdf,9,,"All operations, including Neves-Corvo, Zinkgruvan and Eagle.",276.446,USD million,,,,
 LUN,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 1869.4 - depreciation 522.8, USD million.",1346.6,USD million,,,,
 LUN,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 1485 - capex 532.1, USD million.",952.9,USD million,,,,
+LUN,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 LUN,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 1869.4 / revenue 3328.8, USD million.",56.1584,%,,,,
 LUN,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1346.6 / revenue 3328.8, USD million.",40.453,%,,,,
 LUN,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 879.3 / revenue 3328.8, USD million.",26.4149,%,,,,
@@ -2558,6 +2639,7 @@ LUN,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 13
 LUN,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 532.1 / operating cash flow 1485, USD million.",0.3583,x,,,,
 LUN,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 953.6 - depreciation 416.2, USD million.",537.4,USD million,,,,
 LUN,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 616 - capex 691.6, USD million.",-75.6,USD million,,,,
+LUN,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 LUN,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 953.6 / revenue 2315.6, USD million.",41.1816,%,,,,
 LUN,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 537.4 / revenue 2315.6, USD million.",23.2078,%,,,,
 LUN,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 463.5 / revenue 2315.6, USD million.",20.0164,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't"
@@ -2569,6 +2651,7 @@ LUN,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 53
 LUN,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 691.6 / operating cash flow 616, USD million.",1.1227,x,,,,
 LUN,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 992.6 - depreciation 445.8, USD million.",546.8,USD million,,,,
 LUN,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 644.2 - capex 835, USD million.",-190.8,USD million,,,,
+LUN,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 LUN,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 992.6 / revenue 2392.5, USD million.",41.488,%,,,,
 LUN,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 546.8 / revenue 2392.5, USD million.",22.8548,%,,,,
 LUN,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 315.2 / revenue 2392.5, USD million.",13.1745,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't; different mines: net profit covers '183', revenue 'Candelaria, Caserones and Chapada'"
@@ -2580,6 +2663,7 @@ LUN,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 54
 LUN,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 835 / operating cash flow 644.2, USD million.",1.2962,x,,,,
 LUN,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 1426.9 - depreciation 574.2, USD million.",852.7,USD million,,,,
 LUN,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 1311.4 - capex 786.1, USD million.",525.3,USD million,,,,
+LUN,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 LUN,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 1426.9 / revenue 3270.1, USD million.",43.6348,%,,,,
 LUN,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 852.7 / revenue 3270.1, USD million.",26.0757,%,,,,
 LUN,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit -61.3 / revenue 3270.1, USD million.",-1.8746,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't; different mines: net profit covers '267', revenue 'Candelaria, Caserones and Chapada'"
@@ -2591,6 +2675,7 @@ LUN,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 85
 LUN,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 786.1 / operating cash flow 1311.4, USD million.",0.5994,x,,,,
 LUN,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 1917.1 - depreciation 618.9, USD million.",1298.2,USD million,,,,
 LUN,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 1207.9 - capex 684.6, USD million.",523.3,USD million,,,,
+LUN,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 LUN,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 1917.1 / revenue 4053.2, USD million.",47.2984,%,,,,
 LUN,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 1298.2 / revenue 4053.2, USD million.",32.029,%,,,,
 LUN,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1653.5 / revenue 4053.2, USD million.",40.7949,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't; different mines: net profit covers '1417', revenue 'Candelaria, Caserones and Chapada'"
@@ -2788,6 +2873,7 @@ MIN,lithium,group,2025,2025-06-30,commodity_revenue,601,million,AUD,https://clie
 MIN,lithium,group,2026,2026-06-30,commodity_revenue,1312,million,AUD,https://clients3.weblink.com.au/clients/mineralresources/v2/headline.aspx?headlineid=61340516,118,,External revenue of the Lithium segment.,1312,AUD million,,,,
 MIN,group,group,2022,2022-06-30,ebit,,,,,,,"Calculated: EBITDA 1023.7 - depreciation 352.2, AUD million.",671.5,AUD million,,,,
 MIN,group,group,2022,2022-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 279.8 - capex 728.6, AUD million.",-448.8,AUD million,,,,
+MIN,group,group,2022,2022-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 MIN,group,group,2022,2022-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1023.7 / revenue 3418, AUD million.",29.9503,%,,,,
 MIN,group,group,2022,2022-06-30,ebit_margin,,,,,,,"Calculated: EBIT 671.5 / revenue 3418, AUD million.",19.646,%,,,,
 MIN,group,group,2022,2022-06-30,net_profit_margin,,,,,,,"Calculated: net profit 350.8 / revenue 3418, AUD million.",10.2633,%,,,,
@@ -2799,6 +2885,7 @@ MIN,group,group,2022,2022-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 67
 MIN,group,group,2022,2022-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 728.6 / operating cash flow 279.8, AUD million.",2.604,x,,,,
 MIN,group,group,2023,2023-06-30,ebit,,,,,,,"Calculated: EBITDA 1753.9 - depreciation 450.4, AUD million.",1303.5,AUD million,,,,
 MIN,group,group,2023,2023-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1353.7 - capex 1712.6, AUD million.",-358.9,AUD million,,,,
+MIN,group,group,2023,2023-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 MIN,group,group,2023,2023-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1753.9 / revenue 4779.1, AUD million.",36.6994,%,,,,
 MIN,group,group,2023,2023-06-30,ebit_margin,,,,,,,"Calculated: EBIT 1303.5 / revenue 4779.1, AUD million.",27.275,%,,,,
 MIN,group,group,2023,2023-06-30,net_profit_margin,,,,,,,"Calculated: net profit 244.3 / revenue 4779.1, AUD million.",5.1118,%,,,,
@@ -2810,6 +2897,7 @@ MIN,group,group,2023,2023-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 13
 MIN,group,group,2023,2023-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1712.6 / operating cash flow 1353.7, AUD million.",1.2651,x,,,,
 MIN,group,group,2024,2024-06-30,ebit,,,,,,,"Calculated: EBITDA 1057 - depreciation 628, AUD million.",429,AUD million,,,,
 MIN,group,group,2024,2024-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1449 - capex 3521, AUD million.",-2072,AUD million,,,,capex excludes equipment financed later
+MIN,group,group,2024,2024-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 MIN,group,group,2024,2024-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1057 / revenue 5278, AUD million.",20.0265,%,,,,
 MIN,group,group,2024,2024-06-30,ebit_margin,,,,,,,"Calculated: EBIT 429 / revenue 5278, AUD million.",8.1281,%,,,,
 MIN,group,group,2024,2024-06-30,net_profit_margin,,,,,,,"Calculated: net profit 114 / revenue 5278, AUD million.",2.1599,%,,,,
@@ -2821,6 +2909,7 @@ MIN,group,group,2024,2024-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 42
 MIN,group,group,2024,2024-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 3521 / operating cash flow 1449, AUD million.",2.43,x,,,,capex excludes equipment financed later
 MIN,group,group,2025,2025-06-30,ebit,,,,,,,"Calculated: EBITDA 901 - depreciation 758, AUD million.",143,AUD million,,,,
 MIN,group,group,2025,2025-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow -475 - capex 2030, AUD million.",-2505,AUD million,,,,capex includes equipment financed later
+MIN,group,group,2025,2025-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 MIN,group,group,2025,2025-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 901 / revenue 4472, AUD million.",20.1476,%,,,,
 MIN,group,group,2025,2025-06-30,ebit_margin,,,,,,,"Calculated: EBIT 143 / revenue 4472, AUD million.",3.1977,%,,,,
 MIN,group,group,2025,2025-06-30,net_profit_margin,,,,,,,"Calculated: net profit -896 / revenue 4472, AUD million.",-20.0358,%,,,,
@@ -2832,6 +2921,7 @@ MIN,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 14
 MIN,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,,,x,,,"operating cash flow is zero or negative, so the result would mislead",
 MIN,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 2551 - depreciation 928, AUD million.",1623,AUD million,,,,
 MIN,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 2084 - capex 1184, AUD million.",900,AUD million,,,,
+MIN,group,group,2026,2026-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 MIN,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 2551 / revenue 6461, AUD million.",39.4831,%,,,,
 MIN,group,group,2026,2026-06-30,ebit_margin,,,,,,,"Calculated: EBIT 1623 / revenue 6461, AUD million.",25.12,%,,,,
 MIN,group,group,2026,2026-06-30,net_profit_margin,,,,,,,"Calculated: net profit 1215 / revenue 6461, AUD million.",18.8051,%,,,,
@@ -3057,6 +3147,7 @@ NEM,zinc,group,2024,2024-12-31,commodity_revenue,622,million,USD,https://s24.q4c
 NEM,zinc,group,2025,2025-12-31,commodity_revenue,664,million,USD,https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/filing/Q4-2025-10-K.pdf,4,,"Consolidated sales, after treatment and refining charges.",664,USD million,,,,
 NEM,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 5963 - depreciation 2323, USD million.",3640,USD million,,,,
 NEM,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 4279 - capex 1653, USD million.",2626,USD million,,,,operating cash flow includes discontinued operations (continuing only: 4266); the capex notes don't say
+NEM,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NEM,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 5963 / revenue 12222, USD million.",48.7891,%,,,,
 NEM,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 3640 / revenue 12222, USD million.",29.7824,%,,,,
 NEM,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 233 / revenue 12222, USD million.",1.9064,%,,,,
@@ -3068,6 +3159,7 @@ NEM,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 36
 NEM,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1653 / operating cash flow 4279, USD million.",0.3863,x,,,,operating cash flow includes discontinued operations (continuing only: 4266); the capex notes don't say
 NEM,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 4550 - depreciation 2185, USD million.",2365,USD million,,,,
 NEM,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 3220 - capex 2131, USD million.",1089,USD million,,,,operating cash flow includes discontinued operations (continuing only: 3198); the capex notes don't say
+NEM,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NEM,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 4550 / revenue 11915, USD million.",38.1872,%,,,,
 NEM,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 2365 / revenue 11915, USD million.",19.8489,%,,,,
 NEM,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit -369 / revenue 11915, USD million.",-3.0969,%,,,,
@@ -3079,6 +3171,7 @@ NEM,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 23
 NEM,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2131 / operating cash flow 3220, USD million.",0.6618,x,,,,operating cash flow includes discontinued operations (continuing only: 3198); the capex notes don't say
 NEM,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 4215 - depreciation 2108, USD million.",2107,USD million,,,,
 NEM,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 2763 - capex 2666, USD million.",97,USD million,,,,operating cash flow includes discontinued operations (continuing only: 2754); the capex notes don't say
+NEM,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NEM,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 4215 / revenue 11812, USD million.",35.6841,%,,,,
 NEM,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 2107 / revenue 11812, USD million.",17.8378,%,,,,
 NEM,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit -2467 / revenue 11812, USD million.",-20.8855,%,,,,
@@ -3090,6 +3183,7 @@ NEM,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 21
 NEM,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2666 / operating cash flow 2763, USD million.",0.9649,x,,,,operating cash flow includes discontinued operations (continuing only: 2754); the capex notes don't say
 NEM,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 8675 - depreciation 2576, USD million.",6099,USD million,,,,
 NEM,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 6363 - capex 3402, USD million.",2961,USD million,,,,operating cash flow includes discontinued operations (continuing only: 6318); the capex notes don't say
+NEM,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NEM,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 8675 / revenue 18682, USD million.",46.4351,%,,,,
 NEM,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 6099 / revenue 18682, USD million.",32.6464,%,,,,
 NEM,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 3381 / revenue 18682, USD million.",18.0976,%,,,,
@@ -3101,6 +3195,7 @@ NEM,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 60
 NEM,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 3402 / operating cash flow 6363, USD million.",0.5347,x,,,,operating cash flow includes discontinued operations (continuing only: 6318); the capex notes don't say
 NEM,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 13480 - depreciation 2521, USD million.",10959,USD million,,,,
 NEM,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 10334 - capex 3035, USD million.",7299,USD million,,,,
+NEM,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NEM,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 13480 / revenue 22669, USD million.",59.4645,%,,,,
 NEM,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 10959 / revenue 22669, USD million.",48.3436,%,,,,
 NEM,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 7167 / revenue 22669, USD million.",31.6159,%,,,,
@@ -3247,6 +3342,7 @@ NST,gold,group,2025,2025-06-30,commodity_revenue,6402.9,million,AUD,https://www.
 NST,gold,group,2026,2026-06-30,commodity_revenue,7591.8,million,AUD,https://www.nsrltd.com/media/w5tnojjr/2-2026-annual-report-double-page-20-08-2026.pdf,76,,Sale of gold.,7591.8,AUD million,,,,
 NST,group,group,2022,2022-06-30,ebit,,,,,,,"Calculated: EBITDA 1549 - depreciation 1110.5, AUD million.",438.5,AUD million,,,,
 NST,group,group,2022,2022-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1631.1 - capex 939.9, AUD million.",691.2,AUD million,,,,
+NST,group,group,2022,2022-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NST,group,group,2022,2022-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1549 / revenue 3806.3, AUD million.",40.6957,%,,,,
 NST,group,group,2022,2022-06-30,ebit_margin,,,,,,,"Calculated: EBIT 438.5 / revenue 3806.3, AUD million.",11.5204,%,,,,
 NST,group,group,2022,2022-06-30,net_profit_margin,,,,,,,"Calculated: net profit 452.1 / revenue 3806.3, AUD million.",11.8777,%,,,,
@@ -3258,6 +3354,7 @@ NST,group,group,2022,2022-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 43
 NST,group,group,2022,2022-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 939.9 / operating cash flow 1631.1, AUD million.",0.5762,x,,,,
 NST,group,group,2023,2023-06-30,ebit,,,,,,,"Calculated: EBITDA 1536.8 - depreciation 1058.7, AUD million.",478.1,AUD million,,,,
 NST,group,group,2023,2023-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1351.5 - capex 920.1, AUD million.",431.4,AUD million,,,,
+NST,group,group,2023,2023-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NST,group,group,2023,2023-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1536.8 / revenue 4131.1, AUD million.",37.2007,%,,,,
 NST,group,group,2023,2023-06-30,ebit_margin,,,,,,,"Calculated: EBIT 478.1 / revenue 4131.1, AUD million.",11.5732,%,,,,
 NST,group,group,2023,2023-06-30,net_profit_margin,,,,,,,"Calculated: net profit 585.2 / revenue 4131.1, AUD million.",14.1657,%,,,,
@@ -3269,6 +3366,7 @@ NST,group,group,2023,2023-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 47
 NST,group,group,2023,2023-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 920.1 / operating cash flow 1351.5, AUD million.",0.6808,x,,,,
 NST,group,group,2024,2024-06-30,ebit,,,,,,,"Calculated: EBITDA 2192.3 - depreciation 1132.2, AUD million.",1060.1,AUD million,,,,
 NST,group,group,2024,2024-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 2070.4 - capex 1303.2, AUD million.",767.2,AUD million,,,,
+NST,group,group,2024,2024-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NST,group,group,2024,2024-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 2192.3 / revenue 4921.2, AUD million.",44.5481,%,,,,
 NST,group,group,2024,2024-06-30,ebit_margin,,,,,,,"Calculated: EBIT 1060.1 / revenue 4921.2, AUD million.",21.5415,%,,,,
 NST,group,group,2024,2024-06-30,net_profit_margin,,,,,,,"Calculated: net profit 638.5 / revenue 4921.2, AUD million.",12.9745,%,,,,
@@ -3280,6 +3378,7 @@ NST,group,group,2024,2024-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 10
 NST,group,group,2024,2024-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1303.2 / operating cash flow 2070.4, AUD million.",0.6294,x,,,,
 NST,group,group,2025,2025-06-30,ebit,,,,,,,"Calculated: EBITDA 3501.5 - depreciation 1365.3, AUD million.",2136.2,AUD million,,,,
 NST,group,group,2025,2025-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 2953.5 - capex 2030.7, AUD million.",922.8,AUD million,,,,
+NST,group,group,2025,2025-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NST,group,group,2025,2025-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 3501.5 / revenue 6414.9, AUD million.",54.5839,%,,,,
 NST,group,group,2025,2025-06-30,ebit_margin,,,,,,,"Calculated: EBIT 2136.2 / revenue 6414.9, AUD million.",33.3006,%,,,,
 NST,group,group,2025,2025-06-30,net_profit_margin,,,,,,,"Calculated: net profit 1339.7 / revenue 6414.9, AUD million.",20.8842,%,,,,
@@ -3291,6 +3390,7 @@ NST,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 21
 NST,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 2030.7 / operating cash flow 2953.5, AUD million.",0.6876,x,,,,
 NST,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 4270.6 - depreciation 1595.6, AUD million.",2675,AUD million,,,,
 NST,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 3183.3 - capex 2493.4, AUD million.",689.9,AUD million,,,,
+NST,group,group,2026,2026-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 NST,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 4270.6 / revenue 7623.1, AUD million.",56.0218,%,,,,
 NST,group,group,2026,2026-06-30,ebit_margin,,,,,,,"Calculated: EBIT 2675 / revenue 7623.1, AUD million.",35.0907,%,,,,
 NST,group,group,2026,2026-06-30,net_profit_margin,,,,,,,"Calculated: net profit 1664.3 / revenue 7623.1, AUD million.",21.8323,%,,,,
@@ -3567,6 +3667,7 @@ RIO,bauxite,group,2024,2024-12-31,commodity_revenue,2110,million,USD,https://www
 RIO,bauxite,group,2025,2025-12-31,commodity_revenue,2848,million,USD,https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2025-annual-report.pdf,85,,Consolidated sales to outside customers.,2848,USD million,,,,
 RIO,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 37720 - depreciation 5022, USD million.",32698,USD million,,,,
 RIO,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 25345 - capex 7384, USD million.",17961,USD million,,,,capex includes intangible assets
+RIO,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 RIO,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 37720 / revenue 63495, USD million.",59.4063,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 32698 / revenue 63495, USD million.",51.497,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 22597 / revenue 63495, USD million.",35.5886,%,,,,
@@ -3578,6 +3679,7 @@ RIO,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 32
 RIO,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 7384 / operating cash flow 25345, USD million.",0.2913,x,,,,capex includes intangible assets
 RIO,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 26272 - depreciation 5341, USD million.",20931,USD million,,,,
 RIO,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 16134 - capex 6750, USD million.",9384,USD million,,,,capex includes intangible assets
+RIO,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 RIO,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 26272 / revenue 55554, USD million.",47.2909,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 20931 / revenue 55554, USD million.",37.6769,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 13048 / revenue 55554, USD million.",23.4871,%,,,,
@@ -3589,6 +3691,7 @@ RIO,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 20
 RIO,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 6750 / operating cash flow 16134, USD million.",0.4184,x,,,,capex includes intangible assets
 RIO,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 23892 - depreciation 5460, USD million.",18432,USD million,,,,
 RIO,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 15160 - capex 7086, USD million.",8074,USD million,,,,capex includes intangible assets
+RIO,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 RIO,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 23892 / revenue 54041, USD million.",44.2109,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 18432 / revenue 54041, USD million.",34.1074,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 9953 / revenue 54041, USD million.",18.4175,%,,,,
@@ -3600,6 +3703,7 @@ RIO,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 18
 RIO,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 7086 / operating cash flow 15160, USD million.",0.4674,x,,,,capex includes intangible assets
 RIO,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 23314 - depreciation 6303, USD million.",17011,USD million,,,,
 RIO,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 15599 - capex 9621, USD million.",5978,USD million,,,,capex includes intangible assets; capex includes spending funded by partners
+RIO,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 RIO,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 23314 / revenue 53658, USD million.",43.4493,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 17011 / revenue 53658, USD million.",31.7026,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 11574 / revenue 53658, USD million.",21.5699,%,,,,
@@ -3611,6 +3715,7 @@ RIO,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 17
 RIO,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 9621 / operating cash flow 15599, USD million.",0.6168,x,,,,capex includes intangible assets; capex includes spending funded by partners
 RIO,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 25363 - depreciation 6865, USD million.",18498,USD million,,,,
 RIO,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 16832 - capex 12335, USD million.",4497,USD million,,,,capex includes intangible assets; capex includes spending funded by partners
+RIO,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 RIO,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 25363 / revenue 57638, USD million.",44.004,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 18498 / revenue 57638, USD million.",32.0934,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 RIO,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 10249 / revenue 57638, USD million.",17.7817,%,,,,
@@ -4041,6 +4146,7 @@ S32,steelmaking coal,group,2025,2025-06-30,revenue_share,,%,,https://www.south32
 S32,steelmaking coal,group,2026,2026-06-30,revenue_share,,%,,https://www.south32.net/docs/default-source/annual-reporting-suite/2026/annual-report-2026.pdf,188-189,,No sales after Illawarra was sold on 29 August 2024.,,,,,no value reported,
 S32,group,group,2022,2022-06-30,ebit,,,,,,,"Calculated: EBITDA 4755 - depreciation 788, USD million.",3967,USD million,,,,
 S32,group,group,2022,2022-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 3070 - capex 522, USD million.",2548,USD million,,,,
+S32,group,group,2022,2022-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 S32,group,group,2022,2022-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 4755 / revenue 9269, USD million.",51.3,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 S32,group,group,2022,2022-06-30,ebit_margin,,,,,,,"Calculated: EBIT 3967 / revenue 9269, USD million.",42.7986,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 S32,group,group,2022,2022-06-30,net_profit_margin,,,,,,,"Calculated: net profit 2669 / revenue 9269, USD million.",28.7949,%,,,,
@@ -4052,6 +4158,7 @@ S32,group,group,2022,2022-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 39
 S32,group,group,2022,2022-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 522 / operating cash flow 3070, USD million.",0.17,x,,,,
 S32,group,group,2023,2023-06-30,ebit,,,,,,,"Calculated: EBITDA 2534 - depreciation 918, USD million.",1616,USD million,,,,
 S32,group,group,2023,2023-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1191 - capex 790, USD million.",401,USD million,,,,
+S32,group,group,2023,2023-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 S32,group,group,2023,2023-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 2534 / revenue 5646, USD million.",44.8813,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2023,2023-06-30,ebit_margin,,,,,,,"Calculated: EBIT 1616 / revenue 5646, USD million.",28.622,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't; depreciation includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2023,2023-06-30,net_profit_margin,,,,,,,"Calculated: net profit -173 / revenue 5646, USD million.",-3.0641,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't"
@@ -4063,6 +4170,7 @@ S32,group,group,2023,2023-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 16
 S32,group,group,2023,2023-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 790 / operating cash flow 1191, USD million.",0.6633,x,,,,
 S32,group,group,2024,2024-06-30,ebit,,,,,,,"Calculated: EBITDA 1802 - depreciation 916, USD million.",886,USD million,,,,
 S32,group,group,2024,2024-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1119 - capex 1042, USD million.",77,USD million,,,,
+S32,group,group,2024,2024-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 S32,group,group,2024,2024-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1802 / revenue 4923, USD million.",36.6037,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2024,2024-06-30,ebit_margin,,,,,,,"Calculated: EBIT 886 / revenue 4923, USD million.",17.9972,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't; depreciation includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2024,2024-06-30,net_profit_margin,,,,,,,"Calculated: net profit -205 / revenue 4923, USD million.",-4.1641,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't"
@@ -4074,6 +4182,7 @@ S32,group,group,2024,2024-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 88
 S32,group,group,2024,2024-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1042 / operating cash flow 1119, USD million.",0.9312,x,,,,
 S32,group,group,2025,2025-06-30,ebit,,,,,,,"Calculated: EBITDA 1928 - depreciation 717, USD million.",1211,USD million,,,,
 S32,group,group,2025,2025-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1335 - capex 917, USD million.",418,USD million,,,,
+S32,group,group,2025,2025-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 S32,group,group,2025,2025-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 1928 / revenue 5780, USD million.",33.3564,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2025,2025-06-30,ebit_margin,,,,,,,"Calculated: EBIT 1211 / revenue 5780, USD million.",20.9516,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't; depreciation includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2025,2025-06-30,net_profit_margin,,,,,,,"Calculated: net profit 210 / revenue 5780, USD million.",3.6332,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't; different mines: net profit covers '315', revenue 'excludes Illawarra Metallurgical Coal and Cerro Matoso'"
@@ -4085,6 +4194,7 @@ S32,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 12
 S32,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 917 / operating cash flow 1335, USD million.",0.6869,x,,,,
 S32,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 2462 - depreciation 745, USD million.",1717,USD million,,,,
 S32,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 1634 - capex 1037, USD million.",597,USD million,,,,
+S32,group,group,2026,2026-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 S32,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 2462 / revenue 5816, USD million.",42.3315,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2026,2026-06-30,ebit_margin,,,,,,,"Calculated: EBIT 1717 / revenue 5816, USD million.",29.522,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't; EBITDA includes sold or discontinued businesses, revenue doesn't; depreciation includes sold or discontinued businesses, revenue doesn't"
 S32,group,group,2026,2026-06-30,net_profit_margin,,,,,,,"Calculated: net profit 1085 / revenue 5816, USD million.",18.6554,%,,,,"net profit includes sold or discontinued businesses, revenue doesn't; different mines: net profit covers '1059', revenue 'excludes Cerro Matoso, sold on 1 December 2025'"
@@ -4446,6 +4556,7 @@ SCCO,silver,group,2024,2024-12-31,commodity_revenue,588.0,million,USD,https://so
 SCCO,silver,group,2025,2025-12-31,commodity_revenue,973.9,million,USD,https://southerncoppercorp.com/eng/wp-content/uploads/sites/2/2026/04/10k2025.pdf,184,,"Sales value, total consolidated.",973.9,USD million,,,,
 SCCO,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 6852.7 - depreciation 806, USD million.",6046.7,USD million,,,,"EBITDA is, or may be, on an older definition than later years"
 SCCO,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 4292.4 - capex 892.3, USD million.",3400.1,USD million,,,,
+SCCO,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SCCO,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 6852.7 / revenue 10934.1, USD million.",62.6727,%,,,,"EBITDA is, or may be, on an older definition than later years"
 SCCO,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 6046.7 / revenue 10934.1, USD million.",55.3013,%,,,,"EBITDA is, or may be, on an older definition than later years"
 SCCO,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 3411.2 / revenue 10934.1, USD million.",31.1978,%,,,,
@@ -4457,6 +4568,7 @@ SCCO,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 6
 SCCO,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 892.3 / operating cash flow 4292.4, USD million.",0.2079,x,,,,
 SCCO,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 5349.2 - depreciation 796.3, USD million.",4552.9,USD million,,,,
 SCCO,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 2802.5 - capex 948.5, USD million.",1854,USD million,,,,
+SCCO,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SCCO,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 5349.2 / revenue 10047.9, USD million.",53.237,%,,,,
 SCCO,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 4552.9 / revenue 10047.9, USD million.",45.312,%,,,,
 SCCO,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 2648 / revenue 10047.9, USD million.",26.3538,%,,,,
@@ -4468,6 +4580,7 @@ SCCO,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 4
 SCCO,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 948.5 / operating cash flow 2802.5, USD million.",0.3384,x,,,,
 SCCO,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 5029.5 - depreciation 833.6, USD million.",4195.9,USD million,,,,
 SCCO,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 3573.1 - capex 1008.6, USD million.",2564.5,USD million,,,,
+SCCO,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SCCO,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 5029.5 / revenue 9895.8, USD million.",50.8246,%,,,,
 SCCO,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 4195.9 / revenue 9895.8, USD million.",42.4008,%,,,,
 SCCO,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 2434.7 / revenue 9895.8, USD million.",24.6034,%,,,,
@@ -4479,6 +4592,7 @@ SCCO,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 4
 SCCO,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1008.6 / operating cash flow 3573.1, USD million.",0.2823,x,,,,
 SCCO,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 6406.1 - depreciation 845.9, USD million.",5560.2,USD million,,,,
 SCCO,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 4421.7 - capex 1027.3, USD million.",3394.4,USD million,,,,
+SCCO,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SCCO,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 6406.1 / revenue 11433.4, USD million.",56.0297,%,,,,
 SCCO,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 5560.2 / revenue 11433.4, USD million.",48.6312,%,,,,
 SCCO,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 3388.6 / revenue 11433.4, USD million.",29.6377,%,,,,
@@ -4490,6 +4604,7 @@ SCCO,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 5
 SCCO,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 1027.3 / operating cash flow 4421.7, USD million.",0.2323,x,,,,
 SCCO,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 7822.4 - depreciation 868.4, USD million.",6954,USD million,,,,
 SCCO,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 4752.1 - capex 1325.3, USD million.",3426.8,USD million,,,,
+SCCO,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SCCO,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 7822.4 / revenue 13420, USD million.",58.2891,%,,,,
 SCCO,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 6954 / revenue 13420, USD million.",51.8182,%,,,,
 SCCO,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 4348.2 / revenue 13420, USD million.",32.4009,%,,,,
@@ -4756,6 +4871,7 @@ SFR,gold,group,2025,2025-06-30,revenue_share,,,,https://www.sandfire.com.au/wp-c
 SFR,gold,group,2026,2026-06-30,revenue_share,0.5,%,,https://www.sandfire.com.au/wp-content/uploads/2026/08/Sandfire-FY26-Annual-Report.pdf,49,,"Share of payable metal sold by value, before treatment/refining charges and freight: not a share of statutory revenue. Read from chart labels.",0.5,%,,,,
 SFR,group,group,2022,2022-06-30,ebit,,,,,,,"Calculated: EBITDA 474.372 - depreciation 256.729, USD million.",217.643,USD million,,,,
 SFR,group,group,2022,2022-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 391.188 - capex 199.406, USD million.",191.782,USD million,,,,
+SFR,group,group,2022,2022-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SFR,group,group,2022,2022-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 474.372 / revenue 922.705, USD million.",51.411,%,,,,
 SFR,group,group,2022,2022-06-30,ebit_margin,,,,,,,"Calculated: EBIT 217.643 / revenue 922.705, USD million.",23.5875,%,,,,
 SFR,group,group,2022,2022-06-30,net_profit_margin,,,,,,,"Calculated: net profit 109.432 / revenue 922.705, USD million.",11.8599,%,,,,
@@ -4767,6 +4883,7 @@ SFR,group,group,2022,2022-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 21
 SFR,group,group,2022,2022-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 199.406 / operating cash flow 391.188, USD million.",0.5097,x,,,,
 SFR,group,group,2023,2023-06-30,ebit,,,,,,,"Calculated: EBITDA 258.505 - depreciation 269.976, USD million.",-11.471,USD million,,,,
 SFR,group,group,2023,2023-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 116.622 - capex 325.465, USD million.",-208.843,USD million,,,,
+SFR,group,group,2023,2023-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SFR,group,group,2023,2023-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 258.505 / revenue 803.974, USD million.",32.1534,%,,,,
 SFR,group,group,2023,2023-06-30,ebit_margin,,,,,,,"Calculated: EBIT -11.471 / revenue 803.974, USD million.",-1.4268,%,,,,
 SFR,group,group,2023,2023-06-30,net_profit_margin,,,,,,,"Calculated: net profit -53.661 / revenue 803.974, USD million.",-6.6745,%,,,,
@@ -4778,6 +4895,7 @@ SFR,group,group,2023,2023-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT -1
 SFR,group,group,2023,2023-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 325.465 / operating cash flow 116.622, USD million.",2.7908,x,,,,
 SFR,group,group,2024,2024-06-30,ebit,,,,,,,"Calculated: EBITDA 362.197 - depreciation 303.56, USD million.",58.637,USD million,,,,
 SFR,group,group,2024,2024-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 344.893 - capex 220.47, USD million.",124.423,USD million,,,,
+SFR,group,group,2024,2024-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SFR,group,group,2024,2024-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 362.197 / revenue 935.188, USD million.",38.7299,%,,,,
 SFR,group,group,2024,2024-06-30,ebit_margin,,,,,,,"Calculated: EBIT 58.637 / revenue 935.188, USD million.",6.2701,%,,,,
 SFR,group,group,2024,2024-06-30,net_profit_margin,,,,,,,"Calculated: net profit -19.071 / revenue 935.188, USD million.",-2.0393,%,,,,
@@ -4789,6 +4907,7 @@ SFR,group,group,2024,2024-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 58
 SFR,group,group,2024,2024-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 220.47 / operating cash flow 344.893, USD million.",0.6392,x,,,,
 SFR,group,group,2025,2025-06-30,ebit,,,,,,,"Calculated: EBITDA 527.7 - depreciation 315.085, USD million.",212.615,USD million,,,,
 SFR,group,group,2025,2025-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 523.707 - capex 201.756, USD million.",321.951,USD million,,,,
+SFR,group,group,2025,2025-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SFR,group,group,2025,2025-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 527.7 / revenue 1176.006, USD million.",44.8722,%,,,,
 SFR,group,group,2025,2025-06-30,ebit_margin,,,,,,,"Calculated: EBIT 212.615 / revenue 1176.006, USD million.",18.0794,%,,,,
 SFR,group,group,2025,2025-06-30,net_profit_margin,,,,,,,"Calculated: net profit 89.902 / revenue 1176.006, USD million.",7.6447,%,,,,
@@ -4800,6 +4919,7 @@ SFR,group,group,2025,2025-06-30,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 21
 SFR,group,group,2025,2025-06-30,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 201.756 / operating cash flow 523.707, USD million.",0.3852,x,,,,
 SFR,group,group,2026,2026-06-30,ebit,,,,,,,"Calculated: EBITDA 867.019 - depreciation 318.491, USD million.",548.528,USD million,,,,
 SFR,group,group,2026,2026-06-30,free_cash_flow,,,,,,,"Calculated: operating cash flow 746.804 - capex 204.889, USD million.",541.915,USD million,,,,
+SFR,group,group,2026,2026-06-30,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 SFR,group,group,2026,2026-06-30,ebitda_margin,,,,,,,"Calculated: EBITDA 867.019 / revenue 1653.666, USD million.",52.4301,%,,,,
 SFR,group,group,2026,2026-06-30,ebit_margin,,,,,,,"Calculated: EBIT 548.528 / revenue 1653.666, USD million.",33.1704,%,,,,
 SFR,group,group,2026,2026-06-30,net_profit_margin,,,,,,,"Calculated: net profit 354.269 / revenue 1653.666, USD million.",21.4232,%,,,,
@@ -5015,6 +5135,7 @@ VALE,copper,group,2024,2024-12-31,commodity_revenue,2805,million,USD,https://api
 VALE,copper,group,2025,2025-12-31,commodity_revenue,3753,million,USD,https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/c563990e-5fe2-0af9-0d5d-5b99692fdd5d?origin=2,6,,"EXCLUDES copper from the nickel mines, which is counted in nickel.",3753,USD million,,,,
 VALE,group,group,2021,2021-12-31,ebit,,,,,,,"Calculated: EBITDA 31343 - depreciation 3034, USD million.",28309,USD million,,,,"EBITDA is, or may be, on an older definition than later years"
 VALE,group,group,2021,2021-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 25679 - capex 5033, USD million.",20646,USD million,,,,"operating cash flow includes sold or discontinued businesses, capex doesn't"
+VALE,group,group,2021,2021-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 VALE,group,group,2021,2021-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 31343 / revenue 54502, USD million.",57.508,%,,,,"EBITDA is, or may be, on an older definition than later years"
 VALE,group,group,2021,2021-12-31,ebit_margin,,,,,,,"Calculated: EBIT 28309 / revenue 54502, USD million.",51.9412,%,,,,"EBITDA is, or may be, on an older definition than later years"
 VALE,group,group,2021,2021-12-31,net_profit_margin,,,,,,,"Calculated: net profit 22468 / revenue 54502, USD million.",41.2242,%,,,,
@@ -5026,6 +5147,7 @@ VALE,group,group,2021,2021-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 2
 VALE,group,group,2021,2021-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 5033 / operating cash flow 25679, USD million.",0.196,x,,,,"operating cash flow includes sold or discontinued businesses, capex doesn't"
 VALE,group,group,2022,2022-12-31,ebit,,,,,,,"Calculated: EBITDA 20380 - depreciation 3171, USD million.",17209,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 VALE,group,group,2022,2022-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 11485 - capex 5446, USD million.",6039,USD million,,,,"operating cash flow includes sold or discontinued businesses, capex doesn't; capex includes intangible assets"
+VALE,group,group,2022,2022-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 VALE,group,group,2022,2022-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 20380 / revenue 43839, USD million.",46.4883,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2022,2022-12-31,ebit_margin,,,,,,,"Calculated: EBIT 17209 / revenue 43839, USD million.",39.255,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2022,2022-12-31,net_profit_margin,,,,,,,"Calculated: net profit 18870 / revenue 43839, USD million.",43.0439,%,,,,
@@ -5037,6 +5159,7 @@ VALE,group,group,2022,2022-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 1
 VALE,group,group,2022,2022-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 5446 / operating cash flow 11485, USD million.",0.4742,x,,,,"operating cash flow includes sold or discontinued businesses, capex doesn't; capex includes intangible assets"
 VALE,group,group,2023,2023-12-31,ebit,,,,,,,"Calculated: EBITDA 18601 - depreciation 3070, USD million.",15531,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 VALE,group,group,2023,2023-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 13165 - capex 5920, USD million.",7245,USD million,,,,capex includes intangible assets
+VALE,group,group,2023,2023-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 VALE,group,group,2023,2023-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 18601 / revenue 41784, USD million.",44.517,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2023,2023-12-31,ebit_margin,,,,,,,"Calculated: EBIT 15531 / revenue 41784, USD million.",37.1697,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2023,2023-12-31,net_profit_margin,,,,,,,"Calculated: net profit 8105 / revenue 41784, USD million.",19.3974,%,,,,
@@ -5048,6 +5171,7 @@ VALE,group,group,2023,2023-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 1
 VALE,group,group,2023,2023-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 5920 / operating cash flow 13165, USD million.",0.4497,x,,,,capex includes intangible assets
 VALE,group,group,2024,2024-12-31,ebit,,,,,,,"Calculated: EBITDA 14840 - depreciation 3057, USD million.",11783,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 VALE,group,group,2024,2024-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 9366 - capex 6447, USD million.",2919,USD million,,,,capex includes intangible assets
+VALE,group,group,2024,2024-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 VALE,group,group,2024,2024-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 14840 / revenue 38056, USD million.",38.9952,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2024,2024-12-31,ebit_margin,,,,,,,"Calculated: EBIT 11783 / revenue 38056, USD million.",30.9623,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2024,2024-12-31,net_profit_margin,,,,,,,"Calculated: net profit 5975 / revenue 38056, USD million.",15.7005,%,,,,
@@ -5059,6 +5183,7 @@ VALE,group,group,2024,2024-12-31,ebit_to_interest_paid,,,,,,,"Calculated: EBIT 1
 VALE,group,group,2024,2024-12-31,capex_to_operating_cash_flow,,,,,,,"Calculated: capex 6447 / operating cash flow 9366, USD million.",0.6883,x,,,,capex includes intangible assets
 VALE,group,group,2025,2025-12-31,ebit,,,,,,,"Calculated: EBITDA 15458 - depreciation 3105, USD million.",12353,USD million,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't"
 VALE,group,group,2025,2025-12-31,free_cash_flow,,,,,,,"Calculated: operating cash flow 8801 - capex 6006, USD million.",2795,USD million,,,,capex includes intangible assets
+VALE,group,group,2025,2025-12-31,net_debt_calculated,,,,,,,,,,,,missing total debt and lease liabilities and cash,
 VALE,group,group,2025,2025-12-31,ebitda_margin,,,,,,,"Calculated: EBITDA 15458 / revenue 38403, USD million.",40.2521,%,,,,"EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2025,2025-12-31,ebit_margin,,,,,,,"Calculated: EBIT 12353 / revenue 38403, USD million.",32.1668,%,,,,"EBITDA includes a share of equity accounted businesses, depreciation doesn't; EBITDA includes a share of equity accounted businesses, revenue doesn't"
 VALE,group,group,2025,2025-12-31,net_profit_margin,,,,,,,"Calculated: net profit 1983 / revenue 38403, USD million.",5.1637,%,,,,

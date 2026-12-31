@@ -1,6 +1,10 @@
 # Issues: where Champion Iron doesn't fit the schema
 
-- **Net debt is not published.** The value is blank and `notes` lists cash, debt and leases from the balance sheet. Working it out would be a calculated figure.
+- **Net debt is not published.** The value is blank. `net_debt_calculated` works it out from the debt, leases and cash in the filings.
+- **Part of the leases is easy to miss.** The balance sheet's lease line leaves out the part due within a year, which is inside accounts payable. `lease_liabilities` has both, from the lease note.
+- **Debt due dates include future interest.** No table without interest is published, so the three periods add up to more than `total_debt`.
+- **Covenant limits are not published.** The filings say the loans have financial covenants and that all were met, but not the ratios or limits. They would be in two contracts named in the 2026 annual information form (p61): the credit agreement of 1 April 2026 and the notes indenture of 2 July 2025.
+- **The debt changed just after the March 2026 year-end.** A new loan of 150 million USD helped to buy Rana Gruber in April 2026. It isn't in `total_debt`.
 - **Production is concentrate tonnes, not contained iron.** Contained iron is not published.
 - **Reserves are ore tonnes, not contained iron.** From March 2024 the total is my sum of Bloom Lake and Kami, both shown in `notes`. Kami is not yet built.
 - **Revenue share is blank.** The company sells one product but doesn't publish a percentage.

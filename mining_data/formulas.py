@@ -15,7 +15,7 @@ Call them directly for your own numbers. Money inputs must be in the same curren
 #
 # The examples below are all one made-up company, in millions:
 #   revenue 2000, ebitda 1000, depreciation 400, net profit 200, operating cash flow 600,
-#   capex 300, net debt 500, interest paid 50, copper sales 1200
+#   capex 300, net debt 500 (total debt 700, leases 100, cash 300), interest paid 50, copper sales 1200
 
 
 # ---------- PROFIT AND CASH (an amount of money) ----------
@@ -83,6 +83,12 @@ def capex_to_operating_cash_flow(capex, operating_cash_flow):  # capex to operat
 
 
 # ---------- DEBT (can it carry what it owes?) ----------
+
+# net_debt is the company's own figure. This one is worked out the same way for everyone, so the two can differ.
+def net_debt_calculated(total_debt, lease_liabilities, cash):  # net debt = total debt + lease liabilities - cash
+    """What it would still owe after using all its cash. Negative means more cash than debt."""
+    return total_debt + lease_liabilities - cash  # 700 + 100 - 300 = 500
+
 
 def net_debt_to_ebitda(net_debt, ebitda):  # net debt to EBITDA = net debt / EBITDA
     """Years of EBITDA needed to pay off the debt. Lower is safer; negative means more cash than debt.
